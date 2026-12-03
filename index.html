@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zalevsky Tools — Privacy-First Chrome Extensions for Reviews &amp; Web Tables</title>
+  <meta name="description" content="Free, 100% local Chrome extensions: ReviewPulse exports 200+ reviews to CSV &amp; ChatGPT prompts; TableSkim copies HTML &amp; ARIA web tables to Google Sheets, Excel, Markdown &amp; JSON." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/" />
+  <meta property="og:title" content="Zalevsky Tools — ReviewPulse &amp; TableSkim Chrome Extensions" />
+  <meta property="og:description" content="Free, privacy-first Chrome extensions that run 100% locally in your browser with minimal permissions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zalevskyvova.github.io/" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Zalevsky Tools",
+    "url": "https://zalevskyvova.github.io/",
+    "description": "Free, privacy-first Chrome extensions for exporting customer reviews and web tables locally."
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./">Zalevsky Tools</a>
+      <div class="nav-links">
+        <a href="./reviewpulse/">ReviewPulse</a>
+        <a href="./tableskim/">TableSkim</a>
+        <a href="./privacy.html">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">100% Local Chrome Extensions</span>
+      <h1>Small, fast Chrome tools that respect your browser privacy</h1>
+      <p class="lead">
+        No cloud scrapers. No accounts. No broad site permissions. Every tool runs locally inside your active tab and exports clean data in one click.
+      </p>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <div class="card-head">
+          <img class="app-icon" src="./assets/rp-icon.png" alt="ReviewPulse icon" />
+          <div>
+            <h2>ReviewPulse</h2>
+            <div class="card-sub">Export Reviews to CSV &amp; AI Markdown</div>
+          </div>
+        </div>
+        <p>
+          Auto-scan up to 20 pages of customer reviews from Shopify App Store, Trustpilot, Amazon, G2, and Capterra. Exports UTF-8 Excel CSV or ready-to-paste ChatGPT and Claude audit prompts.
+        </p>
+        <img class="shot" src="./assets/rp-extract.png" alt="ReviewPulse extracting customer reviews to CSV and ChatGPT prompts" loading="lazy" />
+        <ul class="pill-list">
+          <li>Up to 20 pages</li>
+          <li>Deduplicated CSV</li>
+          <li>4 AI Prompt Presets</li>
+          <li>activeTab Only</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dgfgaddhngnclkginkklpjfnmncpgldl" target="_blank" rel="noopener noreferrer">Install ReviewPulse Free</a>
+          <a class="btn btn-secondary" href="./reviewpulse/">Learn More</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <img class="app-icon" src="./assets/ts-icon.png" alt="TableSkim icon" />
+          <div>
+            <h2>TableSkim</h2>
+            <div class="card-sub">Export Any Web Table to Sheets, Excel &amp; CSV</div>
+          </div>
+        </div>
+        <p>
+          Detect both classic HTML tables and modern React ARIA data grids on any page. Expands merged colspan/rowspan cells automatically and exports to Google Sheets (TSV), CSV, Markdown, or JSON.
+        </p>
+        <img class="shot" src="./assets/ts-detect.png" alt="TableSkim detecting web tables and exporting to Google Sheets and CSV" loading="lazy" />
+        <ul class="pill-list">
+          <li>HTML + ARIA Grids</li>
+          <li>Colspan / Rowspan Fixed</li>
+          <li>TSV, CSV, MD, JSON</li>
+          <li>Only 2 Permissions</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-emerald" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb" target="_blank" rel="noopener noreferrer">Install TableSkim Free</a>
+          <a class="btn btn-secondary" href="./tableskim/">Learn More</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>Why developers, PMs, and analysts choose local tools</h2>
+      <div class="features">
+        <div class="feat">
+          <h3>Zero external servers</h3>
+          <p>Your tabs, reviews, and tables never leave your machine. Nothing is uploaded, logged, or tracked.</p>
+        </div>
+        <div class="feat">
+          <h3>Minimal Chrome permissions</h3>
+          <p>Both extensions run only on <code>activeTab</code> when you explicitly click the toolbar icon.</p>
+        </div>
+        <div class="feat">
+          <h3>Excel formula protection</h3>
+          <p>All CSV exports include UTF-8 BOM encoding and RFC 4180 escaping with formula-injection safeguards.</p>
+        </div>
+        <div class="feat">
+          <h3>Built for AI workflows</h3>
+          <p>Copy structured Markdown tables or ready-to-paste competitor research prompts for ChatGPT and Claude.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Zalevsky Tools — ReviewPulse &amp; TableSkim</span>
+      <div class="nav-links">
+        <a href="https://linktr.ee/zalevsky_dev" target="_blank" rel="noopener noreferrer">Links</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
