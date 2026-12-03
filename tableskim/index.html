@@ -6,9 +6,6 @@
   <title>TableSkim: Copy HTML and ARIA Web Tables to Google Sheets, Excel CSV, Markdown and JSON</title>
   <meta name="description" content="Free local Chrome extension that detects HTML tables and ARIA role=grid tables, expands merged colspan and rowspan cells, and exports to Google Sheets (TSV), CSV, Markdown, or JSON." />
   <link rel="canonical" href="https://zalevskyvova.github.io/tableskim/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
   {
@@ -50,15 +47,7 @@
 <body>
   <nav class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="../">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="4 6 7 9 4 12"></polyline>
-            <line x1="9" y1="12" x2="13" y2="12"></line>
-          </svg>
-        </span>
-        Zalevsky Tools
-      </a>
+      <a class="brand" href="../">zalevsky tools</a>
       <div class="nav-links">
         <a href="../reviewpulse/">ReviewPulse</a>
         <a href="./" class="active">TableSkim</a>
@@ -68,206 +57,55 @@
   </nav>
 
   <main class="wrap">
-    <section class="hero-split enter">
-      <div class="hero-copy">
-        <div class="eyebrow">
-          <span class="status-dot" aria-hidden="true"></span>
-          TableSkim v0.1.2 · Free Chrome extension
-        </div>
-        <h1>Copy HTML and ARIA web tables into Google Sheets without broken columns</h1>
-        <p class="lead">
-          One merged header cell on Wikipedia or a financial page can shift half your spreadsheet columns to the right. TableSkim expands colspan and rowspan cells properly, handles modern React ARIA grids, and runs locally with only two permissions.
-        </p>
-        <div class="sig-bar">
-          <span>activeTab, scripting</span>
-          <span class="sig-sep">·</span>
-          <span class="sig-ok">0 network requests</span>
-          <span class="sig-sep">·</span>
-          <span>No storage permission</span>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb" target="_blank" rel="noopener noreferrer">Add TableSkim to Chrome</a>
-          <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb/reviews" target="_blank" rel="noopener noreferrer">Chrome Web Store reviews</a>
-        </div>
-      </div>
-
-      <div class="ui-frame" aria-label="TableSkim popup and inline table preview">
-        <div class="ui-chrome">
-          <div class="ui-chrome-left">
-            <div class="ui-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="ui-url">en.wikipedia.org/wiki/List_of_countries_by_GDP</span>
-          </div>
-          <span class="ui-badge">3 tables found</span>
-        </div>
-        <div class="ui-body">
-          <div class="ext-popup">
-            <div class="ext-top">
-              <span class="ext-name">Table 1 · GDP nominal</span>
-              <span class="ui-badge">195 × 4</span>
-            </div>
-            <div class="table-wrap">
-              <div class="table-cap">
-                <span>Live preview</span>
-                <span class="sig-ok">Colspan expanded</span>
-              </div>
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Country</th>
-                    <th class="num">IMF (2026)</th>
-                    <th class="num hide-sm">World Bank</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="cell-primary">United States</td>
-                    <td class="num">30,337,162</td>
-                    <td class="num hide-sm">29,184,890</td>
-                  </tr>
-                  <tr>
-                    <td class="cell-primary">China</td>
-                    <td class="num">19,534,894</td>
-                    <td class="num hide-sm">18,743,803</td>
-                  </tr>
-                  <tr>
-                    <td class="cell-primary">Germany</td>
-                    <td class="num">4,921,563</td>
-                    <td class="num hide-sm">4,659,929</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="ext-action">
-              <span>Copy for Sheets / Excel</span>
-              <span class="tabular">TSV</span>
-            </div>
-            <div class="ext-mini-actions">
-              <div class="ext-chip">CSV</div>
-              <div class="ext-chip">Markdown</div>
-              <div class="ext-chip">JSON</div>
-            </div>
-          </div>
-        </div>
+    <section class="hero">
+      <div class="kicker">tableskim v0.1.2 / free chrome extension</div>
+      <h1>Copy HTML and ARIA web tables into Google Sheets without broken columns</h1>
+      <p class="lead">
+        One merged header cell on Wikipedia or a financial page can shift half your spreadsheet columns to the right. TableSkim expands colspan and rowspan cells properly, handles modern React ARIA grids, and runs locally with only two permissions.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-green" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb" target="_blank" rel="noopener noreferrer">Add TableSkim to Chrome</a>
+        <a class="btn btn-outline" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb/reviews" target="_blank" rel="noopener noreferrer">Chrome Web Store Reviews</a>
       </div>
     </section>
 
-    <section class="ui-workbench" aria-label="Merged cell expansion into Google Sheets">
-      <div class="ui-frame">
-        <div class="ui-chrome">
-          <div class="ui-chrome-left">
-            <div class="ui-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span>Grid normalization · HTML &lt;table&gt; and ARIA role="grid"</span>
-          </div>
-          <span class="ui-badge ui-badge-neutral">195 rows × 4 cols</span>
-        </div>
-        <div class="ui-body ui-split">
-          <div class="output-card">
-            <div class="ext-top">
-              <span class="ext-name">Raw DOM structure</span>
-              <span class="ui-badge ui-badge-neutral">Merged header</span>
-            </div>
-            <div class="mono-block">
-              <div><span class="dim">&lt;tr&gt;</span></div>
-              <div>  &lt;th <span class="hl">rowspan="2"</span>&gt;Country&lt;/th&gt;</div>
-              <div>  &lt;th <span class="hl">colspan="2"</span>&gt;GDP (USD M)&lt;/th&gt;</div>
-              <div><span class="dim">&lt;/tr&gt;</span></div>
-              <div><span class="dim">/* Expands into 2 aligned columns */</span></div>
-            </div>
-            <div class="ext-field">
-              <span>Detected: HTML tables + React ARIA grids</span>
-              <span class="sig-ok">2 permissions</span>
-            </div>
-          </div>
-
-          <div class="table-wrap detected">
-            <div class="table-cap">
-              <span>Google Sheets paste output</span>
-              <span class="sig-ok">Pasted 195 rows</span>
-            </div>
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Country</th>
-                  <th class="num">IMF 2026 (USD M)</th>
-                  <th class="num">World Bank (USD M)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="cell-primary">United States</td>
-                  <td class="num expanded-col">30,337,162</td>
-                  <td class="num expanded-col">29,184,890</td>
-                </tr>
-                <tr>
-                  <td class="cell-primary">China</td>
-                  <td class="num expanded-col">19,534,894</td>
-                  <td class="num expanded-col">18,743,803</td>
-                </tr>
-                <tr>
-                  <td class="cell-primary">Germany</td>
-                  <td class="num expanded-col">4,921,563</td>
-                  <td class="num expanded-col">4,659,929</td>
-                </tr>
-                <tr>
-                  <td class="cell-primary">Japan</td>
-                  <td class="num expanded-col">4,341,986</td>
-                  <td class="num expanded-col">4,435,163</td>
-                </tr>
-                <tr>
-                  <td class="cell-primary">India</td>
-                  <td class="num expanded-col">4,271,922</td>
-                  <td class="num expanded-col">3,956,067</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+    <section class="grid-2">
+      <img class="shot" src="../assets/ts-detect.png" alt="TableSkim highlighting tables on a webpage" />
+      <img class="shot" src="../assets/ts-preview.png" alt="TableSkim inline preview and export buttons" />
     </section>
 
     <section class="section">
-      <div class="section-header">
-        <h2>What it does</h2>
-        <span class="section-meta">Capabilities</span>
-      </div>
-      <ul class="spec-grid">
+      <h2>What it does</h2>
+      <ul class="spec-list">
         <li>
-          <span class="spec-index">01</span>
           <strong>Fixes merged cells</strong>
-          <span class="spec-copy">Expands <code>colspan</code> and <code>rowspan</code> before copying so every column lands in the right spot.</span>
+          <span>Expands <code>colspan</code> and <code>rowspan</code> before copying so every column lands in the right spot.</span>
         </li>
         <li>
-          <span class="spec-index">02</span>
           <strong>HTML tables and ARIA grids</strong>
-          <span class="spec-copy">Finds standard <code>&lt;table&gt;</code> elements plus modern React <code>role="grid"</code> and <code>role="table"</code> components.</span>
+          <span>Finds standard <code>&lt;table&gt;</code> elements plus modern React <code>role="grid"</code> and <code>role="table"</code> components.</span>
         </li>
         <li>
-          <span class="spec-index">03</span>
           <strong>4 export formats, 2 permissions</strong>
-          <span class="spec-copy">Exports Google Sheets TSV, UTF-8 CSV, Markdown pipes for Notion or ChatGPT, or JSON. Uses only <code>activeTab</code> and <code>scripting</code>.</span>
+          <span>Exports Google Sheets TSV, UTF-8 CSV, Markdown pipes for Notion/ChatGPT, or JSON. Uses only <code>activeTab</code> and <code>scripting</code>.</span>
         </li>
       </ul>
     </section>
 
     <section class="section">
-      <div class="section-split">
-        <div>
-          <h2>FAQ</h2>
-          <div class="section-meta">Formats &amp; permissions</div>
+      <h2>FAQ</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>How do I copy a Wikipedia or finance table into Google Sheets cleanly?</h3>
+          <p>Open the page in Chrome, click TableSkim, check the inline preview, and click Copy for Sheets / Excel. Paste straight into Google Sheets or Excel with Ctrl+V.</p>
         </div>
-        <div class="faq-list">
-          <div class="faq-item">
-            <h3>How do I copy a Wikipedia or finance table into Google Sheets cleanly?</h3>
-            <p>Open the page in Chrome, click TableSkim, check the inline preview, and click Copy for Sheets / Excel. Paste straight into Google Sheets or Excel with <span class="kbd">Ctrl+V</span>.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Can I paste tables into Notion, Obsidian, or ChatGPT?</h3>
-            <p>Yes. Click Markdown to copy clean pipe-delimited Markdown syntax ready for Notion, Obsidian, GitHub, ChatGPT, or Claude.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Why does it only need two permissions?</h3>
-            <p>TableSkim only runs when you open the popup on your active tab. It needs no account, no analytics, and not even Chrome storage permission.</p>
-          </div>
+        <div class="faq-item">
+          <h3>Can I paste tables into Notion, Obsidian, or ChatGPT?</h3>
+          <p>Yes. Click Markdown to copy clean pipe-delimited Markdown syntax ready for Notion, Obsidian, GitHub, ChatGPT, or Claude.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does it only need two permissions?</h3>
+          <p>TableSkim only runs when you open the popup on your active tab. It needs no account, no analytics, and not even Chrome storage permission.</p>
         </div>
       </div>
     </section>
@@ -276,9 +114,9 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <span>TableSkim by Vova Zalevsky</span>
-      <div class="footer-links">
+      <div class="nav-links">
         <a href="../reviewpulse/">ReviewPulse</a>
-        <a href="../privacy.html">Privacy policy</a>
+        <a href="../privacy.html">Privacy Policy</a>
       </div>
     </div>
   </footer>

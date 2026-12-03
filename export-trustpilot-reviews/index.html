@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Export Trustpilot Reviews to Excel CSV Without Paying $29/mo</title>
+  <meta name="description" content="Export up to 20 pages of Trustpilot company reviews to clean Excel CSV or ChatGPT prompts locally in Chrome. Free, no account, activeTab only." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/export-trustpilot-reviews/" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Will Excel scramble Unicode characters or formulas in Trustpilot reviews?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. ReviewPulse writes a UTF-8 BOM header and escapes leading =, +, -, and @ characters to prevent Excel formula errors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is any data sent to an external server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Extraction and CSV generation happen 100% locally in your browser using only activeTab, scripting, and local storage."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">zalevsky tools</a>
+      <div class="nav-links">
+        <a href="../reviewpulse/">ReviewPulse</a>
+        <a href="../tableskim/">TableSkim</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">guide / trustpilot -> excel csv</div>
+      <h1>How to export Trustpilot reviews to Excel CSV for free</h1>
+      <p class="lead">Most Trustpilot scrapers charge $29/mo or demand permission to read every website you visit. ReviewPulse extracts up to 20 pages of Trustpilot reviews directly inside your active Chrome tab with zero cloud servers.</p>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/dgfgaddhngnclkginkklpjfnmncpgldl" target="_blank" rel="noopener noreferrer">Install ReviewPulse Free</a>
+        <a class="btn btn-outline" href="../reviewpulse/">Extension Overview</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Step by step</h2>
+      <ul class="spec-list">
+        <li><strong>1. Open the company page on Trustpilot</strong><span>Go to any business profile on trustpilot.com and apply any star-rating or language filter you want to analyze.</span></li>
+        <li><strong>2. Auto-scan up to 20 pages locally</strong><span>Open ReviewPulse from the Chrome toolbar, pick how many pages to scan (1 to 20), and click Extract Reviews.</span></li>
+        <li><strong>3. Download Excel-ready CSV or copy for ChatGPT</strong><span>Click Download CSV for a deduplicated UTF-8 file that opens cleanly in Excel, or pick a Voice-of-Customer preset and click Copy for ChatGPT / Claude.</span></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <img class="shot" src="../assets/rp-ai.png" alt="ReviewPulse turning exported Trustpilot reviews into a structured AI audit" loading="lazy" />
+    </section>
+
+    <section class="section">
+      <h2>FAQ</h2>
+      <div class="faq">
+        <div class="faq-item"><h3>Will Excel scramble Unicode characters or formulas in Trustpilot reviews?</h3><p>No. ReviewPulse writes a UTF-8 BOM header and escapes leading =, +, -, and @ characters to prevent Excel formula errors.</p></div>
+        <div class="faq-item"><h3>Is any data sent to an external server?</h3><p>No. Extraction and CSV generation happen 100% locally in your browser using only activeTab, scripting, and local storage.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Zalevsky Tools</span>
+      <div class="nav-links">
+        <a href="../">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
