@@ -5,12 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy: Zalevsky Tools (ReviewPulse and TableSkim)</title>
   <meta name="description" content="Privacy Policy for ReviewPulse and TableSkim Chrome extensions. Local browser processing only, no external servers, no analytics." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/privacy.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <nav class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="./">zalevsky tools</a>
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 6 7 9 4 12"></polyline>
+            <line x1="9" y1="12" x2="13" y2="12"></line>
+          </svg>
+        </span>
+        Zalevsky Tools
+      </a>
       <div class="nav-links">
         <a href="./reviewpulse/">ReviewPulse</a>
         <a href="./tableskim/">TableSkim</a>
@@ -20,25 +32,41 @@
   </nav>
 
   <main class="wrap">
-    <section class="hero">
-      <div class="kicker">privacy policy / updated dec 3, 2026</div>
-      <h1>Local processing only. Zero tracking.</h1>
-      <p class="lead">This policy covers both ReviewPulse and TableSkim Chrome extensions.</p>
+    <section class="hero-doc enter">
+      <div class="eyebrow">
+        <span class="status-dot" aria-hidden="true"></span>
+        Privacy policy · Updated Dec 3, 2026
+      </div>
+      <h1>Local processing only, zero tracking</h1>
+      <p class="lead">This policy covers both ReviewPulse and TableSkim Chrome extensions</p>
+      <div class="sig-bar">
+        <span class="sig-ok">0 external servers</span>
+        <span class="sig-sep">·</span>
+        <span>No analytics SDKs</span>
+        <span class="sig-sep">·</span>
+        <span>No remote code</span>
+      </div>
     </section>
 
     <section class="section">
-      <div class="faq">
-        <div class="faq-item">
-          <h3>1. No data collection</h3>
-          <p>Neither ReviewPulse nor TableSkim collects, transmits, sells, or stores personal data, browsing history, or webpage content on external servers.</p>
+      <div class="section-split">
+        <div>
+          <h2>Commitments</h2>
+          <div class="section-meta">Data &amp; permissions</div>
         </div>
-        <div class="faq-item">
-          <h3>2. Permissions used</h3>
-          <p>ReviewPulse uses only <code>activeTab</code>, <code>scripting</code>, and <code>storage</code> so collected reviews stay locally in your browser across pages until you click Clear. TableSkim uses only <code>activeTab</code> and <code>scripting</code>.</p>
-        </div>
-        <div class="faq-item">
-          <h3>3. No analytics or remote code</h3>
-          <p>Both extensions run locally in Chrome with no analytics SDKs, no tracking pixels, and no remote code execution.</p>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>1. No data collection</h3>
+            <p>Neither ReviewPulse nor TableSkim collects, transmits, sells, or stores personal data, browsing history, or webpage content on external servers.</p>
+          </div>
+          <div class="faq-item">
+            <h3>2. Permissions used</h3>
+            <p>ReviewPulse uses only <code>activeTab</code>, <code>scripting</code>, and <code>storage</code> so collected reviews stay locally in your browser across pages until you click Clear. TableSkim uses only <code>activeTab</code> and <code>scripting</code>.</p>
+          </div>
+          <div class="faq-item">
+            <h3>3. No analytics or remote code</h3>
+            <p>Both extensions run locally in Chrome with no analytics SDKs, no tracking pixels, and no remote code execution.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -47,7 +75,11 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <span>Zalevsky Tools</span>
-      <a href="./">Home</a>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="./reviewpulse/">ReviewPulse</a>
+        <a href="./tableskim/">TableSkim</a>
+      </div>
     </div>
   </footer>
 </body>
