@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReviewPulse — Export Shopify, Trustpilot, Amazon, G2 &amp; Capterra Reviews to CSV &amp; ChatGPT</title>
-  <meta name="description" content="Free local Chrome extension to export up to 20 pages of customer reviews from Shopify App Store, Trustpilot, Amazon, G2, and Capterra to clean Excel CSV or ChatGPT/Claude prompts." />
+  <title>ReviewPulse: Export Shopify, Trustpilot, Amazon, G2 and Capterra Reviews to CSV</title>
+  <meta name="description" content="Free local Chrome extension that exports up to 20 pages of reviews from Shopify App Store, Trustpilot, Amazon, G2, and Capterra into UTF-8 Excel CSV or ChatGPT/Claude prompts." />
   <link rel="canonical" href="https://zalevskyvova.github.io/reviewpulse/" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
@@ -14,13 +14,9 @@
     "name": "ReviewPulse: Export Reviews to CSV & AI Markdown",
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Chrome",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "url": "https://chromewebstore.google.com/detail/dgfgaddhngnclkginkklpjfnmncpgldl",
-    "description": "Privacy-first Chrome extension that scans up to 20 pages of reviews from Shopify App Store, Trustpilot, Amazon, G2, and Capterra locally in your browser."
+    "description": "Local Chrome extension that scans up to 20 pages of customer reviews from Shopify App Store, Trustpilot, Amazon, G2, and Capterra into CSV or ChatGPT/Claude prompts."
   }
   </script>
   <script type="application/ld+json">
@@ -33,15 +29,15 @@
         "name": "How do I export Shopify App Store or Trustpilot reviews to CSV for free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Install ReviewPulse in Chrome, open any Shopify App Store, Trustpilot, Amazon, G2, or Capterra review page, pick up to 20 pages to auto-scan, and click Download CSV or Copy for ChatGPT / Claude."
+          "text": "Install ReviewPulse in Chrome, open any review page on Shopify App Store, Trustpilot, Amazon, G2, or Capterra, select 1 to 20 pages, click Extract Reviews, and click Download CSV or Copy for ChatGPT / Claude."
         }
       },
       {
         "@type": "Question",
-        "name": "Does ReviewPulse send my browser data to external servers?",
+        "name": "Does ReviewPulse send page data to an external server?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. ReviewPulse runs 100% locally inside your active browser tab using only activeTab, scripting, and local storage permissions. No account or external server is used."
+          "text": "No. Everything runs locally in your active tab using only activeTab, scripting, and local Chrome storage."
         }
       }
     ]
@@ -51,7 +47,7 @@
 <body>
   <nav class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="../">Zalevsky Tools</a>
+      <a class="brand" href="../">zalevsky tools</a>
       <div class="nav-links">
         <a href="./" class="active">ReviewPulse</a>
         <a href="../tableskim/">TableSkim</a>
@@ -62,58 +58,54 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="eyebrow amber">Free Chrome Extension</span>
-      <h1>Export 200+ competitor reviews to CSV or ChatGPT prompts in 1 click</h1>
+      <div class="kicker">reviewpulse v0.1.3 / free chrome extension</div>
+      <h1>Export 200+ competitor reviews to CSV or ChatGPT in one click</h1>
       <p class="lead">
-        Stop copying reviews manually or paying $29/mo for cloud scrapers. ReviewPulse auto-expands truncated reviews and scans up to 20 pages locally in Chrome across Shopify App Store, Trustpilot, Amazon, G2, and Capterra.
+        Reading ten reviews tells you very little. Pulling 200 by hand takes an hour of clicking "Show more" and fighting messy spreadsheets. ReviewPulse scans up to 20 pages locally in Chrome across Shopify App Store, Trustpilot, Amazon, G2, and Capterra.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dgfgaddhngnclkginkklpjfnmncpgldl" target="_blank" rel="noopener noreferrer">Add ReviewPulse to Chrome (Free)</a>
-        <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/dgfgaddhngnclkginkklpjfnmncpgldl/reviews" target="_blank" rel="noopener noreferrer">View Chrome Web Store Reviews</a>
+        <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/dgfgaddhngnclkginkklpjfnmncpgldl" target="_blank" rel="noopener noreferrer">Add ReviewPulse to Chrome</a>
+        <a class="btn btn-outline" href="https://chromewebstore.google.com/detail/dgfgaddhngnclkginkklpjfnmncpgldl/reviews" target="_blank" rel="noopener noreferrer">Chrome Web Store Reviews</a>
       </div>
     </section>
 
     <section class="grid-2">
       <img class="shot" src="../assets/rp-extract.png" alt="ReviewPulse multi-page review extraction" />
-      <img class="shot" src="../assets/rp-ai.png" alt="ReviewPulse ChatGPT and Claude competitor audit prompt output" />
+      <img class="shot" src="../assets/rp-ai.png" alt="ReviewPulse ChatGPT and Claude prompt output" />
     </section>
 
     <section class="section">
-      <h2>Supported platforms &amp; features</h2>
-      <div class="features">
-        <div class="feat">
-          <h3>5 major review platforms</h3>
-          <p>Works on Shopify App Store, Trustpilot, Amazon, G2, Capterra, plus generic Schema.org review markup.</p>
-        </div>
-        <div class="feat">
-          <h3>Auto-pagination up to 20 pages</h3>
-          <p>Automatically clicks "Show more" and traverses pages while removing duplicate reviews.</p>
-        </div>
-        <div class="feat">
-          <h3>Ready-to-paste AI presets</h3>
-          <p>Choose Pain Points &amp; Gaps, Copywriting &amp; Ad Angles, Executive Summary, or Raw Markdown for ChatGPT and Claude.</p>
-        </div>
-        <div class="feat">
-          <h3>Clean UTF-8 Excel CSV</h3>
-          <p>Properly escapes quotes, newlines, and Excel formula characters so spreadsheets open cleanly on any OS.</p>
-        </div>
-      </div>
+      <h2>What it does</h2>
+      <ul class="spec-list">
+        <li>
+          <strong>5 review sites + Schema.org</strong>
+          <span>Works on Shopify App Store, Trustpilot, Amazon, G2, Capterra, and standard structured review markup.</span>
+        </li>
+        <li>
+          <strong>Auto-scan up to 20 pages</strong>
+          <span>Clicks truncated "Show more" buttons, follows pagination, and deduplicates entries automatically.</span>
+        </li>
+        <li>
+          <strong>CSV and AI prompt presets</strong>
+          <span>Downloads UTF-8 BOM CSV with Excel formula escaping, or copies a ready prompt for ChatGPT and Claude.</span>
+        </li>
+      </ul>
     </section>
 
     <section class="section">
-      <h2>Frequently Asked Questions</h2>
+      <h2>FAQ</h2>
       <div class="faq">
         <div class="faq-item">
           <h3>How do I export Shopify App Store or Trustpilot reviews to CSV for free?</h3>
-          <p>Open any review page on Shopify App Store, Trustpilot, Amazon, G2, or Capterra, open ReviewPulse, choose 1 to 20 pages, click Extract Reviews, and then click Download CSV or Copy for ChatGPT / Claude.</p>
+          <p>Open any review page on Shopify App Store, Trustpilot, Amazon, G2, or Capterra, open ReviewPulse, pick up to 20 pages, and click Extract Reviews. Then click Download CSV or Copy for ChatGPT / Claude.</p>
         </div>
         <div class="faq-item">
-          <h3>What Chrome permissions does ReviewPulse require?</h3>
-          <p>Only <code>activeTab</code>, <code>scripting</code>, and <code>storage</code>. It never requests access to all websites and never runs until you click Extract Reviews.</p>
+          <h3>Which Chrome permissions does it ask for?</h3>
+          <p>Only <code>activeTab</code>, <code>scripting</code>, and <code>storage</code>. It does not run in the background and does not ask for access to all websites.</p>
         </div>
         <div class="faq-item">
           <h3>Do I need an account or API key?</h3>
-          <p>No. ReviewPulse requires no signup, no credit card, and no cloud API keys.</p>
+          <p>No. There is no signup, no API key, and no external server involved.</p>
         </div>
       </div>
     </section>
@@ -121,9 +113,9 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>ReviewPulse by Zalevsky Tools</span>
+      <span>ReviewPulse by Vova Zalevsky</span>
       <div class="nav-links">
-        <a href="../tableskim/">Also try TableSkim</a>
+        <a href="../tableskim/">TableSkim</a>
         <a href="../privacy.html">Privacy Policy</a>
       </div>
     </div>

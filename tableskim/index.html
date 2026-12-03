@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TableSkim — Copy HTML &amp; ARIA Web Tables to Google Sheets, Excel CSV, Markdown &amp; JSON</title>
-  <meta name="description" content="Free 100% local Chrome extension that detects HTML tables and ARIA role=grid tables, fixes merged colspan/rowspan cells, and exports to Google Sheets (TSV), CSV, Markdown, or JSON." />
+  <title>TableSkim: Copy HTML and ARIA Web Tables to Google Sheets, Excel CSV, Markdown and JSON</title>
+  <meta name="description" content="Free local Chrome extension that detects HTML tables and ARIA role=grid tables, expands merged colspan and rowspan cells, and exports to Google Sheets (TSV), CSV, Markdown, or JSON." />
   <link rel="canonical" href="https://zalevskyvova.github.io/tableskim/" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
@@ -14,13 +14,9 @@
     "name": "TableSkim: Export Any Web Table to CSV, Excel & Sheets",
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Chrome",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "url": "https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb",
-    "description": "Detect and export any HTML or ARIA web table to clean CSV, Google Sheets, Excel, Markdown, or JSON in one click. 100% local with only 2 permissions."
+    "description": "Local Chrome extension that detects HTML tables and ARIA data grids, expands merged cells, and exports clean Google Sheets TSV, CSV, Markdown, or JSON."
   }
   </script>
   <script type="application/ld+json">
@@ -33,15 +29,15 @@
         "name": "How do I copy a Wikipedia or web table into Google Sheets without broken columns?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Install TableSkim in Chrome, open the page containing the table, click the TableSkim icon to preview the aligned rows, and click Copy for Sheets / Excel (TSV) to paste directly with Ctrl+V."
+          "text": "Open the webpage in Chrome, click TableSkim to verify the inline preview, and click Copy for Sheets / Excel (TSV). Paste with Ctrl+V into Google Sheets or Excel."
         }
       },
       {
         "@type": "Question",
-        "name": "Does TableSkim work on React and modern web apps that do not use HTML table tags?",
+        "name": "Does TableSkim work on React apps that do not use HTML table tags?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. TableSkim detects both standard HTML tables and modern ARIA role=grid and role=table components."
+          "text": "Yes. TableSkim detects both classic HTML tables and ARIA role=grid or role=table grids."
         }
       }
     ]
@@ -51,7 +47,7 @@
 <body>
   <nav class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="../">Zalevsky Tools</a>
+      <a class="brand" href="../">zalevsky tools</a>
       <div class="nav-links">
         <a href="../reviewpulse/">ReviewPulse</a>
         <a href="./" class="active">TableSkim</a>
@@ -62,58 +58,54 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="eyebrow emerald">Free Chrome Extension</span>
-      <h1>Copy any HTML or ARIA web table into Google Sheets, Excel, Markdown, or JSON</h1>
+      <div class="kicker">tableskim v0.1.2 / free chrome extension</div>
+      <h1>Copy HTML and ARIA web tables into Google Sheets without broken columns</h1>
       <p class="lead">
-        Stop fixing shifted columns after pasting Wikipedia, financial, or SaaS dashboard tables. TableSkim expands merged colspan and rowspan cells properly and runs 100% locally with only 2 minimal permissions.
+        One merged header cell on Wikipedia or a financial page can shift half your spreadsheet columns to the right. TableSkim expands colspan and rowspan cells properly, handles modern React ARIA grids, and runs locally with only two permissions.
       </p>
       <div class="cta-row">
-        <a class="btn btn-emerald" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb" target="_blank" rel="noopener noreferrer">Add TableSkim to Chrome (Free)</a>
-        <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb/reviews" target="_blank" rel="noopener noreferrer">View Chrome Web Store Reviews</a>
+        <a class="btn btn-green" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb" target="_blank" rel="noopener noreferrer">Add TableSkim to Chrome</a>
+        <a class="btn btn-outline" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb/reviews" target="_blank" rel="noopener noreferrer">Chrome Web Store Reviews</a>
       </div>
     </section>
 
     <section class="grid-2">
-      <img class="shot" src="../assets/ts-detect.png" alt="TableSkim highlighting detected HTML and ARIA tables on a webpage" />
-      <img class="shot" src="../assets/ts-preview.png" alt="TableSkim inline table preview and one-click export formats" />
+      <img class="shot" src="../assets/ts-detect.png" alt="TableSkim highlighting tables on a webpage" />
+      <img class="shot" src="../assets/ts-preview.png" alt="TableSkim inline preview and export buttons" />
     </section>
 
     <section class="section">
-      <h2>Built for clean spreadsheets and AI workflows</h2>
-      <div class="features">
-        <div class="feat">
-          <h3>Colspan &amp; rowspan fixed</h3>
-          <p>Merged header cells and grouped rows are expanded accurately so columns stay aligned in Excel and Google Sheets.</p>
-        </div>
-        <div class="feat">
-          <h3>HTML + ARIA data grids</h3>
-          <p>Detects classic <code>&lt;table&gt;</code> elements as well as modern React/web-app <code>role="grid"</code> and <code>role="table"</code> layouts.</p>
-        </div>
-        <div class="feat">
-          <h3>4 clean export formats</h3>
-          <p>One-click Copy for Sheets/Excel (TSV), RFC 4180 UTF-8 CSV, Notion/ChatGPT Markdown, and structured JSON.</p>
-        </div>
-        <div class="feat">
-          <h3>Only 2 permissions</h3>
-          <p>Uses strictly <code>activeTab</code> and <code>scripting</code>. No login, no analytics, not even Chrome storage permission.</p>
-        </div>
-      </div>
+      <h2>What it does</h2>
+      <ul class="spec-list">
+        <li>
+          <strong>Fixes merged cells</strong>
+          <span>Expands <code>colspan</code> and <code>rowspan</code> before copying so every column lands in the right spot.</span>
+        </li>
+        <li>
+          <strong>HTML tables and ARIA grids</strong>
+          <span>Finds standard <code>&lt;table&gt;</code> elements plus modern React <code>role="grid"</code> and <code>role="table"</code> components.</span>
+        </li>
+        <li>
+          <strong>4 export formats, 2 permissions</strong>
+          <span>Exports Google Sheets TSV, UTF-8 CSV, Markdown pipes for Notion/ChatGPT, or JSON. Uses only <code>activeTab</code> and <code>scripting</code>.</span>
+        </li>
+      </ul>
     </section>
 
     <section class="section">
-      <h2>Frequently Asked Questions</h2>
+      <h2>FAQ</h2>
       <div class="faq">
         <div class="faq-item">
-          <h3>How do I copy a Wikipedia or finance table into Google Sheets without broken columns?</h3>
-          <p>Open the webpage in Chrome, click TableSkim, confirm the table highlight and inline preview, and click Copy for Sheets / Excel. Paste directly into Google Sheets or Excel with Ctrl+V.</p>
+          <h3>How do I copy a Wikipedia or finance table into Google Sheets cleanly?</h3>
+          <p>Open the page in Chrome, click TableSkim, check the inline preview, and click Copy for Sheets / Excel. Paste straight into Google Sheets or Excel with Ctrl+V.</p>
         </div>
         <div class="faq-item">
           <h3>Can I paste tables into Notion, Obsidian, or ChatGPT?</h3>
-          <p>Yes. Click Markdown to copy clean pipe-delimited Markdown table syntax ready for Notion, Obsidian, GitHub, ChatGPT, or Claude.</p>
+          <p>Yes. Click Markdown to copy clean pipe-delimited Markdown syntax ready for Notion, Obsidian, GitHub, ChatGPT, or Claude.</p>
         </div>
         <div class="faq-item">
-          <h3>Is TableSkim free and private?</h3>
-          <p>Yes. TableSkim is free and processes everything locally inside your active browser tab.</p>
+          <h3>Why does it only need two permissions?</h3>
+          <p>TableSkim only runs when you open the popup on your active tab. It needs no account, no analytics, and not even Chrome storage permission.</p>
         </div>
       </div>
     </section>
@@ -121,9 +113,9 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>TableSkim by Zalevsky Tools</span>
+      <span>TableSkim by Vova Zalevsky</span>
       <div class="nav-links">
-        <a href="../reviewpulse/">Also try ReviewPulse</a>
+        <a href="../reviewpulse/">ReviewPulse</a>
         <a href="../privacy.html">Privacy Policy</a>
       </div>
     </div>
