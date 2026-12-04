@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Review CSV Deduplicator &amp; Star Rating Stats Analyzer (Local)</title>
+  <meta name="description" content="Upload or paste a customer review CSV to remove duplicates, calculate star rating breakdown, filter 1-star to 3-star complaints, and download a clean UTF-8 Excel CSV locally." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/tools/review-csv-analyzer/" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Review CSV Deduplicator and Star Rating Stats Analyzer",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://zalevskyvova.github.io/tools/review-csv-analyzer/",
+    "description": "Free client-side tool that deduplicates exported review CSV files, computes 1-5 star rating distribution, filters negative reviews, and exports Excel-safe UTF-8 CSV."
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../">zalevsky tools</a>
+      <div class="nav-links">
+        <a href="../../reviewpulse/">ReviewPulse</a>
+        <a href="../../tableskim/">TableSkim</a>
+        <a href="../../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">free web tool / 100% client-side</div>
+      <h1>Review CSV Deduplicator &amp; Rating Stats Analyzer</h1>
+      <p class="lead">
+        Drop in any review CSV from Shopify App Store, Trustpilot, Amazon, G2, or Capterra. Removes duplicate entries, calculates star rating distribution, and filters low-rating complaints for fast competitor research. Runs 100% locally.
+      </p>
+    </section>
+
+    <section class="tool-box">
+      <div class="tool-controls">
+        <label class="tool-label" for="csvInput">Reviews CSV (with header row)</label>
+        <div class="tool-row">
+          <input id="fileInput" type="file" accept=".csv,.txt" style="display:none" />
+          <button id="uploadBtn" class="btn btn-outline" type="button">Upload CSV</button>
+          <button id="sampleBtn" class="btn btn-outline" type="button">Load Sample</button>
+          <button id="clearBtn" class="btn btn-outline" type="button">Clear</button>
+        </div>
+      </div>
+      <textarea id="csvInput" class="tool-area" placeholder="author,rating,date,body&#10;Acme Store,1,2026-11-12,&quot;Pricing doubled overnight...&quot;"></textarea>
+
+      <div class="tool-controls">
+        <div class="tool-row">
+          <label class="tool-label" for="maxRatingSelect">Filter rating</label>
+          <select id="maxRatingSelect" class="tool-select">
+            <option value="all">All ratings (deduplicated)</option>
+            <option value="2">1 to 2 stars only (churn &amp; complaints)</option>
+            <option value="3">1 to 3 stars only (improvement areas)</option>
+            <option value="5only">5 stars only (what buyers love)</option>
+          </select>
+        </div>
+        <div class="tool-row">
+          <button id="copyBtn" class="btn btn-blue" type="button">Copy Filtered CSV</button>
+          <button id="downloadBtn" class="btn btn-outline" type="button">Download Clean CSV</button>
+        </div>
+      </div>
+
+      <div id="statsBox" class="meta-line">Load a CSV to see rating breakdown and duplicate count.</div>
+      <textarea id="outArea" class="tool-area" readonly placeholder="Deduplicated and filtered CSV will appear here..."></textarea>
+      <div id="statusEl" class="tool-status">Ready. Runs 100% locally in your browser.</div>
+    </section>
+
+    <section class="section">
+      <div class="callout">
+        <p><strong>Need to export those reviews first?</strong> ReviewPulse scans up to 20 pages of reviews from Shopify App Store, Trustpilot, Amazon, G2, and Capterra into CSV or ChatGPT prompts in 1 click. <a href="https://www.youtube.com/watch?v=zWfLixfFC-Y" target="_blank" rel="noopener noreferrer">Watch 77s tutorial</a>.</p>
+        <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/dgfgaddhngnclkginkklpjfnmncpgldl" target="_blank" rel="noopener noreferrer">Install ReviewPulse Free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Zalevsky Tools</span>
+      <div class="nav-links">
+        <a href="../../">All Tools</a>
+        <a href="../review-prompt-builder/">AI Review Prompt Builder</a>
+        <a href="../../reviewpulse/">ReviewPulse</a>
+        <a href="../../privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SAMPLE_CSV = `author,rating,date,body
+Northwind Shop,1,2026-11-18,"Billing jumped from $45 to $150 after a quiet plan change. Support took 5 days to reply."
+Northwind Shop,1,2026-11-18,"Billing jumped from $45 to $150 after a quiet plan change. Support took 5 days to reply."
+Boreal Goods,2,2026-11-20,"Flows work well, but syncing with Shopify Markets breaks every few weeks."
+Cedar & Co,5,2026-11-21,"Best segmentation filters we have tested. Recovered abandoned carts in week one."
+Harbor Tech,1,2026-11-24,"Cannot cancel without emailing support and waiting three business days."
+Loom Studio,3,2026-11-25,"Good templates, but reporting dashboard is slow on large contact lists."`;
+
+    const csvInput = document.getElementById("csvInput");
+    const maxRatingSelect = document.getElementById("maxRatingSelect");
+    const statsBox = document.getElementById("statsBox");
+    const outArea = document.getElementById("outArea");
+    const statusEl = document.getElementById("statusEl");
+    const fileInput = document.getElementById("fileInput");
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cur += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cur += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ",") { row.push(cur); cur = ""; }
+          else if (ch === "\r" && next === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; i++; }
+          else if (ch === "\n" || ch === "\r") { row.push(cur); rows.push(row); row = []; cur = ""; }
+          else cur += ch;
+        }
+      }
+      if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
+      return rows.filter((r) => r.some((c) => c.trim().length > 0));
+    }
+
+    function escapeCsv(val) {
+      let s = String(val ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+      return s;
+    }
+
+    function toCsv(rows) {
+      return "\uFEFF" + rows.map((r) => r.map(escapeCsv).join(",")).join("\r\n");
+    }
+
+    function findCol(headers, patterns) {
+      const lower = headers.map((h) => h.toLowerCase().trim());
+      for (const p of patterns) {
+        const idx = lower.findIndex((h) => h.includes(p));
+        if (idx !== -1) return idx;
+      }
+      return -1;
+    }
+
+    function parseRating(val) {
+      const m = String(val || "").replace(",", ".").match(/[0-5](?:\.\d+)?/);
+      if (!m) return null;
+      const n = parseFloat(m[0]);
+      return n >= 0 && n <= 5 ? n : null;
+    }
+
+    function analyze() {
+      const text = csvInput.value.replace(/^\uFEFF/, "");
+      if (!text.trim()) {
+        outArea.value = "";
+        statsBox.textContent = "Load a CSV to see rating breakdown and duplicate count.";
+        statusEl.textContent = "Ready. Paste a CSV or click Load Sample.";
+        return;
+      }
+      const rows = parseCsv(text);
+      if (rows.length < 2) {
+        outArea.value = "";
+        statsBox.textContent = "Need a header row plus at least one review row.";
+        return;
+      }
+      const headers = rows[0];
+      const dataRows = rows.slice(1);
+      const ratingIdx = findCol(headers, ["rating", "star", "score"]);
+      const authorIdx = findCol(headers, ["author", "user", "name", "reviewer"]);
+      const bodyIdx = findCol(headers, ["body", "text", "review", "comment", "content"]);
+
+      const seen = new Set();
+      const unique = [];
+      let dupes = 0;
+      for (const r of dataRows) {
+        const key = [
+          authorIdx >= 0 ? (r[authorIdx] || "") : "",
+          bodyIdx >= 0 ? (r[bodyIdx] || "") : r.join("|")
+        ].join("::").toLowerCase().replace(/\s+/g, " ").trim();
+        if (seen.has(key)) { dupes++; continue; }
+        seen.add(key);
+        unique.push(r);
+      }
+
+      const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      let sum = 0;
+      let rated = 0;
+      for (const r of unique) {
+        const val = ratingIdx >= 0 ? parseRating(r[ratingIdx]) : null;
+        if (val !== null) {
+          sum += val;
+          rated++;
+          const bucket = Math.min(5, Math.max(1, Math.round(val)));
+          counts[bucket]++;
+        }
+      }
+
+      const mode = maxRatingSelect.value;
+      const filtered = unique.filter((r) => {
+        if (mode === "all" || ratingIdx < 0) return true;
+        const val = parseRating(r[ratingIdx]);
+        if (val === null) return false;
+        if (mode === "2") return val <= 2;
+        if (mode === "3") return val <= 3;
+        if (mode === "5only") return val >= 4.5;
+        return true;
+      });
+
+      const avg = rated ? (sum / rated).toFixed(2) : "n/a";
+      statsBox.textContent = `Unique: ${unique.length} (removed ${dupes} duplicates) | Avg rating: ${avg} | 5*: ${counts[5]}, 4*: ${counts[4]}, 3*: ${counts[3]}, 2*: ${counts[2]}, 1*: ${counts[1]} | Showing: ${filtered.length}`;
+      outArea.value = toCsv([headers, ...filtered]);
+      statusEl.textContent = `Ready to copy or download ${filtered.length} filtered reviews (UTF-8 BOM, Excel formula-safe).`;
+    }
+
+    document.getElementById("uploadBtn").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        csvInput.value = String(reader.result || "");
+        analyze();
+      };
+      reader.readAsText(file);
+    });
+    document.getElementById("sampleBtn").addEventListener("click", () => {
+      csvInput.value = SAMPLE_CSV;
+      analyze();
+    });
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      csvInput.value = "";
+      analyze();
+    });
+    csvInput.addEventListener("input", analyze);
+    maxRatingSelect.addEventListener("change", analyze);
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      if (!outArea.value) return;
+      await navigator.clipboard.writeText(outArea.value);
+      statusEl.textContent = "Copied filtered CSV to clipboard.";
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      if (!outArea.value) return;
+      const blob = new Blob([outArea.value], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "reviews-clean.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      statusEl.textContent = "Downloaded reviews-clean.csv.";
+    });
+
+    csvInput.value = SAMPLE_CSV;
+    analyze();
+  </script>
+</body>
+</html>
