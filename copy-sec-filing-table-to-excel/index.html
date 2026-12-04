@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Export SEC EDGAR Filing Tables to Excel CSV (10-K and 10-Q)</title>
+  <meta name="description" content="Extract 10-K and 10-Q HTML tables from SEC EDGAR filings into aligned Excel CSV or Google Sheets without manual column cleanup. Free local Chrome extension." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/copy-sec-filing-table-to-excel/" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do SEC HTML tables shift columns when pasted manually?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Filing tables combine multi-level year headers with colspan attributes. TableSkim expands colspan and rowspan accurately before exporting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does any filing data leave my computer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. TableSkim uses only activeTab and scripting and runs 100% locally."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">zalevsky tools</a>
+      <div class="nav-links">
+        <a href="../reviewpulse/">ReviewPulse</a>
+        <a href="../tableskim/">TableSkim</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">guide / sec edgar 10-k -> excel csv</div>
+      <h1>How to export SEC EDGAR 10-K and 10-Q tables to Excel CSV</h1>
+      <p class="lead">SEC EDGAR HTML filings use deeply nested colspan and rowspan headers that break normal browser copy-paste. TableSkim expands every merged cell into a clean 2D matrix so financial tables land in the right Excel columns.</p>
+      <div class="cta-row">
+        <a class="btn btn-green" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb" target="_blank" rel="noopener noreferrer">Install TableSkim Free</a>
+        <a class="btn btn-outline" href="../tableskim/">Extension Overview</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Key steps</h2>
+      <ul class="spec-list">
+        <li><strong>1. Open the SEC EDGAR filing in Chrome</strong><span>Navigate to any 10-K, 10-Q, or 8-K HTML document on sec.gov.</span></li>
+        <li><strong>2. Pick the exact financial statement</strong><span>Click TableSkim to list all tables on the page with row and column counts. Click one to highlight it on the page.</span></li>
+        <li><strong>3. Copy TSV or download UTF-8 CSV</strong><span>Copy straight into Excel/Google Sheets with Ctrl+V or download a clean RFC 4180 CSV file.</span></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <img class="shot" src="../assets/ts-preview.png" alt="TableSkim inline preview before exporting a complex HTML table" loading="lazy" />
+    </section>
+
+    <section class="section">
+      <h2>FAQ</h2>
+      <div class="faq">
+        <div class="faq-item"><h3>Why do SEC HTML tables shift columns when pasted manually?</h3><p>Filing tables combine multi-level year headers with colspan attributes. TableSkim expands colspan and rowspan accurately before exporting.</p></div>
+        <div class="faq-item"><h3>Does any filing data leave my computer?</h3><p>No. TableSkim uses only activeTab and scripting and runs 100% locally.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Zalevsky Tools</span>
+      <div class="nav-links">
+        <a href="../">All Tools</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

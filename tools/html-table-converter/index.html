@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free HTML Table to Markdown, CSV, TSV and JSON Converter (Colspan Support)</title>
+  <meta name="description" content="Convert any HTML table with colspan and rowspan into clean Markdown, UTF-8 Excel CSV, Google Sheets TSV, or JSON directly in your browser. 100% local." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/tools/html-table-converter/" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "HTML Table to Markdown, CSV, TSV and JSON Converter",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://zalevskyvova.github.io/tools/html-table-converter/",
+    "description": "Free client-side tool that expands colspan and rowspan in HTML tables and converts them to Markdown, Excel CSV, Google Sheets TSV, or JSON."
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../">zalevsky tools</a>
+      <div class="nav-links">
+        <a href="../../reviewpulse/">ReviewPulse</a>
+        <a href="../../tableskim/">TableSkim</a>
+        <a href="../../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">free web tool / 100% client-side</div>
+      <h1>HTML Table to Markdown, CSV, TSV and JSON Converter</h1>
+      <p class="lead">
+        Paste any HTML table below. Merged <code>colspan</code> and <code>rowspan</code> cells are expanded automatically before converting, and CSV output includes UTF-8 BOM and Excel formula protection. Nothing leaves your browser.
+      </p>
+    </section>
+
+    <section class="tool-box">
+      <div class="tool-controls">
+        <label class="tool-label" for="htmlInput">Input HTML (&lt;table&gt;...&lt;/table&gt;)</label>
+        <div class="tool-row">
+          <button id="sampleBtn" class="btn btn-outline" type="button">Load Sample with Colspan</button>
+          <button id="clearBtn" class="btn btn-outline" type="button">Clear</button>
+        </div>
+      </div>
+      <textarea id="htmlInput" class="tool-area" placeholder="<table><tr><th>Name</th><th colspan='2'>Q1 &amp; Q2</th></tr>...</table>"></textarea>
+
+      <div class="tool-controls">
+        <div class="tool-row">
+          <label class="tool-label" for="formatSelect">Output format</label>
+          <select id="formatSelect" class="tool-select">
+            <option value="markdown">Markdown (Notion / GitHub / ChatGPT)</option>
+            <option value="csv">CSV (Excel UTF-8 BOM, formula-safe)</option>
+            <option value="tsv">TSV (Google Sheets / Excel Ctrl+V)</option>
+            <option value="json">JSON (structured array)</option>
+          </select>
+        </div>
+        <div class="tool-row">
+          <button id="copyBtn" class="btn btn-green" type="button">Copy Output</button>
+          <button id="downloadBtn" class="btn btn-outline" type="button">Download File</button>
+        </div>
+      </div>
+
+      <textarea id="outArea" class="tool-area" readonly placeholder="Converted output will appear here..."></textarea>
+      <div id="statusEl" class="tool-status">Ready. Runs 100% locally in your browser.</div>
+    </section>
+
+    <section class="section">
+      <div class="callout">
+        <p><strong>Tired of inspecting HTML source?</strong> TableSkim detects classic HTML tables and modern React ARIA grids on any live webpage and exports them in 1 click (only 2 permissions, 100% local).</p>
+        <a class="btn btn-green" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb" target="_blank" rel="noopener noreferrer">Install TableSkim Free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Zalevsky Tools</span>
+      <div class="nav-links">
+        <a href="../../">All Tools</a>
+        <a href="../../tableskim/">TableSkim</a>
+        <a href="../../privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SAMPLE_HTML = `<table>
+  <tr><th>Region</th><th colspan="2">2026 Revenue</th></tr>
+  <tr><td rowspan="2">Europe</td><td>Q1: $124,500</td><td>+14%</td></tr>
+  <tr><td>Q2: $148,200</td><td>+19%</td></tr>
+  <tr><td>North America</td><td>$310,000</td><td>+22%</td></tr>
+</table>`;
+
+    const htmlInput = document.getElementById("htmlInput");
+    const formatSelect = document.getElementById("formatSelect");
+    const outArea = document.getElementById("outArea");
+    const statusEl = document.getElementById("statusEl");
+
+    function parseTableMatrix(html) {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const table = doc.querySelector("table");
+      if (!table) return [];
+      const rows = Array.from(table.querySelectorAll("tr"));
+      const grid = [];
+      rows.forEach((tr, rIdx) => {
+        if (!grid[rIdx]) grid[rIdx] = [];
+        let cIdx = 0;
+        for (const cell of Array.from(tr.children)) {
+          if (cell.tagName !== "TD" && cell.tagName !== "TH") continue;
+          while (grid[rIdx][cIdx] !== undefined) cIdx++;
+          const cs = Math.max(1, parseInt(cell.getAttribute("colspan") || "1", 10) || 1);
+          const rs = Math.max(1, parseInt(cell.getAttribute("rowspan") || "1", 10) || 1);
+          const clone = cell.cloneNode(true);
+          clone.querySelectorAll("script, style").forEach((n) => n.remove());
+          const text = (clone.textContent || "").replace(/\s+/g, " ").trim();
+          for (let r = 0; r < rs; r++) {
+            if (!grid[rIdx + r]) grid[rIdx + r] = [];
+            for (let c = 0; c < cs; c++) {
+              grid[rIdx + r][cIdx + c] = text;
+            }
+          }
+          cIdx += cs;
+        }
+      });
+      const width = grid.reduce((m, r) => Math.max(m, r.length), 0);
+      return grid
+        .filter((r) => r.some((v) => v && v.length > 0))
+        .map((r) => Array.from({ length: width }, (_, i) => r[i] ?? ""));
+    }
+
+    function escapeCsv(val) {
+      let s = String(val ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+      return s;
+    }
+
+    function toCSV(m) {
+      return "\uFEFF" + m.map((r) => r.map(escapeCsv).join(",")).join("\r\n");
+    }
+
+    function toTSV(m) {
+      return m.map((r) => r.map((c) => String(c ?? "").replace(/[\t\r\n]+/g, " ").trim()).join("\t")).join("\n");
+    }
+
+    function toMarkdown(m) {
+      if (!m.length) return "";
+      const cols = m[0].length;
+      const esc = (v) => String(v ?? "").replace(/\|/g, "\\|").replace(/[\r\n]+/g, " ").trim();
+      const rowStr = (r) => "| " + Array.from({ length: cols }, (_, i) => esc(r[i])).join(" | ") + " |";
+      return [rowStr(m[0]), "| " + Array(cols).fill("---").join(" | ") + " |", ...m.slice(1).map(rowStr)].join("\n") + "\n";
+    }
+
+    function toJSON(m) {
+      if (!m.length) return "[]";
+      const used = new Map();
+      const headers = m[0].map((h, i) => {
+        const base = String(h || "").trim() || `Column_${i + 1}`;
+        const n = used.get(base) || 0;
+        used.set(base, n + 1);
+        return n === 0 ? base : `${base}_${n + 1}`;
+      });
+      const out = m.slice(1).map((r) => {
+        const obj = {};
+        headers.forEach((k, i) => { obj[k] = r[i] ?? ""; });
+        return obj;
+      });
+      return JSON.stringify(out, null, 2);
+    }
+
+    function convert() {
+      const m = parseTableMatrix(htmlInput.value);
+      if (!m.length) {
+        outArea.value = "";
+        statusEl.textContent = htmlInput.value.trim()
+          ? "No <table> element found in input HTML."
+          : "Ready. Paste an HTML <table> or click Load Sample.";
+        return;
+      }
+      const fmt = formatSelect.value;
+      outArea.value = fmt === "csv" ? toCSV(m) : fmt === "tsv" ? toTSV(m) : fmt === "json" ? toJSON(m) : toMarkdown(m);
+      statusEl.textContent = `Converted ${m.length} rows x ${m[0].length} columns to ${fmt.toUpperCase()}.`;
+    }
+
+    document.getElementById("sampleBtn").addEventListener("click", () => {
+      htmlInput.value = SAMPLE_HTML;
+      convert();
+    });
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      htmlInput.value = "";
+      convert();
+    });
+    htmlInput.addEventListener("input", convert);
+    formatSelect.addEventListener("change", convert);
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      if (!outArea.value) return;
+      await navigator.clipboard.writeText(outArea.value);
+      statusEl.textContent = "Copied output to clipboard.";
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      if (!outArea.value) return;
+      const extMap = { markdown: "md", csv: "csv", tsv: "tsv", json: "json" };
+      const ext = extMap[formatSelect.value] || "txt";
+      const blob = new Blob([outArea.value], { type: "text/plain;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `table-export.${ext}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      statusEl.textContent = `Downloaded table-export.${ext}.`;
+    });
+
+    htmlInput.value = SAMPLE_HTML;
+    convert();
+  </script>
+</body>
+</html>
