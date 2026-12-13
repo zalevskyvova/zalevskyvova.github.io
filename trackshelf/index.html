@@ -3,20 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrackShelf for Suno: Library Manager, Folders, Tags, Ratings and Export</title>
-  <meta name="description" content="Free local browser extension for Suno. Rate tracks 1 to 5 stars, organize into folders (crates), add custom tags and notes, group duplicate versions, search your own library, and export CSV, Markdown, or JSON backups." />
+  <title>TrackShelf for Suno: Organize, Rate &amp; Export Suno Songs</title>
+  <meta name="description" content="Free local browser extension for Suno. Rate tracks 1-5 stars, organize into folders (crates), add tags and notes, search your library, and export CSV/JSON." />
   <link rel="canonical" href="https://zalevskyvova.github.io/trackshelf/" />
+  <link rel="icon" type="image/png" href="../assets/trackshelf-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TrackShelf for Suno: Organize, Rate &amp; Export Suno Songs" />
+  <meta property="og:description" content="Free local browser extension for Suno. Rate tracks 1-5 stars, organize into folders (crates), add tags and notes, search your library, and export CSV/JSON." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/trackshelf/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/trackshelf-1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TrackShelf for Suno: Organize, Rate &amp; Export Suno Songs" />
+  <meta name="twitter:description" content="Free local browser extension for Suno. Rate tracks 1-5 stars, organize into folders (crates), add tags and notes, search your library, and export CSV/JSON." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/trackshelf-1.png" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "TrackShelf for Suno: Library Manager, Tags and Export",
+    "softwareVersion": "0.1.0",
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Chrome, Firefox, Edge",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "url": "https://zalevskyvova.github.io/trackshelf/",
-    "description": "Local browser extension for organizing your Suno library with 1 to 5 star ratings, custom tags, folders (crates), notes, compound library search, version grouping, and CSV/Markdown/JSON export."
+    "downloadUrl": "https://chromewebstore.google.com/detail/ligcpmecedgeffaconkfpcpmakocfelp",
+    "screenshot": [
+      "https://zalevskyvova.github.io/assets/trackshelf-1.png",
+      "https://zalevskyvova.github.io/assets/trackshelf-2.png",
+      "https://zalevskyvova.github.io/assets/trackshelf-3.png"
+    ],
+    "author": { "@type": "Person", "name": "Vova Zalevsky" },
+    "description": "Free local browser extension for organizing your Suno library with 1 to 5 star ratings, custom tags, folders (crates), notes, compound library search, version grouping, and CSV/Markdown/JSON export."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "How to Rate, Tag and Find Your Best Suno Tracks | TrackShelf",
+    "description": "22-second walkthrough showing how to rate a track in Suno, tag it as Release Ready, leave a note, and find it again locally with TrackShelf.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/jYMrnMgl-7Q/maxresdefault.jpg",
+    "uploadDate": "2026-12-13T00:14:00+02:00",
+    "duration": "PT22S",
+    "contentUrl": "https://www.youtube.com/watch?v=jYMrnMgl-7Q",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/jYMrnMgl-7Q"
   }
   </script>
   <script type="application/ld+json">
@@ -29,7 +60,7 @@
         "name": "How do I organize Suno songs into folders and search my own library?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Install TrackShelf for Suno in Chrome, Firefox, or Edge, open suno.com, and click Rate on any song or open the TrackShelf panel. Assign 1 to 5 stars, create folders (crates) and custom tags inline, write short notes, and combine search text, crate, multiple tags, and minimum rating in one query."
+          "text": "Install TrackShelf for Suno in Chrome, open suno.com, and click Rate on any song or open the TrackShelf panel. Assign 1 to 5 stars, create folders (crates) and custom tags inline, write short notes, and combine search text, crate, multiple tags, and minimum rating in one query."
         }
       },
       {
@@ -39,13 +70,37 @@
           "@type": "Answer",
           "text": "No. TrackShelf never touches audio streams, never downloads MP3/WAV files, never captures tokens or cookies, and makes zero network requests. It reads only visible page metadata on suno.com and stores your ratings, tags, crates, and notes locally in browser storage."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Which permissions does TrackShelf request?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only storage and https://suno.com/*. It does not request access to all websites, tabs, cookies, downloads, or webRequest."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it send my prompts, notes, or tracks to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. TrackShelf has no backend, no account system, no analytics, and makes zero network requests. Everything stays in local browser storage on your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is TrackShelf affiliated with Suno?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. TrackShelf is an independent tool. It is not affiliated with, endorsed by, or sponsored by Suno, Inc. Suno is a trademark of Suno, Inc."
+        }
       }
     ]
   }
   </script>
 </head>
 <body>
-  <nav class="nav">
+  <nav class="nav" aria-label="Primary">
     <div class="wrap nav-inner">
       <a class="brand" href="../">zalevsky tools</a>
       <div class="nav-links">
@@ -57,22 +112,41 @@
     </div>
   </nav>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="hero">
-      <div class="kicker">trackshelf for suno v0.1.0 / free chrome, firefox &amp; edge extension</div>
+      <div class="kicker">trackshelf for suno v0.1.0 / free chrome extension (firefox &amp; edge in review)</div>
       <h1>Rate, tag, search, and organize your Suno library locally</h1>
       <p class="lead">
         Once your Suno library grows past a few hundred generations, finding the one winning take becomes painful. TrackShelf adds 1 to 5 star ratings, folders (crates), custom color tags, per-track notes, compound library search, duplicate version grouping, and clean CSV, Markdown, and JSON backups directly inside your browser.
       </p>
       <div class="cta-row">
-        <a class="btn btn-blue" href="../privacy.html">Privacy Policy</a>
-        <a class="btn btn-outline" href="#features">See Features</a>
+        <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/ligcpmecedgeffaconkfpcpmakocfelp" target="_blank" rel="noopener noreferrer">Add TrackShelf to Chrome</a>
+        <a class="btn btn-outline" href="#demo">Watch 22s Demo</a>
+        <a class="btn btn-outline" href="../privacy.html">Privacy Policy</a>
       </div>
     </section>
 
     <section class="grid-2">
-      <img class="shot" src="../assets/trackshelf-1.png" alt="TrackShelf for Suno inline star ratings, custom tags, crates, and notes" />
-      <img class="shot" src="../assets/trackshelf-2.png" alt="TrackShelf compound library search, multi-tag filters, and duplicate version grouping" />
+      <img class="shot" src="../assets/trackshelf-1.png" width="1280" height="800" fetchpriority="high" decoding="async" alt="TrackShelf for Suno inline star ratings, custom tags, crates, and notes" />
+      <img class="shot" src="../assets/trackshelf-2.png" width="1280" height="800" decoding="async" alt="TrackShelf compound library search, multi-tag filters, and duplicate version grouping" />
+    </section>
+
+    <section class="section" id="demo">
+      <h2>Watch the 22-second demo</h2>
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/jYMrnMgl-7Q"
+          title="How to Rate, Tag and Find Your Best Suno Tracks | TrackShelf"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="video-caption">
+        Quick walkthrough showing how to rate a track in Suno, tag it as Release Ready, leave a note, and find it again locally.
+        <a href="https://www.youtube.com/watch?v=jYMrnMgl-7Q" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+      </p>
     </section>
 
     <section class="section" id="features">
@@ -99,12 +173,20 @@
 
     <section class="section">
       <h2>Export and backup locally</h2>
-      <img class="shot" src="../assets/trackshelf-3.png" alt="TrackShelf CSV, Markdown, and JSON local backup export" loading="lazy" />
+      <img class="shot" src="../assets/trackshelf-3.png" width="1280" height="800" loading="lazy" decoding="async" alt="TrackShelf CSV, Markdown, and JSON local backup export" />
     </section>
 
     <section class="section">
       <h2>FAQ</h2>
       <div class="faq">
+        <div class="faq-item">
+          <h3>How do I organize Suno songs into folders and search my own library?</h3>
+          <p>Install TrackShelf for Suno in Chrome, open <code>suno.com</code>, and click Rate on any song or open the TrackShelf panel. Assign 1 to 5 stars, create folders (crates) and custom tags inline, write short notes, and combine search text, crate, multiple tags, and minimum rating in one query.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does TrackShelf download Suno audio or call Suno APIs?</h3>
+          <p>No. TrackShelf never touches audio streams, never downloads MP3/WAV files, never captures tokens or cookies, and makes zero network requests. It reads only visible page metadata on <code>suno.com</code> and stores your ratings, tags, crates, and notes locally in browser storage.</p>
+        </div>
         <div class="faq-item">
           <h3>Which permissions does TrackShelf request?</h3>
           <p>Only <code>storage</code> and <code>https://suno.com/*</code>. It does not request access to all websites, tabs, cookies, downloads, or webRequest.</p>
