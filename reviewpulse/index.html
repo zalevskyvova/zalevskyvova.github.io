@@ -6,6 +6,7 @@
   <title>ReviewPulse: Export Shopify, Trustpilot, Amazon, G2 and Capterra Reviews to CSV</title>
   <meta name="description" content="Free local Edge and Firefox extension that exports up to 20 pages of reviews from Shopify App Store, Trustpilot, Amazon, G2, and Capterra into UTF-8 Excel CSV or ChatGPT/Claude prompts." />
   <link rel="canonical" href="https://zalevskyvova.github.io/reviewpulse/" />
+  <link rel="icon" type="image/png" href="../assets/rp-icon.png" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
   {
@@ -37,7 +38,7 @@
         "name": "Does ReviewPulse send page data to an external server?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Everything runs locally in your active tab using only activeTab, scripting, and local Chrome storage."
+          "text": "No. Everything runs locally in your active tab using only activeTab, scripting, and local browser storage."
         }
       }
     ]
@@ -58,12 +59,13 @@
   </script>
 </head>
 <body>
-  <nav class="nav">
+  <nav class="nav" aria-label="Primary">
     <div class="wrap nav-inner">
       <a class="brand" href="../">zalevsky tools</a>
       <div class="nav-links">
         <a href="./" class="active">ReviewPulse</a>
         <a href="../tableskim/">TableSkim</a>
+        <a href="../trackshelf/">TrackShelf</a>
         <a href="../privacy.html">Privacy</a>
       </div>
     </div>
@@ -83,8 +85,8 @@
     </section>
 
     <section class="grid-2">
-      <img class="shot" src="../assets/rp-extract.png" alt="ReviewPulse multi-page review extraction" />
-      <img class="shot" src="../assets/rp-ai.png" alt="ReviewPulse ChatGPT and Claude prompt output" />
+      <img class="shot" width="1280" height="800" src="../assets/rp-extract.png" alt="ReviewPulse multi-page review extraction" />
+      <img class="shot" width="1280" height="800" src="../assets/rp-ai.png" alt="ReviewPulse ChatGPT and Claude prompt output" />
     </section>
 
     <section class="section">
@@ -131,7 +133,7 @@
           <p>Open any review page on Shopify App Store, Trustpilot, Amazon, G2, or Capterra, open ReviewPulse, pick up to 20 pages, and click Extract Reviews. Then click Download CSV or Copy for ChatGPT / Claude.</p>
         </div>
         <div class="faq-item">
-          <h3>Which Chrome permissions does it ask for?</h3>
+          <h3>Which browser permissions does it ask for?</h3>
           <p>Only <code>activeTab</code>, <code>scripting</code>, and <code>storage</code>. It does not run in the background and does not ask for access to all websites.</p>
         </div>
         <div class="faq-item">
@@ -147,6 +149,7 @@
       <span>ReviewPulse by Vova Zalevsky</span>
       <div class="nav-links">
         <a href="../tableskim/">TableSkim</a>
+        <a href="../trackshelf/">TrackShelf</a>
         <a href="../privacy.html">Privacy Policy</a>
       </div>
     </div>
