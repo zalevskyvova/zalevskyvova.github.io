@@ -93,8 +93,10 @@
         TabSpine is a fast, local-first Manifest V3 tree tab outliner and session manager built for power users with hundreds or thousands of tabs. Use Chrome's native Side Panel or a separate window, rely on crash-safe IndexedDB recovery, and import 10+ MB Tabs Outliner HTML or JSON backups for free with zero truncation.
       </p>
       <div class="cta-row">
-        <a class="btn btn-blue" href="../tabs-outliner-alternative/">Migrating from Tabs Outliner?</a>
-        <a class="btn btn-outline" href="#free-vs-pro">Free vs Pro</a>
+        <a class="btn btn-blue" href="#pricing">Pricing &amp; Pro License</a>
+        <a class="btn btn-outline" href="../tabs-outliner-alternative/">Migrating from Tabs Outliner?</a>
+        <a class="btn btn-outline" href="./terms/">Terms</a>
+        <a class="btn btn-outline" href="./refund/">14-Day Refund Policy</a>
         <a class="btn btn-outline" href="./privacy/">Privacy Policy</a>
       </div>
     </section>
@@ -129,8 +131,11 @@
       </ul>
     </section>
 
-    <section class="section" id="free-vs-pro">
-      <h2>Free forever vs TabSpine Pro</h2>
+    <section class="section" id="pricing">
+      <h2>Pricing: Free forever vs TabSpine Pro</h2>
+      <p class="lead" style="margin-bottom: 16px;">
+        TabSpine Pro is a single one-time payment of <strong>$15 USD</strong> (launch price; $19 USD regular, plus applicable local tax at checkout via Paddle.com, our Merchant of Record). Includes up to 10 active Chrome/Edge profiles on one key and a <a href="./refund/">14-day refund policy</a>.
+      </p>
       <div class="table-wrap">
         <table class="compare-table">
           <thead>
@@ -189,6 +194,16 @@
           </tbody>
         </table>
       </div>
+      <div class="callout" style="margin-top: 16px;" id="retrieve-key">
+        <div style="width: 100%;">
+          <p style="margin-bottom: 8px;"><strong>Already purchased TabSpine Pro?</strong> Enter your Paddle Transaction ID (<code>txn_...</code> from your Paddle receipt) to view or copy your license key anytime.</p>
+          <div class="tool-row">
+            <input id="tx-input" class="tool-input" type="text" placeholder="txn_01..." style="min-width: 240px;" />
+            <button id="tx-lookup-btn" class="btn btn-blue" type="button">Get License Key</button>
+          </div>
+          <div id="tx-result" class="tool-status" style="margin-top: 8px;"></div>
+        </div>
+      </div>
     </section>
 
     <section class="section">
@@ -218,12 +233,54 @@
     <div class="wrap footer-inner">
       <span>TabSpine by Vova Zalevsky</span>
       <div class="nav-links">
-        <a href="../tabs-outliner-alternative/">Tabs Outliner Alternative</a>
-        <a href="../trackshelf/">TrackShelf</a>
+        <a href="./terms/">Terms of Service</a>
+        <a href="./refund/">Refund Policy</a>
         <a href="./privacy/">Privacy Policy</a>
+        <a href="mailto:zalevskyvova@gmail.com">Support</a>
         <a href="../">All Tools</a>
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      const WORKER_BASE = 'https://tabspine-license.zalevsky-hub.workers.dev';
+      const input = document.getElementById('tx-input');
+      const btn = document.getElementById('tx-lookup-btn');
+      const out = document.getElementById('tx-result');
+      if (!input || !btn || !out) return;
+
+      async function lookup(txId) {
+        const clean = txId.trim();
+        if (!clean) {
+          out.textContent = 'Enter your Paddle transaction ID (starts with txn_).';
+          return;
+        }
+        out.textContent = 'Looking up license key...';
+        try {
+          const res = await fetch(WORKER_BASE + '/api/licenses/by-transaction?tx=' + encodeURIComponent(clean));
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.license_key) {
+            out.textContent = '';
+            out.append('Your TabSpine Pro key: ');
+            const codeEl = document.createElement('code');
+            codeEl.textContent = String(data.license_key);
+            out.append(codeEl);
+            out.append(' (paste into TabSpine Settings -> Upgrade to Pro).');
+          } else {
+            out.textContent = data.error || 'Key not ready yet. If you just completed checkout, wait 5 seconds and try again.';
+          }
+        } catch {
+          out.textContent = 'Could not reach license server. Please try again in a moment or email zalevskyvova@gmail.com.';
+        }
+      }
+
+      btn.addEventListener('click', () => lookup(input.value));
+      const txParam = new URLSearchParams(window.location.search).get('tx');
+      if (txParam) {
+        input.value = txParam;
+        lookup(txParam);
+      }
+    })();
+  </script>
 </body>
 </html>

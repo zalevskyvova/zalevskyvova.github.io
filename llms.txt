@@ -12,7 +12,8 @@ Free, privacy-first browser extensions and local web tools built by Vova Zalevsk
 ## Policies
 
 - [Privacy Policy](https://zalevskyvova.github.io/privacy.html): Local-only storage, zero telemetry, zero external servers.
-- [TabSpine Privacy Policy](https://zalevskyvova.github.io/tabspine/privacy/): Local IndexedDB tab storage, incognito excluded, optional Lemon Squeezy Pro key check only.
+- [TabSpine Privacy Policy](https://zalevskyvova.github.io/tabspine/privacy/): Local IndexedDB tab storage, incognito excluded, Paddle MoR payments, lightweight Cloudflare Worker license key check only.
+- [TabSpine Terms of Service](https://zalevskyvova.github.io/tabspine/terms/) and [Refund Policy](https://zalevskyvova.github.io/tabspine/refund/): One-time lifetime license for up to 10 Chrome profiles, 14-day full refund policy via Paddle.com.
 
 ## Migration Guides
 
