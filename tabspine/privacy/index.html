@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TabSpine Privacy Policy | Zalevsky Tools</title>
-  <meta name="description" content="Privacy Policy for TabSpine - Tree Tab Outliner &amp; Session Manager. 100% local IndexedDB storage, zero telemetry, zero remote servers, incognito excluded." />
+  <meta name="description" content="Privacy Policy for TabSpine - Tree Tab Outliner &amp; Session Manager. Local tab storage, private browsing exclusions, Paddle payments and Pro license verification." />
   <link rel="canonical" href="https://zalevskyvova.github.io/tabspine/privacy/" />
   <link rel="icon" type="image/png" href="../../assets/tabspine-icon.png" />
   <link rel="stylesheet" href="../../styles.css" />
@@ -41,7 +41,8 @@
 
         <div class="faq-item">
           <h3>2. Payments and Optional Pro License Verification</h3>
-          <p>TabSpine Pro purchases are processed by <strong>Paddle.com</strong> as our Merchant of Record (see Paddle's Privacy Policy for billing data handled during checkout). When you enter a Pro license key inside TabSpine Settings, the extension contacts our lightweight license verification endpoint (<code>https://tabspine-license.zalevsky-hub.workers.dev/api/licenses/*</code>) strictly to activate, periodically validate (at most once every 7 days), or deactivate your license key. Only your license key and a randomly generated local profile identifier (<code>TabSpine-&lt;random-id&gt;</code>) are transmitted. No tab URLs, titles, or personal browsing data are ever sent.</p>
+          <p>TabSpine Pro purchases are processed by <strong>Paddle.com</strong> as our Merchant of Record (see Paddle's Privacy Policy for billing data handled during checkout). The website loads Paddle Checkout when you choose to buy or follow a Paddle payment link. After checkout or when you request your key, the website sends your transaction ID to our license server to retrieve your key. Keep this ID private.</p>
+          <p>When you enter a Pro license key inside TabSpine Settings, the extension contacts our lightweight license verification endpoint (<code>https://tabspine-license.zalevsky-hub.workers.dev/api/licenses/*</code>) strictly to activate, periodically validate (at most once every 7 days), or deactivate your license key. Only your license key and a randomly generated local profile identifier (<code>TabSpine-&lt;random-id&gt;</code>) are transmitted. No tab URLs, titles, or personal browsing data are ever sent.</p>
         </div>
 
         <div class="faq-item">
