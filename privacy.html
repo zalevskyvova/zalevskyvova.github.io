@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy: Zalevsky Tools (ReviewPulse, TableSkim and TrackShelf for Suno)</title>
-  <meta name="description" content="Privacy Policy for ReviewPulse, TableSkim, and TrackShelf for Suno browser extensions. Local browser storage only, no external servers, no analytics." />
+  <title>Privacy Policy: Zalevsky Tools (TabSpine, TrackShelf, ReviewPulse and TableSkim)</title>
+  <meta name="description" content="Privacy Policy for TabSpine, TrackShelf for Suno, ReviewPulse, and TableSkim browser extensions. Local browser storage only, no external servers storing user data, no analytics." />
   <link rel="canonical" href="https://zalevskyvova.github.io/privacy.html" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
@@ -14,9 +14,10 @@
     <div class="wrap nav-inner">
       <a class="brand" href="./">zalevsky tools</a>
       <div class="nav-links">
+        <a href="./tabspine/">TabSpine</a>
+        <a href="./trackshelf/">TrackShelf</a>
         <a href="./reviewpulse/">ReviewPulse</a>
         <a href="./tableskim/">TableSkim</a>
-        <a href="./trackshelf/">TrackShelf</a>
         <a href="./privacy.html" class="active">Privacy</a>
       </div>
     </div>
@@ -24,9 +25,9 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="kicker">privacy policy / updated dec 9, 2026</div>
+      <div class="kicker">privacy policy / updated dec 20, 2026</div>
       <h1>Local processing only. Zero tracking.</h1>
-      <p class="lead">This policy covers ReviewPulse, TableSkim, and TrackShelf for Suno browser extensions across Chrome, Firefox, and Microsoft Edge.</p>
+      <p class="lead">This policy covers TabSpine, TrackShelf for Suno, ReviewPulse, and TableSkim browser extensions across Chrome, Firefox, and Microsoft Edge.</p>
     </section>
 
     <section class="section">
@@ -44,8 +45,12 @@
           <p>CSV, Markdown, and JSON backup files are generated locally inside your browser and saved directly to your device. In TrackShelf for Suno, you can delete individual track records or clear all local data at any time from Settings, or uninstall the extension to remove stored data.</p>
         </div>
         <div class="faq-item">
-          <h3>4. No analytics, remote code, or affiliation</h3>
-          <p>All three extensions run locally with no analytics SDKs, no tracking pixels, no ads, and no remote code execution. TrackShelf for Suno is an independent tool and is not affiliated with, endorsed by, or sponsored by Suno, Inc. Suno is a trademark of Suno, Inc.</p>
+          <h3>4. TabSpine local storage and optional Pro license check</h3>
+          <p>TabSpine stores all tab trees, saved sessions, notes, snapshots, and trash entries locally in <code>IndexedDB</code> and <code>chrome.storage.local</code>, and ignores Incognito windows completely. It uses <code>tabs</code>, <code>tabGroups</code>, <code>sidePanel</code>, <code>storage</code>, <code>unlimitedStorage</code>, <code>alarms</code>, and <code>favicon</code> (plus optional <code>downloads</code> if enabled). If you activate an optional Pro license key, TabSpine contacts only the public Lemon Squeezy License API (<code>api.lemonsqueezy.com</code>) with your license key and a random local profile ID - never your tabs or URLs. See the dedicated <a href="./tabspine/privacy/">TabSpine Privacy Policy</a>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>5. No analytics, remote code, or affiliation</h3>
+          <p>All extensions run locally with no analytics SDKs, no tracking pixels, no ads, and no remote code execution. TrackShelf for Suno is independent and not affiliated with Suno, Inc. TabSpine is independent and not affiliated with Tabs Outliner or its developer.</p>
         </div>
       </div>
     </section>

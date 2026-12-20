@@ -55,6 +55,7 @@ code {
   padding: 1px 5px;
   border-radius: 4px;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .wrap {
@@ -431,7 +432,48 @@ h1 {
   max-width: 620px;
 }
 
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.compare-table thead th {
+  background: var(--subtle);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-table td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
 @media (max-width: 600px) {
+  .compare-table td:first-child {
+    white-space: normal;
+  }
   .hero {
     padding: 32px 0 20px;
   }

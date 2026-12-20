@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabs Outliner Alternative (MV3, Side Panel &amp; Full Tree Import) | TabSpine</title>
+  <meta name="description" content="Looking for a Manifest V3 Tabs Outliner alternative? TabSpine gives you Chrome Side Panel or separate window mode, crash recovery, multi-profile Pro licensing, and free lossless import of 10+ MB Tabs Outliner HTML and JSON trees." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/tabs-outliner-alternative/" />
+  <link rel="icon" type="image/png" href="../assets/tabspine-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Tabs Outliner Alternative (MV3, Side Panel &amp; Full Tree Import) | TabSpine" />
+  <meta property="og:description" content="Clean Manifest V3 replacement for Tabs Outliner with Chrome Side Panel or detached window, crash-safe IndexedDB storage, multi-profile Pro key, and free 10+ MB lossless HTML/JSON tree import." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/tabs-outliner-alternative/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I migrate my tree from Tabs Outliner to TabSpine?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In Tabs Outliner, expand the branches you want to export and press Ctrl+S to save the HTML file (or export a JSON/.tree backup). Open TabSpine, click the Import/Export icon in the top bar, drop the file into the dropzone, preview the exact window/tab/note counts, and click Import Tree. TabSpine automatically saves a pre-import safety snapshot first."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do other Tabs Outliner alternatives drop 90% of my tabs on import?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many extensions hit chrome.storage.local size quotas, reject files over 1 MB, or fail on Tabs Outliner's nested DOM structure. TabSpine uses a streaming iterative parser tested directly against real Tabs Outliner HTML exports and 10+ MB (10,000-node) trees stored in normalized IndexedDB."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does TabSpine force Chrome Side Panel or can I use a separate window like Tabs Outliner?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can choose either mode anytime. TabSpine works inside Chrome's native Side Panel by default and includes a 1-click pop-out toggle to run in a separate companion window with remembered bounds."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will my Pro license work on multiple Chrome profiles?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. One one-time TabSpine Pro license key works across all your Chrome profiles and computers, without being locked to a single Google Chrome account."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">zalevsky tools</a>
+      <div class="nav-links">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="./" class="active">Tabs Outliner Alternative</a>
+        <a href="../trackshelf/">TrackShelf</a>
+        <a href="../tabspine/privacy/">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="kicker">migration guide / manifest v3 tabs outliner alternative</div>
+      <h1>Tabs Outliner Alternative: Manifest V3, Side Panel &amp; Lossless Full Tree Import</h1>
+      <p class="lead">
+        Tabs Outliner pioneered hierarchical tab trees in Chrome, but years without updates, Manifest V2 deprecation, single-profile license lock-in, and accidental tree wipes pushed power users to look for a clean modern replacement. Most alternatives cap nesting at 2 levels, force Side Panel, require a cloud login, or drop 90% of large imports. <strong>TabSpine</strong> fixes every one of those pain points locally in pure Manifest V3.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="../tabspine/">Explore TabSpine</a>
+        <a class="btn btn-outline" href="#how-to-migrate">20-Second Migration Guide</a>
+        <a class="btn btn-outline" href="#comparison">Feature Comparison</a>
+        <a class="btn btn-outline" href="../tabspine/privacy/">Privacy Policy</a>
+      </div>
+    </section>
+
+    <section class="section" id="comparison">
+      <h2>TabSpine vs Tabs Outliner &amp; legacy alternatives</h2>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Requirement</th>
+              <th>Tabs Outliner (Legacy)</th>
+              <th>TabSpine (MV3)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Chrome Manifest V3</td>
+              <td>Legacy architecture, unmaintained</td>
+              <td>Built from scratch for Manifest V3 (Chrome &amp; Edge)</td>
+            </tr>
+            <tr>
+              <td>Display mode</td>
+              <td>Detached popup window only</td>
+              <td>Chrome Side Panel OR Detached Window (1-click toggle)</td>
+            </tr>
+            <tr>
+              <td>Lossless 10+ MB import</td>
+              <td>Native only</td>
+              <td>Free lossless HTML (Ctrl+S) + JSON/.tree import (10,000+ nodes, 0% loss)</td>
+            </tr>
+            <tr>
+              <td>Nesting depth &amp; Tab Groups</td>
+              <td>Unlimited depth, no native Chrome Tab Groups</td>
+              <td>Unlimited depth + two-way native Chrome Tab Groups sync</td>
+            </tr>
+            <tr>
+              <td>Accidental delete &amp; crash safety</td>
+              <td>Frequent user reports of lost trees</td>
+              <td>Normalized IndexedDB + Crash Reconciler + Ctrl+Z Undo &amp; 50-item Trash</td>
+            </tr>
+            <tr>
+              <td>Saved tab lifecycle</td>
+              <td>Single node toggles saved/open</td>
+              <td>Single node toggles saved/open; closing in Chrome returns it safely to Saved</td>
+            </tr>
+            <tr>
+              <td>Pro licensing</td>
+              <td>Locked to 1 Google Chrome profile</td>
+              <td>One-time key ($15 launch / $19 regular) valid across all your Chrome profiles</td>
+            </tr>
+            <tr>
+              <td>Account / Cloud requirement</td>
+              <td>Optional Google Drive sync</td>
+              <td>100% local, zero servers, zero logins, incognito excluded</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="how-to-migrate">
+      <h2>How to move your Tabs Outliner tree to TabSpine without losing a tab</h2>
+      <ul class="spec-list">
+        <li>
+          <strong>1. Export your tree from Tabs Outliner</strong>
+          <span>In the Tabs Outliner window, click Expand All so collapsed branches are included, then press <code>Ctrl+S</code> (Save Page) to save <code>Tabs Outliner.html</code>. If you have a JSON or <code>.tree</code> backup file, TabSpine reads that too.</span>
+        </li>
+        <li>
+          <strong>2. Drop the file into TabSpine Import</strong>
+          <span>Open TabSpine in Chrome Side Panel or separate window, click the Import/Export icon in the top bar, and drop your <code>.html</code> or <code>.json</code> file. TabSpine detects the exact Tabs Outliner format automatically and strips the empty Tabs Outliner self-popup window.</span>
+        </li>
+        <li>
+          <strong>3. Preview exact counts and commit safely</strong>
+          <span>Check the preview (exact counts of windows, groups, tabs, and notes), choose Append at bottom (safest) or Replace saved sessions, and click Import Tree. TabSpine automatically records a pre-import safety snapshot before touching your saved tree.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Why heavy tab users stay on TabSpine</h2>
+      <ul class="spec-list">
+        <li>
+          <strong>Zero staircase bug on New Tabs</strong>
+          <span>Pressing Ctrl+T or + opens clean sibling tabs at window level, while Ctrl+Click / middle-click on a link nests the new page underneath its opener tab automatically.</span>
+        </li>
+        <li>
+          <strong>60fps virtualized scrolling at 10,000+ tabs</strong>
+          <span>Lightweight Preact virtual list renders only rows on screen, paired with automatic Light and Dark themes and compact 28px density.</span>
+        </li>
+        <li>
+          <strong>Pro power tools without a subscription</strong>
+          <span>Scheduled hourly/daily local snapshot backups with 1-click rollback, optional automatic JSON export to Downloads, instant full-tree search &amp; duplicate finder, keyboard navigation, and 1-click Markdown branch copy.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>FAQ</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>Is Tabs Outliner import really free in TabSpine?</h3>
+          <p>Yes. Importing large Tabs Outliner HTML and JSON backups (10+ MB, 10,000+ nodes) and exporting portable TabSpine JSON backups are 100% free forever with no item limits.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What happens if Chrome crashes or restarts?</h3>
+          <p>On startup, TabSpine matches restored live Chrome windows to your tree by URL sequence and rebinds every tab while keeping custom titles, notes, and nesting intact. Any open window that Chrome failed to restore is safely preserved as a saved session instead of being deleted.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does TabSpine require an account or upload my tabs?</h3>
+          <p>No. TabSpine has zero backend servers and never uploads your browsing history, tab URLs, or notes. Incognito windows are never recorded. See the <a href="../tabspine/privacy/">TabSpine Privacy Policy</a>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Disclaimer</h3>
+          <p>TabSpine is an independent product by Zalevsky Tools. It is not affiliated with, endorsed by, or sponsored by Tabs Outliner or its developer. Tabs Outliner is a trademark of its respective owner.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="callout">
+        <p><strong>Ready to switch?</strong> Review the full feature matrix, keyboard shortcuts, and local privacy guarantees on the TabSpine overview page.</p>
+        <a class="btn btn-blue" href="../tabspine/">Go to TabSpine Overview</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>TabSpine by Vova Zalevsky</span>
+      <div class="nav-links">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="../tabspine/privacy/">Privacy Policy</a>
+        <a href="../">All Tools</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

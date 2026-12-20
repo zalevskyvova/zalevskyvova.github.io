@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabSpine Privacy Policy | Zalevsky Tools</title>
+  <meta name="description" content="Privacy Policy for TabSpine - Tree Tab Outliner &amp; Session Manager. 100% local IndexedDB storage, zero telemetry, zero remote servers, incognito excluded." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/tabspine/privacy/" />
+  <link rel="icon" type="image/png" href="../../assets/tabspine-icon.png" />
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <nav class="nav" aria-label="Primary">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../">zalevsky tools</a>
+      <div class="nav-links">
+        <a href="../">TabSpine</a>
+        <a href="../../tabs-outliner-alternative/">Tabs Outliner Alternative</a>
+        <a href="../../trackshelf/">TrackShelf</a>
+        <a href="../../privacy.html" class="active">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="kicker">tabspine privacy policy / updated dec 20, 2026</div>
+      <h1>100% local tab trees. Zero browsing telemetry.</h1>
+      <p class="lead">
+        TabSpine - Tree Tab Outliner &amp; Session Manager stores your open windows, saved sessions, tab hierarchies, notes, snapshots, and trash recovery buffer strictly inside your local browser storage (<code>IndexedDB</code> and <code>chrome.storage.local</code>).
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="faq">
+        <div class="faq-item">
+          <h3>1. Data we never collect</h3>
+          <p>TabSpine does not collect, transmit, sell, or share your browsing history, tab URLs, page titles, notes, window trees, or backups. There are no analytics SDKs, no crash telemetry, no tracking pixels, no user accounts, and no backend servers storing your tabs. Incognito and InPrivate windows are strictly ignored and never saved to <code>IndexedDB</code>.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>2. Optional Pro license verification</h3>
+          <p>If you purchase TabSpine Pro and enter a license key in Settings, TabSpine contacts the public Lemon Squeezy License API (<code>https://api.lemonsqueezy.com/v1/licenses/*</code>) - or Gumroad if configured - strictly to activate, periodically validate (at most once every 7 days), or deactivate your license key. Only your license key and a randomly generated local profile identifier (<code>TabSpine-&lt;random-id&gt;</code>) are transmitted. No tab URLs, titles, or personal browsing data are ever sent.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>3. Permissions used</h3>
+          <p>
+            <code>tabs</code> and <code>tabGroups</code>: synchronize live windows, tabs, link-opener nesting, and native Chrome Tab Groups with your local tree.<br />
+            <code>sidePanel</code>: display TabSpine inside Chrome's native Side Panel.<br />
+            <code>storage</code> and <code>unlimitedStorage</code>: persist preferences, large tab trees (10,000+ nodes), and local backup snapshots without hitting small storage caps.<br />
+            <code>alarms</code>: trigger optional scheduled local auto-backups (Pro) and periodic license revalidation.<br />
+            <code>favicon</code>: display cached site icons locally from your browser without making external requests.<br />
+            <code>downloads</code> (optional, requested only if enabled): automatically save scheduled JSON backup files to your Downloads folder.<br />
+            <code>https://api.lemonsqueezy.com/*</code> (optional, requested only when activating Pro): verify your license key.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>4. Exports, backups, and data control</h3>
+          <p>Manual JSON exports, Tabs Outliner HTML/JSON imports, and Markdown branch copies run completely offline inside your browser. You can delete individual items, empty Trash, clear snapshots, or uninstall TabSpine at any time to remove all locally stored data.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>5. Independent product disclaimer</h3>
+          <p>TabSpine is an independent tool by Zalevsky Tools. It is not affiliated with, endorsed by, or sponsored by Tabs Outliner or its developer. Tabs Outliner is a trademark of its respective owner.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>TabSpine by Vova Zalevsky</span>
+      <div class="nav-links">
+        <a href="../">TabSpine Overview</a>
+        <a href="../../tabs-outliner-alternative/">Tabs Outliner Alternative</a>
+        <a href="../../privacy.html">All Policies</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
