@@ -23,6 +23,8 @@ body { background: var(--surface); }
 .btn { gap: 9px; min-height: 46px; padding: 12px 19px; font-size: 15px; }
 .btn .icon { width: 18px; }
 .btn:disabled { cursor: wait; opacity: .7; }
+.chrome-install:disabled { cursor: not-allowed; opacity: 1; background: #365eab; }
+.chrome-install span { border-left: 1px solid #ffffff70; padding-left: 9px; font-size: 12px; font-weight: 500; }
 .nav-inner { padding: 0 20px; }
 .brand { font-size: 16px; letter-spacing: -.045em; }
 .nav-links { gap: 8px 28px; }
@@ -308,9 +310,11 @@ details[open] summary::after { content: "-"; }
   #tx-input { min-height: 44px; }
   .footer .nav-links { font-size: 13px; }
 }
-@media (max-width: 410px) {
+@media (max-width: 440px), (min-width: 821px) and (max-width: 900px) {
   .cta-row { gap: 7px; }
   .cta-row .btn { padding-inline: 10px; font-size: 13px; gap: 6px; }
+  .chrome-install span { padding-left: 6px; }
+  .cta-row a .icon { display: none; }
 }
 @media (max-width: 355px) {
   .product { gap: 6px; }
