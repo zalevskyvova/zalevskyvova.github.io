@@ -9,6 +9,7 @@
   const query = new URLSearchParams(location.search);
   const paymentLink = !query.has("tx") && transaction.test(query.get("_ptxn"));
   let initialized = false;
+  let completed = false;
 
   function checkoutError() {
     buy.disabled = false;
@@ -16,7 +17,10 @@
   }
 
   function onCheckout(event) {
+    if (completed && event.name !== "checkout.completed") return;
     if (event.name === "checkout.completed") {
+      completed = true;
+      buy.disabled = true;
       const id = event.data?.transaction_id;
       if (transaction.test(id)) {
         location.replace("?tx=" + id + "#retrieve-key");

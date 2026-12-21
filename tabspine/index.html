@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin" />
   <title>TabSpine - Tree Tab Outliner &amp; Session Manager for Chrome &amp; Edge</title>
-  <meta name="description" content="Manifest V3 tree tab outliner and session manager for Chrome Side Panel or separate window. Unlimited depth, crash recovery, and free lossless import from Tabs Outliner HTML/JSON backups." />
+  <meta name="description" content="Manifest V3 tree tab outliner and session manager for Chrome Side Panel or separate window. Unlimited depth, crash recovery, and free import from Tabs Outliner HTML/JSON backups." />
   <link rel="canonical" href="https://zalevskyvova.github.io/tabspine/" />
   <link rel="icon" type="image/png" href="../assets/tabspine-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TabSpine - Tree Tab Outliner &amp; Session Manager" />
-  <meta property="og:description" content="Unlimited tree tab outliner and session manager for Chrome and Edge. Native Side Panel or detached window, crash-safe IndexedDB sync, and free lossless Tabs Outliner import." />
+  <meta property="og:description" content="Unlimited tree tab outliner and session manager for Chrome and Edge. Native Side Panel or detached window, local IndexedDB storage, and free Tabs Outliner import." />
   <meta property="og:url" content="https://zalevskyvova.github.io/tabspine/" />
   <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="../styles.css" />
@@ -28,7 +28,7 @@
     ],
     "url": "https://zalevskyvova.github.io/tabspine/",
     "author": { "@type": "Person", "name": "Vova Zalevsky" },
-    "description": "Clean Manifest V3 tree tab outliner and session manager with Chrome Side Panel and separate window modes, crash recovery, unlimited depth, and free lossless import of 10+ MB Tabs Outliner HTML and JSON backups."
+    "description": "Clean Manifest V3 tree tab outliner and session manager with Chrome Side Panel and separate window modes, crash recovery, unlimited depth, and free import of 10+ MB Tabs Outliner HTML and JSON backups."
   }
   </script>
   <script type="application/ld+json">
@@ -41,7 +41,7 @@
         "name": "Can TabSpine import large Tabs Outliner backups without losing tabs?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. TabSpine includes a free lossless parser for both Tabs Outliner Ctrl+S HTML exports and JSON/.tree backups, tested on 10+ MB files with 10,000+ nodes and zero truncation. A safety snapshot is created automatically before every import."
+          "text": "Yes. TabSpine includes a free parser for both Tabs Outliner Ctrl+S HTML exports and JSON/.tree backups, tested on 10+ MB files with 10,000 items. A safety snapshot is created automatically before every import."
         }
       },
       {
@@ -88,10 +88,10 @@
 
   <main class="wrap" id="main">
     <section class="hero">
-      <div class="kicker">tabspine v1.0 / manifest v3 chrome &amp; edge extension / 100% local</div>
+      <div class="kicker">tabspine v1.0 / manifest v3 chrome &amp; edge extension / local tab storage</div>
       <h1>Organize open tabs, windows, and saved sessions in an unlimited tree</h1>
       <p class="lead">
-        TabSpine is a fast, local-first Manifest V3 tree tab outliner and session manager built for power users with hundreds or thousands of tabs. Use Chrome's native Side Panel or a separate window, rely on crash-safe IndexedDB recovery, and import 10+ MB Tabs Outliner HTML or JSON backups for free with zero truncation.
+        TabSpine is a fast, local-first Manifest V3 tree tab outliner and session manager built for power users with hundreds or thousands of tabs. Use Chrome's native Side Panel or a separate window, recover saved sessions and import Tabs Outliner HTML or JSON backups for free.
       </p>
       <div class="cta-row">
         <a class="btn btn-blue" href="#pricing">Pricing &amp; Pro License</a>
@@ -118,15 +118,15 @@
           <span>Move individual tabs or entire nested branches across open windows and saved sessions. Dragging open tabs into a saved session unloads them from RAM cleanly.</span>
         </li>
         <li>
-          <strong>Free lossless Tabs Outliner import (10+ MB)</strong>
-          <span>Import real Tabs Outliner HTML (Ctrl+S) and JSON/.tree backups with 10,000+ nodes, preserving windows, groups, notes, and hierarchy. No 10% cap, no 1 MB limit.</span>
+          <strong>Free Tabs Outliner import</strong>
+          <span>Preview windows, groups, tabs and notes before you import. Tested on HTML and JSON backups over 10 MB with 10,000 items.</span>
         </li>
         <li>
-          <strong>Crash-safe sync, Undo &amp; Trash</strong>
+          <strong>Session recovery, Undo &amp; Trash</strong>
           <span>Per-node atomic IndexedDB commits, cold-start crash reconciliation that saves un-restored windows instead of wiping them, plus instant Ctrl+Z Undo and a 50-item Trash buffer.</span>
         </li>
         <li>
-          <strong>60fps virtualized list for 10,000+ nodes</strong>
+          <strong>Virtual scrolling for large trees</strong>
           <span>Only visible rows render in the viewport, keeping scrolling smooth on massive multi-year tab archives without bloating Chrome memory.</span>
         </li>
       </ul>
@@ -169,7 +169,7 @@
               <td>Included</td>
             </tr>
             <tr>
-              <td>Lossless Tabs Outliner import (HTML + JSON, 10+ MB)</td>
+              <td>Tabs Outliner import (HTML and JSON)</td>
               <td>Included</td>
               <td>Included</td>
             </tr>
@@ -186,7 +186,7 @@
             <tr>
               <td>Full-tree instant search &amp; duplicate URL finder</td>
               <td>-</td>
-              <td>Included (sub-50ms on 10,000 nodes)</td>
+              <td>Included</td>
             </tr>
             <tr>
               <td>Keyboard-first outliner navigation &amp; Markdown copy</td>
@@ -223,7 +223,7 @@
       <div class="faq">
         <div class="faq-item">
           <h3>Can TabSpine import large Tabs Outliner backups without losing tabs?</h3>
-          <p>Yes. TabSpine parses both Tabs Outliner Ctrl+S HTML exports and JSON/.tree backups completely locally and for free. It is benchmarked on 10+ MB files with 10,000 nodes and 0% node loss, and saves an automatic pre-import safety snapshot first.</p>
+          <p>Yes. TabSpine parses both Tabs Outliner Ctrl+S HTML exports and JSON/.tree backups completely locally and for free. We tested files over 10 MB with 10,000 items. TabSpine saves a snapshot before each import.</p>
         </div>
         <div class="faq-item">
           <h3>Does one TabSpine Pro license work across multiple Chrome profiles?</h3>

@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tabs Outliner Alternative (MV3, Side Panel &amp; Full Tree Import) | TabSpine</title>
-  <meta name="description" content="Looking for a Manifest V3 Tabs Outliner alternative? TabSpine gives you Chrome Side Panel or separate window mode, crash recovery, multi-profile Pro licensing, and free lossless import of 10+ MB Tabs Outliner HTML and JSON trees." />
+  <title>Tabs Outliner Alternative (MV3, Side Panel &amp; Tree Import) | TabSpine</title>
+  <meta name="description" content="Looking for a Manifest V3 Tabs Outliner alternative? TabSpine gives you Chrome Side Panel or separate window mode, crash recovery, multi-profile Pro licensing, and free import of large Tabs Outliner HTML and JSON trees." />
   <link rel="canonical" href="https://zalevskyvova.github.io/tabs-outliner-alternative/" />
   <link rel="icon" type="image/png" href="../assets/tabspine-icon.png" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Tabs Outliner Alternative (MV3, Side Panel &amp; Full Tree Import) | TabSpine" />
-  <meta property="og:description" content="Clean Manifest V3 replacement for Tabs Outliner with Chrome Side Panel or detached window, crash-safe IndexedDB storage, multi-profile Pro key, and free 10+ MB lossless HTML/JSON tree import." />
+  <meta property="og:title" content="Tabs Outliner Alternative (MV3, Side Panel &amp; Tree Import) | TabSpine" />
+  <meta property="og:description" content="Clean Manifest V3 replacement for Tabs Outliner with Chrome Side Panel or detached window, local IndexedDB storage, multi-profile Pro key, and free import of HTML and JSON trees." />
   <meta property="og:url" content="https://zalevskyvova.github.io/tabs-outliner-alternative/" />
   <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="../styles.css" />
@@ -31,7 +31,7 @@
         "name": "Why do other Tabs Outliner alternatives drop 90% of my tabs on import?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Many extensions hit chrome.storage.local size quotas, reject files over 1 MB, or fail on Tabs Outliner's nested DOM structure. TabSpine uses a streaming iterative parser tested directly against real Tabs Outliner HTML exports and 10+ MB (10,000-node) trees stored in normalized IndexedDB."
+          "text": "Many extensions hit chrome.storage.local size quotas, reject files over 1 MB, or fail on Tabs Outliner's nested DOM structure. TabSpine uses an iterative parser tested directly against real Tabs Outliner HTML exports and 10+ MB (10,000-node) trees stored in normalized IndexedDB."
         }
       },
       {
@@ -71,7 +71,7 @@
   <main class="wrap" id="main">
     <section class="hero">
       <div class="kicker">migration guide / manifest v3 tabs outliner alternative</div>
-      <h1>Tabs Outliner Alternative: Manifest V3, Side Panel &amp; Lossless Full Tree Import</h1>
+      <h1>Tabs Outliner Alternative: Manifest V3, Side Panel &amp; Tree Import</h1>
       <p class="lead">
         Tabs Outliner pioneered hierarchical tab trees in Chrome, but years without updates, Manifest V2 deprecation, single-profile license lock-in, and accidental tree wipes pushed power users to look for a clean modern replacement. Most alternatives cap nesting at 2 levels, force Side Panel, require a cloud login, or drop 90% of large imports. <strong>TabSpine</strong> fixes every one of those pain points locally in pure Manifest V3.
       </p>
@@ -106,14 +106,14 @@
               <td>Chrome Side Panel OR Detached Window (1-click toggle)</td>
             </tr>
             <tr>
-              <td>Lossless 10+ MB import</td>
+              <td>Large backup import</td>
               <td>Native only</td>
-              <td>Free lossless HTML (Ctrl+S) + JSON/.tree import (10,000+ nodes, 0% loss)</td>
+              <td>Free HTML (Ctrl+S) and JSON/.tree import, tested with 10,000 items</td>
             </tr>
             <tr>
               <td>Nesting depth &amp; Tab Groups</td>
               <td>Unlimited depth, no native Chrome Tab Groups</td>
-              <td>Unlimited depth + two-way native Chrome Tab Groups sync</td>
+              <td>Unlimited depth + native Chrome Tab Groups support</td>
             </tr>
             <tr>
               <td>Accidental delete &amp; crash safety</td>
@@ -162,11 +162,11 @@
       <h2>Why heavy tab users stay on TabSpine</h2>
       <ul class="spec-list">
         <li>
-          <strong>Zero staircase bug on New Tabs</strong>
+          <strong>Keep new tabs at the window level</strong>
           <span>Pressing Ctrl+T or + opens clean sibling tabs at window level, while Ctrl+Click / middle-click on a link nests the new page underneath its opener tab automatically.</span>
         </li>
         <li>
-          <strong>60fps virtualized scrolling at 10,000+ tabs</strong>
+          <strong>Virtual scrolling for large trees</strong>
           <span>Lightweight Preact virtual list renders only rows on screen, paired with automatic Light and Dark themes and compact 28px density.</span>
         </li>
         <li>
