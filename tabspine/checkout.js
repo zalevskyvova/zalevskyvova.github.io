@@ -13,7 +13,7 @@
 
   function checkoutError() {
     buy.disabled = false;
-    status.textContent = "Checkout is unavailable. Please try again or email zalevskyvova@gmail.com.";
+    status.textContent = "Checkout is unavailable. Please try again or email zalevskytools@gmail.com.";
   }
 
   function onCheckout(event) {
@@ -106,7 +106,7 @@
       }
       result.textContent = "No key found yet. Check your transaction ID or try again in a minute. Do not pay again.";
     } catch {
-      result.textContent = "Could not retrieve your key. Try again or email zalevskyvova@gmail.com. Do not pay again.";
+      result.textContent = "Could not retrieve your key. Try again or email zalevskytools@gmail.com. Do not pay again.";
     } finally {
       input.disabled = lookupButton.disabled = false;
     }
