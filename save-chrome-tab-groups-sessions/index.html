@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Save Chrome Tab Groups and Recover Sessions After a Crash | TabSpine</title>
+  <meta name="description" content="Save native Chrome Tab Groups as unloaded sessions to free memory, restore closed windows cleanly, undo deletions from Trash, and schedule local snapshots with TabSpine." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/save-chrome-tab-groups-sessions/" />
+  <link rel="icon" type="image/png" href="../assets/tabspine-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Save Chrome Tab Groups and Recover Sessions After a Crash | TabSpine" />
+  <meta property="og:description" content="Unload Chrome Tab Groups into local saved sessions, preserve windows after a browser crash, and recover deleted branches from Trash." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/save-chrome-tab-groups-sessions/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-04-recovery.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What happens to my Chrome Tab Groups when I save and close a window in TabSpine?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "TabSpine closes the live browser tabs to free RAM while keeping the window, its Tab Groups (with titles and colors), nested tabs, and notes as a saved session. Restoring the window recreates the live tabs and native Tab Groups in order."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does TabSpine handle a Chrome crash or restart?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On a browser cold start, TabSpine matches live restored windows against previously open windows by URL sequence to rebind tabs and preserve notes and nesting. Open windows that Chrome did not restore are converted to saved sessions instead of being removed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I recover a branch I deleted by mistake?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Pressing Ctrl+Z or clicking Undo restores the deleted subtree immediately, and the Trash drawer retains up to 50 deleted entries. TabSpine Pro also adds scheduled hourly or daily local snapshots with 1-click rollback."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">zalevsky tools</a>
+      <div class="nav-links">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="../trackshelf/">TrackShelf</a>
+        <a href="../reviewpulse/">ReviewPulse</a>
+        <a href="../tableskim/">TableSkim</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="kicker">guide / chrome tab groups &amp; session recovery</div>
+      <h1>How to save Chrome Tab Groups and recover sessions after a crash</h1>
+      <p class="lead">
+        Keeping 80 tabs open across six Chrome Tab Groups eats memory, and closing the wrong window or hitting a browser crash can wipe a week of research. TabSpine tracks native Chrome Tab Groups inside your local tree so you can unload branches anytime and recover cleanly.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="../tabspine/">Explore TabSpine</a>
+        <a class="btn btn-outline" href="../chrome-tree-tab-manager/">Tree Tab Guide</a>
+        <a class="btn btn-outline" href="../tabs-outliner-alternative/">Tabs Outliner Alternative</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Three layers of local session protection</h2>
+      <ul class="spec-list">
+        <li>
+          <strong>1. Save &amp; Close windows, groups, or branches</strong>
+          <span>Click Save &amp; Close on any live window, Chrome Tab Group, or parent tab. Live pages close immediately to free memory while the full hierarchy, group colors, and inline notes stay saved in IndexedDB ready to restore.</span>
+        </li>
+        <li>
+          <strong>2. Automatic cold-start crash reconciliation</strong>
+          <span>When Chrome or Edge restarts, TabSpine rebinds restored tabs by URL sequence and turns any unrecovered open window into a saved session rather than discarding it.</span>
+        </li>
+        <li>
+          <strong>3. Instant Undo, 50-entry Trash, and scheduled snapshots</strong>
+          <span>Accidental deletes open an immediate Undo toast and are kept in Trash (last 50 deleted branches). With TabSpine Pro, schedule automatic local snapshots every 1, 6, or 24 hours and optionally export JSON backups to Downloads.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <picture>
+        <source type="image/webp" srcset="../assets/tabspine-04-recovery.webp" />
+        <img class="shot" src="../assets/tabspine-04-recovery.png" width="1280" height="800" fetchpriority="high" decoding="async" alt="TabSpine Trash and Snapshots drawer showing deleted branch recovery and Pro local restore points" />
+      </picture>
+    </section>
+
+    <section class="section">
+      <h2>FAQ</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>What happens to my Chrome Tab Groups when I save and close a window in TabSpine?</h3>
+          <p>TabSpine closes the live browser tabs to free RAM while keeping the window, its Tab Groups (with titles and colors), nested tabs, and notes as a saved session. Restoring the window recreates the live tabs and native Tab Groups in order.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does TabSpine handle a Chrome crash or restart?</h3>
+          <p>On a browser cold start, TabSpine matches live restored windows against previously open windows by URL sequence to rebind tabs and preserve notes and nesting. Open windows that Chrome did not restore are converted to saved sessions instead of being removed.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I recover a branch I deleted by mistake?</h3>
+          <p>Yes. Pressing <code>Ctrl+Z</code> or clicking Undo restores the deleted subtree immediately, and the Trash drawer retains up to 50 deleted entries. TabSpine Pro also adds scheduled hourly or daily local snapshots with 1-click rollback.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="callout">
+        <p><strong>More TabSpine guides:</strong> <a href="../export-tabs-outliner-backup/">Export Tabs Outliner Backups</a> · <a href="../chrome-tree-tab-manager/">Tree Style Tabs for Chrome &amp; Edge</a> · <a href="../tabs-outliner-alternative/">Tabs Outliner Alternative</a>.</p>
+        <a class="btn btn-outline" href="../tabspine/">TabSpine Overview</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>TabSpine by Vova Zalevsky</span>
+      <div class="nav-links">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="../tabspine/feedback/">Feedback</a>
+        <a href="../tabspine/privacy/">Privacy Policy</a>
+        <a href="../">All Tools</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

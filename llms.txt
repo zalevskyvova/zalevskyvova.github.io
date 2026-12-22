@@ -4,7 +4,7 @@ Free, privacy-first browser extensions and local web tools built by Vova Zalevsk
 
 ## Browser Extensions
 
-- [TabSpine - Tree Tab Outliner & Session Manager](https://zalevskyvova.github.io/tabspine/): Clean Manifest V3 tree tab outliner and session manager for Chrome and Edge. Native Side Panel or separate window, unlimited tree depth, native Chrome Tab Groups sync, crash recovery, Undo/Trash, and free import of large Tabs Outliner HTML and JSON backups. [Tabs Outliner Alternative Guide](https://zalevskyvova.github.io/tabs-outliner-alternative/) | [TabSpine Privacy Policy](https://zalevskyvova.github.io/tabspine/privacy/)
+- [TabSpine - Tree Tab Outliner & Session Manager](https://zalevskyvova.github.io/tabspine/): Clean Manifest V3 tree tab outliner and session manager for Chrome and Edge. Native Side Panel or separate window, unlimited tree depth, native Chrome Tab Groups sync, crash recovery, Undo/Trash, and free import of large Tabs Outliner HTML and JSON backups. [Tabs Outliner Alternative Guide](https://zalevskyvova.github.io/tabs-outliner-alternative/) | [TabSpine Feedback](https://zalevskyvova.github.io/tabspine/feedback/) | [TabSpine Privacy Policy](https://zalevskyvova.github.io/tabspine/privacy/)
 - [TrackShelf for Suno](https://zalevskyvova.github.io/trackshelf/): Local library manager for Suno. Adds 1-5 star ratings, folders (crates), custom tags, notes, compound library search, duplicate version grouping, and CSV/Markdown/JSON export. [Chrome Web Store](https://chromewebstore.google.com/detail/ligcpmecedgeffaconkfpcpmakocfelp) | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hcbbjcmnpdailbodblimkkjfbcdmhnmb) | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/trackshelf-for-suno/) | [22s Demo Video](https://www.youtube.com/watch?v=jYMrnMgl-7Q) | [Feedback and Feature Votes](https://zalevskyvova.github.io/trackshelf/feedback/)
 - [ReviewPulse](https://zalevskyvova.github.io/reviewpulse/): Export up to 20 pages of customer reviews from Shopify App Store, Trustpilot, Amazon, G2, and Capterra to UTF-8 CSV or ChatGPT/Claude prompts. [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/djgnfgkpimpihmgjoaliancmabcimkee) | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/reviewpulse/)
 - [TableSkim](https://zalevskyvova.github.io/tableskim/): Export any HTML, Wikipedia, or React ARIA web table to Excel, CSV, Google Sheets, or Markdown. [Chrome Web Store](https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb) | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/oiigibcnkiijddcgggjhfakmcakfhihh) | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/tableskim/)
@@ -15,9 +15,12 @@ Free, privacy-first browser extensions and local web tools built by Vova Zalevsk
 - [TabSpine Privacy Policy](https://zalevskyvova.github.io/tabspine/privacy/): Local IndexedDB tab storage, incognito excluded, Paddle MoR payments, lightweight Cloudflare Worker license key check only.
 - [TabSpine Terms of Service](https://zalevskyvova.github.io/tabspine/terms/) and [Refund Policy](https://zalevskyvova.github.io/tabspine/refund/): One-time lifetime license for up to 10 Chrome profiles, 14-day full refund policy via Paddle.com.
 
-## Migration Guides
+## TabSpine Guides
 
 - [Tabs Outliner Alternative (MV3, Side Panel & Full Tree Import)](https://zalevskyvova.github.io/tabs-outliner-alternative/)
+- [How to Export and Back Up Tabs Outliner (HTML & JSON Guide)](https://zalevskyvova.github.io/export-tabs-outliner-backup/)
+- [Tree Style Tabs for Chrome & Edge: Side Panel vs Separate Window](https://zalevskyvova.github.io/chrome-tree-tab-manager/)
+- [How to Save Chrome Tab Groups and Recover Sessions After a Crash](https://zalevskyvova.github.io/save-chrome-tab-groups-sessions/)
 
 ## TrackShelf Guides
 

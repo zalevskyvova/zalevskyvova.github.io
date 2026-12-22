@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tree Style Tabs for Chrome &amp; Edge: Side Panel vs Separate Window | TabSpine</title>
+  <meta name="description" content="Organize Chrome and Edge tabs in an unlimited-depth tree with automatic opener nesting, inline notes, and a 1-click toggle between Chrome Side Panel and a separate window." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/chrome-tree-tab-manager/" />
+  <link rel="icon" type="image/png" href="../assets/tabspine-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Tree Style Tabs for Chrome &amp; Edge: Side Panel vs Separate Window | TabSpine" />
+  <meta property="og:description" content="Unlimited-depth tree tab management in Chrome and Edge: choose native Side Panel or a separate companion window with local IndexedDB storage." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/chrome-tree-tab-manager/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-02-display-modes.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can Chrome extensions organize tabs in a multi-level tree?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. TabSpine uses Manifest V3 tabs, windows, and tabGroups APIs to automatically nest tabs opened from links under their opener tab at unlimited depth, while letting you drag and drop branches anywhere in the tree."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I use Chrome Side Panel or a separate window for a tab tree?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Side Panel works best on laptops and single-screen setups because it stays docked beside your active page. A separate companion window is ideal on dual monitors or wide displays. TabSpine lets you switch between both modes in one click."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does TabSpine slow down with thousands of saved tabs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "TabSpine stores normalized nodes in local IndexedDB and uses a virtualized list that renders only rows near the viewport, keeping scrolling responsive in 10,000-item tests."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">zalevsky tools</a>
+      <div class="nav-links">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="../trackshelf/">TrackShelf</a>
+        <a href="../reviewpulse/">ReviewPulse</a>
+        <a href="../tableskim/">TableSkim</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="kicker">guide / chrome &amp; edge tree tab manager</div>
+      <h1>Tree style tabs for Chrome and Edge: Side Panel vs separate window</h1>
+      <p class="lead">
+        Flat vertical tab bars still flatten your research context after 30 open pages. If you are used to nested hierarchies, TabSpine gives Chrome and Microsoft Edge an unlimited-depth tree with automatic opener nesting, inline notes, and your choice of Side Panel or separate window mode.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="../tabspine/">Explore TabSpine</a>
+        <a class="btn btn-outline" href="../tabs-outliner-alternative/">Tabs Outliner Alternative</a>
+        <a class="btn btn-outline" href="../tabspine/#pricing">Free vs Pro</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Side Panel vs separate companion window</h2>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Workflow</th>
+              <th>Native Side Panel</th>
+              <th>Separate Window</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Best screen setup</td>
+              <td>Single laptop screen</td>
+              <td>Dual monitors or ultrawide display</td>
+            </tr>
+            <tr>
+              <td>How it opens</td>
+              <td>Default on install or <code>Alt+Shift+T</code></td>
+              <td>1-click toolbar toggle or <code>Alt+Shift+W</code></td>
+            </tr>
+            <tr>
+              <td>Layout behavior</td>
+              <td>Docked beside active page; fits cleanly down to 320px</td>
+              <td>Remembers window bounds and stays visible across browser windows</td>
+            </tr>
+            <tr>
+              <td>Live state &amp; themes</td>
+              <td>Same tree, automatic Light and Dark themes</td>
+              <td>Same tree, automatic Light and Dark themes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <picture>
+        <source type="image/webp" srcset="../assets/tabspine-02-display-modes.webp" />
+        <img class="shot" src="../assets/tabspine-02-display-modes.png" width="1280" height="800" fetchpriority="high" decoding="async" alt="The same TabSpine tab tree shown in a light Chrome Side Panel and a dark separate companion window" />
+      </picture>
+    </section>
+
+    <section class="section">
+      <h2>How tree nesting works in daily browsing</h2>
+      <ul class="spec-list">
+        <li>
+          <strong>Automatic opener nesting</strong>
+          <span>Middle-click or Ctrl+Click a link and TabSpine nests the new tab underneath its parent tab automatically. Opening a fresh tab with <code>Ctrl+T</code> stays cleanly at the window level.</span>
+        </li>
+        <li>
+          <strong>Inline notes as branch headers</strong>
+          <span>Attach plain text notes anywhere in the tree to label a research thread, capture a quick takeaway, or group related saved tabs without opening an external notes app.</span>
+        </li>
+        <li>
+          <strong>Drag-and-drop across open and saved branches</strong>
+          <span>Reorder tabs, nest branches inside notes or Tab Groups, or drag a live branch into a saved window to unload its tabs cleanly while keeping every link and note intact.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>FAQ</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>Can Chrome extensions organize tabs in a multi-level tree?</h3>
+          <p>Yes. TabSpine uses Manifest V3 <code>tabs</code>, <code>windows</code>, and <code>tabGroups</code> APIs to automatically nest tabs opened from links under their opener tab at unlimited depth, while letting you drag and drop branches anywhere in the tree.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Should I use Chrome Side Panel or a separate window for a tab tree?</h3>
+          <p>Side Panel works best on laptops and single-screen setups because it stays docked beside your active page. A separate companion window is ideal on dual monitors or wide displays. TabSpine lets you switch between both modes in one click.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does TabSpine slow down with thousands of saved tabs?</h3>
+          <p>TabSpine stores normalized nodes in local IndexedDB and uses a virtualized list that renders only rows near the viewport, keeping scrolling responsive in 10,000-item tests.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="callout">
+        <p><strong>More TabSpine guides:</strong> <a href="../export-tabs-outliner-backup/">Export Tabs Outliner Backups</a> · <a href="../save-chrome-tab-groups-sessions/">Save Chrome Tab Groups &amp; Recover Sessions</a> · <a href="../tabs-outliner-alternative/">Tabs Outliner Alternative</a>.</p>
+        <a class="btn btn-outline" href="../tabspine/">TabSpine Overview</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>TabSpine by Vova Zalevsky</span>
+      <div class="nav-links">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="../tabspine/feedback/">Feedback</a>
+        <a href="../tabspine/privacy/">Privacy Policy</a>
+        <a href="../">All Tools</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

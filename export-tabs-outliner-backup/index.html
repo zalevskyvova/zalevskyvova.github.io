@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Export and Back Up Tabs Outliner (HTML &amp; JSON Guide) | TabSpine</title>
+  <meta name="description" content="Step-by-step guide to exporting your Tabs Outliner tree via Ctrl+S HTML or JSON/.tree backup and verifying all windows, groups, tabs, and notes in TabSpine for free." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/export-tabs-outliner-backup/" />
+  <link rel="icon" type="image/png" href="../assets/tabspine-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Export and Back Up Tabs Outliner (HTML &amp; JSON Guide) | TabSpine" />
+  <meta property="og:description" content="Save your Tabs Outliner tree locally as HTML or JSON/.tree and preview exact window, group, tab, and note counts before importing into TabSpine." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/export-tabs-outliner-backup/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-01-import.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Should I expand collapsed branches before pressing Ctrl+S in Tabs Outliner?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Expanding the branches you want to keep before pressing Ctrl+S ensures that nested tabs and notes are rendered into the saved HTML tree file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What Tabs Outliner backup formats can TabSpine import?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "TabSpine imports Tabs Outliner Ctrl+S HTML exports, JSON and .tree backups, and TabSpine native JSON backups for free. It previews counts by item type and saves a local safety snapshot before committing the import."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does my backup file get uploaded to a server during import?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Parsing and storage run locally inside your browser using IndexedDB. Your backup file never leaves your device."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">zalevsky tools</a>
+      <div class="nav-links">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="../trackshelf/">TrackShelf</a>
+        <a href="../reviewpulse/">ReviewPulse</a>
+        <a href="../tableskim/">TableSkim</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="kicker">guide / tabs outliner backup &amp; export</div>
+      <h1>How to export and back up your Tabs Outliner tree</h1>
+      <p class="lead">
+        If you have years of research windows, saved sessions, and text notes inside Tabs Outliner, save a portable local backup before Chrome's Manifest V2 shutdown locks you out. Here is how to export your HTML or JSON/.tree file and verify the structure locally in TabSpine.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="../tabspine/">Explore TabSpine</a>
+        <a class="btn btn-outline" href="../tabs-outliner-alternative/">Tabs Outliner Alternative</a>
+        <a class="btn btn-outline" href="../tabspine/privacy/">Privacy Policy</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Step by step</h2>
+      <ul class="spec-list">
+        <li>
+          <strong>1. Export your tree from Tabs Outliner</strong>
+          <span>Open the Tabs Outliner window, expand the branches you want preserved, and press <code>Ctrl+S</code> (Save Page) to save <code>Tabs Outliner.html</code>. Keep a copy of any existing <code>.tree</code> or JSON backup alongside it.</span>
+        </li>
+        <li>
+          <strong>2. Check your file in TabSpine's local preview</strong>
+          <span>Open TabSpine in Chrome or Edge, click Import &amp; Export in the top bar, and drop your <code>.html</code>, <code>.json</code>, or <code>.tree</code> file. TabSpine detects the structure locally and shows exact counts of windows, groups, tabs, and notes before writing anything.</span>
+        </li>
+        <li>
+          <strong>3. Append safely with a pre-import snapshot</strong>
+          <span>Keep the default Append mode so your currently open browser windows stay untouched. TabSpine automatically records a local pre-import safety snapshot before saving the imported tree into IndexedDB.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <picture>
+        <source type="image/webp" srcset="../assets/tabspine-01-import.webp" />
+        <img class="shot" src="../assets/tabspine-01-import.png" width="1280" height="800" fetchpriority="high" decoding="async" alt="TabSpine previewing 10,000 items from a Tabs Outliner backup beside the imported tree" />
+      </picture>
+    </section>
+
+    <section class="section">
+      <h2>What is verified in large backup tests</h2>
+      <ul class="spec-list">
+        <li>
+          <strong>10+ MB / 10,000-item stress tests</strong>
+          <span>In our Chrome and Microsoft Edge tests, importing a 13.5 MB NTASC HTML file with 50 windows, 50 groups, 9,250 tabs, and 650 notes retained all 10,000 saved items after a browser reload.</span>
+        </li>
+        <li>
+          <strong>Notes, nesting, and collapse states</strong>
+          <span>TabSpine preserves arbitrary nesting depth, multiline text notes, inline note links, collapsed flags, and removes Tabs Outliner's own empty popup window entry automatically.</span>
+        </li>
+        <li>
+          <strong>Portable JSON export anytime</strong>
+          <span>Export your entire TabSpine tree back to a clean versioned JSON file whenever you want a secondary offline backup.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>FAQ</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>Should I expand collapsed branches before pressing Ctrl+S in Tabs Outliner?</h3>
+          <p>Yes. Expanding the branches you want to keep before pressing <code>Ctrl+S</code> ensures that nested tabs and notes are rendered into the saved HTML tree file.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What Tabs Outliner backup formats can TabSpine import?</h3>
+          <p>TabSpine imports Tabs Outliner <code>Ctrl+S</code> HTML exports, JSON and <code>.tree</code> backups, and TabSpine native JSON backups for free. It previews counts by item type and saves a local safety snapshot before committing the import.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does my backup file get uploaded to a server during import?</h3>
+          <p>No. Parsing and storage run locally inside your browser using IndexedDB. Your backup file never leaves your device.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Disclaimer</h3>
+          <p>TabSpine is an independent tool by Zalevsky Tools. It is not affiliated with, endorsed by, or sponsored by Tabs Outliner or its developer. Tabs Outliner is a trademark of its respective owner.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="callout">
+        <p><strong>More TabSpine guides:</strong> <a href="../tabs-outliner-alternative/">Tabs Outliner Alternative</a> · <a href="../chrome-tree-tab-manager/">Tree Style Tabs for Chrome &amp; Edge</a> · <a href="../save-chrome-tab-groups-sessions/">Save Chrome Tab Groups &amp; Recover Sessions</a>.</p>
+        <a class="btn btn-outline" href="../tabspine/">TabSpine Overview</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>TabSpine by Vova Zalevsky</span>
+      <div class="nav-links">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="../tabspine/feedback/">Feedback</a>
+        <a href="../tabspine/privacy/">Privacy Policy</a>
+        <a href="../">All Tools</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
