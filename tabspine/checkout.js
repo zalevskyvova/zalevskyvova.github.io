@@ -70,13 +70,16 @@
     key.hidden = true;
     key.textContent = "";
     result.textContent = "";
+    input.removeAttribute("aria-invalid");
   }
 
   async function lookup(automatic) {
     clearKey();
     const id = input.value.trim();
     if (!transaction.test(id)) {
+      input.setAttribute("aria-invalid", "true");
       result.textContent = "Enter the complete transaction ID starting with txn_ from your Paddle receipt.";
+      if (!automatic) input.focus();
       return;
     }
     input.disabled = lookupButton.disabled = true;

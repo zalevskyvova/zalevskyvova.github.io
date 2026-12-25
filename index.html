@@ -3,10 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zalevsky Tools: Local Browser Extensions for Tabs, Suno, Tables and Reviews</title>
-  <meta name="description" content="Local-first browser extensions built by Vova Zalevsky. TabSpine is a Manifest V3 tree tab outliner and Tabs Outliner alternative. TrackShelf organizes Suno libraries locally. TableSkim and ReviewPulse handle tables and reviews." />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'" />
+  <title>Zalevsky Tools: Local Browser Extensions and Web Utilities</title>
+  <meta name="description" content="Local-first browser extensions by Vova Zalevsky: TabSpine tree tab outliner, TrackShelf for Suno, TableSkim, ReviewPulse, plus free browser utilities." />
   <link rel="canonical" href="https://zalevskyvova.github.io/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Zalevsky Tools: Local Browser Extensions and Web Utilities" />
+  <meta property="og:description" content="Local-first browser extensions by Vova Zalevsky: TabSpine tree tab outliner, TrackShelf for Suno, TableSkim, ReviewPulse, plus free browser utilities." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-02-display-modes.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zalevsky Tools: Local Browser Extensions and Web Utilities" />
+  <meta name="twitter:description" content="Local-first browser extensions by Vova Zalevsky: TabSpine tree tab outliner, TrackShelf for Suno, TableSkim, ReviewPulse, plus free browser utilities." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/tabspine-02-display-modes.png" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
   {
@@ -14,25 +25,54 @@
     "@type": "WebSite",
     "name": "Zalevsky Tools",
     "url": "https://zalevskyvova.github.io/",
-    "description": "Free local browser extensions for exporting customer reviews, copying web tables, and organizing Suno libraries without external servers."
+    "description": "Local-first browser extensions and free web utilities by Vova Zalevsky, including TabSpine (tree tab outliner with optional Pro license verification), TrackShelf for Suno, ReviewPulse, and TableSkim."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Zalevsky Tools",
+    "url": "https://zalevskyvova.github.io/",
+    "logo": "https://zalevskyvova.github.io/assets/tabspine-icon.png",
+    "email": "mailto:zalevskytools@gmail.com",
+    "founder": {
+      "@type": "Person",
+      "name": "Vova Zalevsky",
+      "url": "https://zalevskyvova.github.io/",
+      "sameAs": [
+        "https://linktr.ee/zalevsky_dev",
+        "https://github.com/zalevskyvova"
+      ]
+    },
+    "sameAs": [
+      "https://linktr.ee/zalevsky_dev",
+      "https://github.com/zalevskyvova",
+      "https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb",
+      "https://chromewebstore.google.com/detail/ligcpmecedgeffaconkfpcpmakocfelp",
+      "https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb",
+      "https://microsoftedge.microsoft.com/addons/detail/djgnfgkpimpihmgjoaliancmabcimkee",
+      "https://addons.mozilla.org/en-US/firefox/addon/reviewpulse/"
+    ]
   }
   </script>
 </head>
 <body>
-  <nav class="nav" aria-label="Primary">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="./">zalevsky tools</a>
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="./tabspine/">TabSpine</a>
         <a href="./trackshelf/">TrackShelf</a>
         <a href="./reviewpulse/">ReviewPulse</a>
         <a href="./tableskim/">TableSkim</a>
         <a href="./privacy.html">Privacy</a>
-      </div>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="hero">
       <div class="kicker">browser extensions / 100% local</div>
       <h1>Small browser utilities that stay inside your browser</h1>
@@ -72,7 +112,10 @@
         <p>
           Scans up to 20 pages of customer reviews from Shopify App Store, Trustpilot, Amazon, G2, and Capterra. Expands truncated text, removes duplicates, and copies a ready-to-paste AI prompt or downloads a clean UTF-8 CSV.
         </p>
-        <img class="shot" width="1280" height="800" src="./assets/rp-extract.png" alt="ReviewPulse extracting reviews from Shopify App Store" loading="lazy" />
+        <picture>
+          <source type="image/webp" srcset="./assets/rp-extract.webp" />
+          <img class="shot" width="1280" height="800" src="./assets/rp-extract.png" alt="ReviewPulse extracting reviews from Shopify App Store" fetchpriority="high" decoding="async" />
+        </picture>
         <div class="meta-line">v0.1.4 / permissions: activeTab, scripting, storage</div>
         <div class="cta-row">
           <a class="btn btn-blue" href="https://microsoftedge.microsoft.com/addons/detail/djgnfgkpimpihmgjoaliancmabcimkee?utm_source=site&amp;utm_medium=home&amp;utm_campaign=reviewpulse" target="_blank" rel="noopener noreferrer">Install for Edge</a>
@@ -92,7 +135,10 @@
         <p>
           Finds classic HTML tables and modern React ARIA data grids on the current tab. Expands merged colspan and rowspan cells so columns stay aligned when you paste into Google Sheets or Excel.
         </p>
-        <img class="shot" width="1280" height="800" src="./assets/ts-detect.png" alt="TableSkim highlighting and exporting a web table" loading="lazy" />
+        <picture>
+          <source type="image/webp" srcset="./assets/ts-detect.webp" />
+          <img class="shot" width="1280" height="800" src="./assets/ts-detect.png" alt="TableSkim highlighting and exporting a web table" loading="lazy" decoding="async" />
+        </picture>
         <div class="meta-line">v0.1.3 / permissions: activeTab, scripting</div>
         <div class="cta-row">
           <a class="btn btn-green" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb?utm_source=site&amp;utm_medium=home&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install for Chrome</a>
@@ -113,7 +159,10 @@
         <p>
           Organize your Suno library with 1 to 5 star ratings, custom color tags, folders (crates), per-track notes, compound search, duplicate version grouping, and CSV/Markdown/JSON backups. Independent tool, 100% local.
         </p>
-        <img class="shot" width="1280" height="800" src="./assets/trackshelf-1.png" alt="TrackShelf for Suno ratings, tags, and crates overlay" loading="lazy" />
+        <picture>
+          <source type="image/webp" srcset="./assets/trackshelf-1.webp" />
+          <img class="shot" width="1280" height="800" src="./assets/trackshelf-1.png" alt="TrackShelf for Suno ratings, tags, and crates overlay" loading="lazy" decoding="async" />
+        </picture>
         <div class="meta-line">v0.1.0 / permissions: storage, suno.com</div>
         <div class="cta-row">
           <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/ligcpmecedgeffaconkfpcpmakocfelp?utm_source=site&amp;utm_medium=home&amp;utm_campaign=trackshelf" target="_blank" rel="noopener noreferrer">Install for Chrome</a>

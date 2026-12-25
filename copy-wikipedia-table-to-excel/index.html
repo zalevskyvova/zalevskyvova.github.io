@@ -3,57 +3,120 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to Copy a Wikipedia Table to Excel or Google Sheets Without Broken Columns</title>
-  <meta name="description" content="Fix shifted columns when copying Wikipedia, financial, or sports tables with merged colspan and rowspan headers into Excel or Google Sheets using TableSkim." />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'" />
+  <title>Copy Wikipedia Tables to Excel and Google Sheets</title>
+  <meta name="description" content="Fix shifted columns when copying Wikipedia tables with merged colspan and rowspan headers into Excel or Google Sheets in Chrome, Edge, or Firefox." />
   <link rel="canonical" href="https://zalevskyvova.github.io/copy-wikipedia-table-to-excel/" />
   <link rel="icon" type="image/png" href="../assets/ts-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Copy Wikipedia Tables to Excel and Google Sheets" />
+  <meta property="og:description" content="Fix shifted columns when copying Wikipedia tables with merged colspan and rowspan headers into Excel or Google Sheets in Chrome, Edge, or Firefox." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/copy-wikipedia-table-to-excel/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/ts-detect.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Copy Wikipedia Tables to Excel and Google Sheets" />
+  <meta name="twitter:description" content="Fix shifted columns when copying Wikipedia tables with merged colspan and rowspan headers into Excel or Google Sheets in Chrome, Edge, or Firefox." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/ts-detect.png" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Why do Wikipedia tables break when copied normally?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Merged cells using colspan and rowspan omit underlying grid slots in HTML, so pasting raw selection shifts subsequent cells left or right. TableSkim expands the full 2D matrix first."
-      }
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to copy a Wikipedia table to Excel or Google Sheets without broken columns",
+    "description": "Fix shifted columns when copying Wikipedia tables with merged colspan and rowspan headers into Excel or Google Sheets in Chrome, Edge, or Firefox.",
+    "author": {
+      "@type": "Person",
+      "name": "Vova Zalevsky"
     },
-    {
-      "@type": "Question",
-      "name": "Does TableSkim need permission to read all my websites?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. TableSkim requests only activeTab and scripting, not even Chrome storage permission."
-      }
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zalevsky Tools",
+      "url": "https://zalevskyvova.github.io/"
+    },
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-25",
+    "image": "https://zalevskyvova.github.io/assets/ts-detect.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://zalevskyvova.github.io/copy-wikipedia-table-to-excel/"
     }
-  ]
-}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Zalevsky Tools",
+        "item": "https://zalevskyvova.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TableSkim",
+        "item": "https://zalevskyvova.github.io/tableskim/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Copy Wikipedia Tables to Excel and Sheets",
+        "item": "https://zalevskyvova.github.io/copy-wikipedia-table-to-excel/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do Wikipedia tables break when copied normally?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Merged cells using colspan and rowspan omit underlying grid slots in HTML, so pasting raw selection shifts subsequent cells left or right. TableSkim expands the full 2D matrix first."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does TableSkim need permission to read all my websites?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. TableSkim requests only activeTab and scripting, not even browser storage permission."
+        }
+      }
+    ]
+  }
   </script>
 </head>
 <body>
-  <nav class="nav" aria-label="Primary">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="../">zalevsky tools</a>
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="../tabspine/">TabSpine</a>
         <a href="../trackshelf/">TrackShelf</a>
         <a href="../reviewpulse/">ReviewPulse</a>
         <a href="../tableskim/">TableSkim</a>
         <a href="../privacy.html">Privacy</a>
-      </div>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="hero">
-      <div class="kicker">guide / wikipedia -> excel & sheets</div>
+      <div class="kicker">guide / wikipedia to excel &amp; sheets</div>
       <h1>How to copy a Wikipedia table to Excel or Google Sheets without broken columns</h1>
-      <p class="lead">Standard browser copy-paste breaks on Wikipedia tables because merged header cells (colspan and rowspan) shift half your data columns to the right. TableSkim expands merged cells cleanly before you paste.</p>
+      <p class="guide-meta">By Vova Zalevsky | Updated December 25, 2026</p>
+      <p class="lead">Standard browser copy-paste breaks on Wikipedia tables because merged header cells (colspan and rowspan) shift half your data columns to the right. TableSkim expands merged cells cleanly in Chrome, Edge, and Firefox before you paste.</p>
       <div class="cta-row">
-        <a class="btn btn-green" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb?utm_source=site&amp;utm_medium=copy-wikipedia-table-to-excel&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install TableSkim Free</a>
+        <a class="btn btn-green" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb?utm_source=site&amp;utm_medium=copy-wikipedia-table-to-excel&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install for Chrome</a>
         <a class="btn btn-outline" href="https://microsoftedge.microsoft.com/addons/detail/oiigibcnkiijddcgggjhfakmcakfhihh?utm_source=site&amp;utm_medium=copy-wikipedia-table-to-excel&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install for Edge</a>
         <a class="btn btn-outline" href="https://addons.mozilla.org/en-US/firefox/addon/tableskim/?utm_source=site&amp;utm_medium=copy-wikipedia-table-to-excel&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install for Firefox</a>
         <a class="btn btn-outline" href="../tableskim/">Extension Overview</a>
@@ -63,21 +126,32 @@
     <section class="section">
       <h2>Step by step</h2>
       <ul class="spec-list">
-        <li><strong>1. Open the Wikipedia or stats page in Chrome</strong><span>Navigate to any page containing one or more data tables (Wikipedia rankings, Yahoo Finance, SEC filings, or sports stats).</span></li>
+        <li><strong>1. Open the Wikipedia or stats page in Chrome, Edge, or Firefox</strong><span>Navigate to any page containing one or more data tables (Wikipedia rankings, Yahoo Finance, SEC filings, or sports stats).</span></li>
         <li><strong>2. Click TableSkim and check the preview</strong><span>TableSkim detects every table on the tab, highlights the selected table on the page, and shows an inline column preview.</span></li>
         <li><strong>3. Copy for Sheets / Excel or download CSV</strong><span>Click Copy for Sheets / Excel (TSV) and press Ctrl+V directly into Google Sheets or Excel, or click CSV for a UTF-8 BOM file.</span></li>
       </ul>
     </section>
 
     <section class="section">
-      <img class="shot" width="1280" height="800" src="../assets/ts-detect.png" alt="TableSkim detecting a Wikipedia table with merged headers" loading="lazy" />
+      <picture>
+        <source type="image/webp" srcset="../assets/ts-detect.webp" />
+        <img class="shot" width="1280" height="800" src="../assets/ts-detect.png" alt="TableSkim detecting a Wikipedia table with merged headers" loading="lazy" decoding="async" />
+      </picture>
     </section>
 
     <section class="section">
       <h2>FAQ</h2>
       <div class="faq">
         <div class="faq-item"><h3>Why do Wikipedia tables break when copied normally?</h3><p>Merged cells using colspan and rowspan omit underlying grid slots in HTML, so pasting raw selection shifts subsequent cells left or right. TableSkim expands the full 2D matrix first.</p></div>
-        <div class="faq-item"><h3>Does TableSkim need permission to read all my websites?</h3><p>No. TableSkim requests only activeTab and scripting, not even Chrome storage permission.</p></div>
+        <div class="faq-item"><h3>Does TableSkim need permission to read all my websites?</h3><p>No. TableSkim requests only activeTab and scripting, not even browser storage permission.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Related TableSkim guides</h2>
+      <div class="callout">
+        <p><strong>Explore more workflows:</strong> <a href="../html-table-to-notion-markdown/">Copy web tables to Notion Markdown &amp; JSON</a>, <a href="../copy-yahoo-finance-table-to-excel/">Copy Yahoo Finance tables to Excel</a>, <a href="../copy-sec-filing-table-to-excel/">Export SEC EDGAR 10-K tables</a>, <a href="../copy-sports-stats-to-google-sheets/">Copy sports stats to Google Sheets</a>, and <a href="../export-react-aria-grid-to-csv/">Export React ARIA grids to CSV</a>.</p>
+        <a class="btn btn-outline" href="../tableskim/">TableSkim Overview</a>
       </div>
     </section>
 
@@ -93,6 +167,7 @@
     <div class="wrap footer-inner">
       <span>Zalevsky Tools</span>
       <div class="nav-links">
+        <a href="../tableskim/">TableSkim</a>
         <a href="../">All Tools</a>
         <a href="../privacy.html">Privacy Policy</a>
       </div>

@@ -3,25 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'" />
   <title>TabSpine Privacy Policy | Zalevsky Tools</title>
-  <meta name="description" content="Privacy Policy for TabSpine - Tree Tab Outliner &amp; Session Manager. Local tab storage, private browsing exclusions, Paddle payments and Pro license verification." />
+  <meta name="description" content="Privacy Policy for TabSpine tree tab outliner: local IndexedDB storage, incognito exclusion, Paddle payments, and optional Pro license verification." />
   <link rel="canonical" href="https://zalevskyvova.github.io/tabspine/privacy/" />
   <link rel="icon" type="image/png" href="../../assets/tabspine-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TabSpine Privacy Policy | Zalevsky Tools" />
+  <meta property="og:description" content="Privacy Policy for TabSpine tree tab outliner: local IndexedDB storage, incognito exclusion, Paddle payments, and optional Pro license verification." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/tabspine/privacy/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-02-display-modes.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TabSpine Privacy Policy | Zalevsky Tools" />
+  <meta name="twitter:description" content="Privacy Policy for TabSpine tree tab outliner: local IndexedDB storage, incognito exclusion, Paddle payments, and optional Pro license verification." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/tabspine-02-display-modes.png" />
   <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "TabSpine Privacy Policy | Zalevsky Tools",
+    "url": "https://zalevskyvova.github.io/tabspine/privacy/",
+    "description": "Privacy Policy for TabSpine tree tab outliner: local IndexedDB storage, incognito exclusion, Paddle payments, and optional Pro license verification.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Zalevsky Tools",
+      "url": "https://zalevskyvova.github.io/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://zalevskyvova.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "TabSpine", "item": "https://zalevskyvova.github.io/tabspine/" },
+      { "@type": "ListItem", "position": 3, "name": "Privacy Policy", "item": "https://zalevskyvova.github.io/tabspine/privacy/" }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <nav class="nav" aria-label="Primary">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="../../">zalevsky tools</a>
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="../">TabSpine</a>
         <a href="../../trackshelf/">TrackShelf</a>
         <a href="../../reviewpulse/">ReviewPulse</a>
         <a href="../../tableskim/">TableSkim</a>
-        <a href="../../privacy.html" class="active">Privacy</a>
-      </div>
+        <a href="../../privacy.html" class="active" aria-current="page">Privacy</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <main class="wrap" id="main">
     <section class="hero">
@@ -35,19 +73,19 @@
     <section class="section">
       <div class="faq">
         <div class="faq-item">
-          <h3>1. Data we never collect</h3>
+          <h2>1. Data we never collect</h2>
           <p>TabSpine does not collect, transmit, sell, or share your browsing history, tab URLs, page titles, notes, window trees, or backups. There are no analytics SDKs, no crash telemetry, no tracking pixels, no user accounts, and no backend servers storing your tabs. Incognito and InPrivate windows are strictly ignored and never saved to <code>IndexedDB</code>.</p>
         </div>
 
         <div class="faq-item">
-          <h3>2. Payments and Optional Pro License Verification</h3>
+          <h2>2. Payments and Optional Pro License Verification</h2>
           <p>TabSpine Pro purchases are processed by <strong>Paddle.com</strong> as our Merchant of Record (see Paddle's Privacy Policy for billing data handled during checkout). The website loads Paddle Checkout when you choose to buy or follow a Paddle payment link. After checkout or when you request your key, the website sends your transaction ID to our license server to retrieve your key. Keep this ID private.</p>
           <p>When you enter a Pro license key inside TabSpine Settings, the extension contacts our lightweight license verification endpoint (<code>https://tabspine-license.zalevsky-hub.workers.dev/api/licenses/*</code>) to activate, validate or deactivate your license. Activation sends your license key and a randomly generated local profile name (<code>TabSpine-&lt;random-id&gt;</code>). Validation and deactivation send your key and the instance ID assigned by the license server. These requests exclude browsing data, tab titles and URLs.</p>
           <p>Validation is due seven days after activation or the last successful check. If the service is unavailable, the extension can retry on the next daily check.</p>
         </div>
 
         <div class="faq-item">
-          <h3>3. Permissions used</h3>
+          <h2>3. Permissions used</h2>
           <p>
             <code>tabs</code> and <code>tabGroups</code>: synchronize live windows, tabs, link-opener nesting, and native Chrome Tab Groups with your local tree.<br />
             <code>sidePanel</code>: display TabSpine inside Chrome's native Side Panel.<br />
@@ -60,12 +98,12 @@
         </div>
 
         <div class="faq-item">
-          <h3>4. Exports, backups, and data control</h3>
+          <h2>4. Exports, backups, and data control</h2>
           <p>Manual JSON exports, Tabs Outliner HTML/JSON imports, and Markdown branch copies run completely offline inside your browser. You can delete individual items, empty Trash, clear snapshots, or uninstall TabSpine at any time to remove all locally stored data.</p>
         </div>
 
         <div class="faq-item">
-          <h3>5. Independent Product Disclaimer and Contact</h3>
+          <h2>5. Independent Product Disclaimer and Contact</h2>
           <p>TabSpine is an independent tool by Zalevsky Tools. It is not affiliated with, endorsed by, or sponsored by Tabs Outliner or its developer. Tabs Outliner is a trademark of its respective owner. Support and privacy inquiries: <a href="mailto:zalevskytools@gmail.com">zalevskytools@gmail.com</a>.</p>
         </div>
       </div>

@@ -3,40 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to Export Trustpilot Reviews to Excel CSV Without Paying $29/mo</title>
-  <meta name="description" content="Export up to 20 pages of Trustpilot company reviews to clean Excel CSV or ChatGPT prompts locally in Edge and Firefox. Free, no account, activeTab only." />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'" />
+  <title>Export Trustpilot Reviews to Excel CSV for Free</title>
+  <meta name="description" content="Export up to 20 pages of Trustpilot company reviews to clean Excel CSV or ChatGPT prompts locally in Edge and Firefox. Free, no account needed." />
   <link rel="canonical" href="https://zalevskyvova.github.io/export-trustpilot-reviews/" />
   <link rel="icon" type="image/png" href="../assets/rp-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Export Trustpilot Reviews to Excel CSV for Free" />
+  <meta property="og:description" content="Export up to 20 pages of Trustpilot company reviews to clean Excel CSV or ChatGPT prompts locally in Edge and Firefox. Free, no account needed." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/export-trustpilot-reviews/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/rp-ai.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Export Trustpilot Reviews to Excel CSV for Free" />
+  <meta name="twitter:description" content="Export up to 20 pages of Trustpilot company reviews to clean Excel CSV or ChatGPT prompts locally in Edge and Firefox. Free, no account needed." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/rp-ai.png" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Will Excel scramble Unicode characters or formulas in Trustpilot reviews?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. ReviewPulse writes a UTF-8 BOM header and escapes leading =, +, -, and @ characters to prevent Excel formula errors."
-      }
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to export Trustpilot reviews to Excel CSV for free",
+    "description": "Export up to 20 pages of Trustpilot company reviews to clean Excel CSV or ChatGPT prompts locally in Edge and Firefox. Free, no account needed.",
+    "author": {
+      "@type": "Person",
+      "name": "Vova Zalevsky"
     },
-    {
-      "@type": "Question",
-      "name": "Is any data sent to an external server?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Extraction and CSV generation happen 100% locally in your browser using only activeTab, scripting, and local storage."
-      }
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zalevsky Tools",
+      "url": "https://zalevskyvova.github.io/"
+    },
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-25",
+    "image": "https://zalevskyvova.github.io/assets/rp-ai.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://zalevskyvova.github.io/export-trustpilot-reviews/"
     }
-  ]
-}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Zalevsky Tools",
+        "item": "https://zalevskyvova.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "ReviewPulse",
+        "item": "https://zalevskyvova.github.io/reviewpulse/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Export Trustpilot Reviews",
+        "item": "https://zalevskyvova.github.io/export-trustpilot-reviews/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Will Excel scramble Unicode characters or formulas in Trustpilot reviews?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ReviewPulse writes a UTF-8 BOM header and escapes leading =, +, -, and @ characters to prevent Excel formula errors."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is any data sent to an external server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Extraction and CSV generation happen 100% locally in your browser using only activeTab, scripting, and local storage."
+        }
+      }
+    ]
+  }
   </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    "name": "How to Export Trustpilot Reviews to CSV & Excel Free (Chrome & Firefox, 2026)",
+    "name": "How to Export Trustpilot Reviews to CSV and Excel Free (Edge and Firefox, 2026)",
     "description": "Step-by-step 63-second walkthrough showing how to export Trustpilot company reviews to clean Excel CSV or ChatGPT Markdown locally in Edge and Firefox using ReviewPulse.",
     "thumbnailUrl": "https://i.ytimg.com/vi/d1zKxna1Jn0/maxresdefault.jpg",
     "uploadDate": "2026-12-08T00:00:00+02:00",
@@ -47,24 +108,26 @@
   </script>
 </head>
 <body>
-  <nav class="nav" aria-label="Primary">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="../">zalevsky tools</a>
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="../tabspine/">TabSpine</a>
         <a href="../trackshelf/">TrackShelf</a>
         <a href="../reviewpulse/">ReviewPulse</a>
         <a href="../tableskim/">TableSkim</a>
         <a href="../privacy.html">Privacy</a>
-      </div>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="hero">
-      <div class="kicker">guide / trustpilot -> excel csv</div>
+      <div class="kicker">guide / trustpilot to excel csv</div>
       <h1>How to export Trustpilot reviews to Excel CSV for free</h1>
-      <p class="lead">Most Trustpilot scrapers charge $29/mo or demand permission to read every website you visit. ReviewPulse extracts up to 20 pages of Trustpilot reviews directly inside your active Chrome tab with zero cloud servers.</p>
+      <p class="guide-meta">By Vova Zalevsky | Updated December 25, 2026</p>
+      <p class="lead">Most Trustpilot scrapers charge $29/mo or demand permission to read every website you visit. ReviewPulse extracts up to 20 pages of Trustpilot reviews directly inside your active Edge or Firefox tab with zero cloud servers.</p>
       <div class="cta-row">
         <a class="btn btn-blue" href="https://microsoftedge.microsoft.com/addons/detail/djgnfgkpimpihmgjoaliancmabcimkee?utm_source=site&amp;utm_medium=export-trustpilot-reviews&amp;utm_campaign=reviewpulse" target="_blank" rel="noopener noreferrer">Install for Edge</a>
         <a class="btn btn-outline" href="https://addons.mozilla.org/en-US/firefox/addon/reviewpulse/?utm_source=site&amp;utm_medium=export-trustpilot-reviews&amp;utm_campaign=reviewpulse" target="_blank" rel="noopener noreferrer">Install for Firefox</a>
@@ -76,7 +139,7 @@
       <h2>Step by step</h2>
       <ul class="spec-list">
         <li><strong>1. Open the company page on Trustpilot</strong><span>Go to any business profile on trustpilot.com and apply any star-rating or language filter you want to analyze.</span></li>
-        <li><strong>2. Auto-scan up to 20 pages locally</strong><span>Open ReviewPulse from the Chrome toolbar, pick how many pages to scan (1 to 20), and click Extract Reviews.</span></li>
+        <li><strong>2. Auto-scan up to 20 pages locally</strong><span>Open ReviewPulse from the Edge or Firefox toolbar, pick how many pages to scan (1 to 20), and click Extract Reviews.</span></li>
         <li><strong>3. Download Excel-ready CSV or copy for ChatGPT</strong><span>Click Download CSV for a deduplicated UTF-8 file that opens cleanly in Excel, or pick a Voice-of-Customer preset and click Copy for ChatGPT / Claude.</span></li>
       </ul>
     </section>
@@ -88,15 +151,19 @@
           src="https://www.youtube-nocookie.com/embed/d1zKxna1Jn0"
           title="How to Export Trustpilot Reviews to CSV and Excel Free"
           loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
         ></iframe>
       </div>
-      <p class="video-caption">16:9 walkthrough: scan Trustpilot reviews across pages locally in Chrome or Firefox and export Excel CSV or ChatGPT Markdown.</p>
+      <p class="video-caption">16:9 walkthrough: scan Trustpilot reviews across pages locally in Edge or Firefox and export Excel CSV or ChatGPT Markdown.</p>
     </section>
 
     <section class="section">
-      <img class="shot" width="1280" height="800" src="../assets/rp-ai.png" alt="ReviewPulse turning exported Trustpilot reviews into a structured AI audit" loading="lazy" />
+      <picture>
+        <source type="image/webp" srcset="../assets/rp-ai.webp" />
+        <img class="shot" width="1280" height="800" src="../assets/rp-ai.png" alt="ReviewPulse turning exported Trustpilot reviews into a structured AI audit" loading="lazy" decoding="async" />
+      </picture>
     </section>
 
     <section class="section">
@@ -104,6 +171,14 @@
       <div class="faq">
         <div class="faq-item"><h3>Will Excel scramble Unicode characters or formulas in Trustpilot reviews?</h3><p>No. ReviewPulse writes a UTF-8 BOM header and escapes leading =, +, -, and @ characters to prevent Excel formula errors.</p></div>
         <div class="faq-item"><h3>Is any data sent to an external server?</h3><p>No. Extraction and CSV generation happen 100% locally in your browser using only activeTab, scripting, and local storage.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Related ReviewPulse guides</h2>
+      <div class="callout">
+        <p><strong>Explore more workflows:</strong> <a href="../export-shopify-reviews/">Export Shopify App Store reviews</a>, <a href="../export-amazon-reviews/">Export Amazon product reviews</a>, <a href="../export-g2-capterra-reviews/">Export G2 &amp; Capterra reviews</a>, <a href="../competitor-review-analysis-prompts/">4 ChatGPT &amp; Claude review prompts</a>, and <a href="../free-review-scraper-vs-paid/">Local review exporter vs paid scrapers</a>.</p>
+        <a class="btn btn-outline" href="../reviewpulse/">ReviewPulse Overview</a>
       </div>
     </section>
 
@@ -119,6 +194,7 @@
     <div class="wrap footer-inner">
       <span>Zalevsky Tools</span>
       <div class="nav-links">
+        <a href="../reviewpulse/">ReviewPulse</a>
         <a href="../">All Tools</a>
         <a href="../privacy.html">Privacy Policy</a>
       </div>

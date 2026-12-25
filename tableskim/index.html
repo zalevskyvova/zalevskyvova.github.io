@@ -3,21 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TableSkim: Copy HTML and ARIA Web Tables to Google Sheets, Excel CSV, Markdown and JSON</title>
-  <meta name="description" content="Free local Chrome extension that detects HTML tables and ARIA role=grid tables, expands merged colspan and rowspan cells, and exports to Google Sheets (TSV), CSV, Markdown, or JSON." />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'" />
+  <title>TableSkim: Copy Web Tables to Sheets, Excel &amp; Markdown</title>
+  <meta name="description" content="Free local Chrome, Edge, and Firefox extension to copy HTML tables and React ARIA grids with merged cells into Google Sheets TSV, CSV, Markdown, or JSON." />
   <link rel="canonical" href="https://zalevskyvova.github.io/tableskim/" />
   <link rel="icon" type="image/png" href="../assets/ts-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TableSkim: Copy Web Tables to Sheets, Excel &amp; Markdown" />
+  <meta property="og:description" content="Free local Chrome, Edge, and Firefox extension to copy HTML tables and React ARIA grids with merged cells into Google Sheets TSV, CSV, Markdown, or JSON." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/tableskim/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/ts-detect.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TableSkim: Copy Web Tables to Sheets, Excel &amp; Markdown" />
+  <meta name="twitter:description" content="Free local Chrome, Edge, and Firefox extension to copy HTML tables and React ARIA grids with merged cells into Google Sheets TSV, CSV, Markdown, or JSON." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/ts-detect.png" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "TableSkim: Export Any Web Table to CSV, Excel & Sheets",
+    "softwareVersion": "0.1.3",
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Chrome, Edge, Firefox",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "url": "https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb",
-    "description": "Local Chrome extension that detects HTML tables and ARIA data grids, expands merged cells, and exports clean Google Sheets TSV, CSV, Markdown, or JSON."
+    "url": "https://zalevskyvova.github.io/tableskim/",
+    "downloadUrl": "https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb",
+    "screenshot": [
+      "https://zalevskyvova.github.io/assets/ts-detect.png",
+      "https://zalevskyvova.github.io/assets/ts-preview.png"
+    ],
+    "author": { "@type": "Person", "name": "Vova Zalevsky" },
+    "description": "Free local Chrome, Edge, and Firefox extension that detects HTML tables and ARIA data grids, expands merged cells, and exports clean Google Sheets TSV, CSV, Markdown, or JSON."
   }
   </script>
   <script type="application/ld+json">
@@ -27,10 +45,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How do I copy a Wikipedia or web table into Google Sheets without broken columns?",
+        "name": "How do I copy a Wikipedia or finance table into Google Sheets cleanly?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Open the webpage in Chrome, click TableSkim to verify the inline preview, and click Copy for Sheets / Excel (TSV). Paste with Ctrl+V into Google Sheets or Excel."
+          "text": "Open the page in Chrome, Edge, or Firefox, click TableSkim, check the inline preview, and click Copy for Sheets / Excel. Paste straight into Google Sheets or Excel with Ctrl+V."
         }
       },
       {
@@ -38,7 +56,23 @@
         "name": "Does TableSkim work on React apps that do not use HTML table tags?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. TableSkim detects both classic HTML tables and ARIA role=grid or role=table grids."
+          "text": "Yes. TableSkim detects both classic HTML tables and modern ARIA role=\"grid\" or role=\"table\" data grids."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I paste tables into Notion, Obsidian, or ChatGPT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click Markdown to copy clean pipe-delimited Markdown syntax ready for Notion, Obsidian, GitHub, ChatGPT, or Claude."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does it only need two permissions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "TableSkim only runs when you open the popup on your active tab. It needs no account, no analytics, and not even browser storage permission."
         }
       }
     ]
@@ -57,22 +91,33 @@
     "embedUrl": "https://www.youtube-nocookie.com/embed/uYTwbVeHfmw"
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://zalevskyvova.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "TableSkim", "item": "https://zalevskyvova.github.io/tableskim/" }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <nav class="nav" aria-label="Primary">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="../">zalevsky tools</a>
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="../tabspine/">TabSpine</a>
         <a href="../trackshelf/">TrackShelf</a>
         <a href="../reviewpulse/">ReviewPulse</a>
-        <a href="./" class="active">TableSkim</a>
+        <a href="./" class="active" aria-current="page">TableSkim</a>
         <a href="../privacy.html">Privacy</a>
-      </div>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="hero">
       <div class="kicker">tableskim v0.1.3 / free chrome, edge &amp; firefox extension</div>
       <h1>Copy HTML and ARIA web tables into Google Sheets without broken columns</h1>
@@ -83,13 +128,19 @@
         <a class="btn btn-green" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb?utm_source=site&amp;utm_medium=landing&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Add TableSkim to Chrome</a>
         <a class="btn btn-outline" href="https://microsoftedge.microsoft.com/addons/detail/oiigibcnkiijddcgggjhfakmcakfhihh?utm_source=site&amp;utm_medium=landing&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Add to Edge</a>
         <a class="btn btn-outline" href="https://addons.mozilla.org/en-US/firefox/addon/tableskim/?utm_source=site&amp;utm_medium=landing&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Add to Firefox</a>
-        <a class="btn btn-outline" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb/reviews" target="_blank" rel="noopener noreferrer">Chrome Web Store Reviews</a>
+        <a class="btn btn-outline" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb/reviews?utm_source=site&amp;utm_medium=landing&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Chrome Web Store Reviews</a>
       </div>
     </section>
 
     <section class="grid-2">
-      <img class="shot" width="1280" height="800" src="../assets/ts-detect.png" alt="TableSkim highlighting tables on a webpage" />
-      <img class="shot" width="1280" height="800" src="../assets/ts-preview.png" alt="TableSkim inline preview and export buttons" />
+      <picture>
+        <source type="image/webp" srcset="../assets/ts-detect.webp" />
+        <img class="shot" width="1280" height="800" src="../assets/ts-detect.png" alt="TableSkim highlighting tables on a webpage" fetchpriority="high" decoding="async" />
+      </picture>
+      <picture>
+        <source type="image/webp" srcset="../assets/ts-preview.webp" />
+        <img class="shot" width="1280" height="800" src="../assets/ts-preview.png" alt="TableSkim inline preview and export buttons" decoding="async" />
+      </picture>
     </section>
 
     <section class="section">
@@ -128,12 +179,46 @@
       </ul>
     </section>
 
+    <section class="section" id="guides">
+      <h2>Table workflow guides</h2>
+      <ul class="spec-list">
+        <li>
+          <strong><a href="../copy-wikipedia-table-to-excel/">Copy Wikipedia tables to Excel or Google Sheets</a></strong>
+          <span>Expand merged colspan and rowspan headers so spreadsheet columns stay aligned.</span>
+        </li>
+        <li>
+          <strong><a href="../html-table-to-notion-markdown/">Copy web and ARIA tables into Notion Markdown or JSON</a></strong>
+          <span>Convert HTML tables and modern data grids into clean Markdown pipes or JSON.</span>
+        </li>
+        <li>
+          <strong><a href="../copy-yahoo-finance-table-to-excel/">Copy Yahoo Finance tables into Excel cleanly</a></strong>
+          <span>Move income statements, historical prices, and financial ratios without shifted columns.</span>
+        </li>
+        <li>
+          <strong><a href="../copy-sec-filing-table-to-excel/">Export SEC EDGAR 10-K and 10-Q tables to Excel CSV</a></strong>
+          <span>Extract complex regulatory filing tables cleanly into Excel or Google Sheets.</span>
+        </li>
+        <li>
+          <strong><a href="../copy-sports-stats-to-google-sheets/">Copy NBA, NFL, and sports stats tables to Google Sheets</a></strong>
+          <span>Preserve multi-level stat headers from ESPN, Basketball Reference, and Wikipedia.</span>
+        </li>
+        <li>
+          <strong><a href="../export-react-aria-grid-to-csv/">Export React and ARIA role="grid" tables to CSV or JSON</a></strong>
+          <span>Capture modern SaaS and React data grids that skip classic HTML table tags.</span>
+        </li>
+      </ul>
+    </section>
+
     <section class="section">
       <h2>FAQ</h2>
       <div class="faq">
         <div class="faq-item">
           <h3>How do I copy a Wikipedia or finance table into Google Sheets cleanly?</h3>
-          <p>Open the page in Chrome, click TableSkim, check the inline preview, and click Copy for Sheets / Excel. Paste straight into Google Sheets or Excel with Ctrl+V.</p>
+          <p>Open the page in Chrome, Edge, or Firefox, click TableSkim, check the inline preview, and click Copy for Sheets / Excel. Paste straight into Google Sheets or Excel with Ctrl+V.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does TableSkim work on React apps that do not use HTML table tags?</h3>
+          <p>Yes. TableSkim detects both classic HTML tables and modern ARIA <code>role="grid"</code> or <code>role="table"</code> data grids.</p>
         </div>
         <div class="faq-item">
           <h3>Can I paste tables into Notion, Obsidian, or ChatGPT?</h3>
@@ -141,7 +226,7 @@
         </div>
         <div class="faq-item">
           <h3>Why does it only need two permissions?</h3>
-          <p>TableSkim only runs when you open the popup on your active tab. It needs no account, no analytics, and not even Chrome storage permission.</p>
+          <p>TableSkim only runs when you open the popup on your active tab. It needs no account, no analytics, and not even browser storage permission.</p>
         </div>
       </div>
     </section>

@@ -3,57 +3,120 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to Copy Any Web or React ARIA Table to Notion Markdown or JSON</title>
-  <meta name="description" content="Convert classic HTML tables and modern React ARIA role=grid tables into clean Markdown pipes for Notion, Obsidian, and ChatGPT, or structured JSON in 1 click." />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'" />
+  <title>Copy HTML and ARIA Tables to Notion Markdown or JSON</title>
+  <meta name="description" content="Convert HTML tables and React ARIA grids into clean Markdown pipes for Notion, Obsidian, and ChatGPT or JSON locally in Chrome, Edge, and Firefox." />
   <link rel="canonical" href="https://zalevskyvova.github.io/html-table-to-notion-markdown/" />
   <link rel="icon" type="image/png" href="../assets/ts-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Copy HTML and ARIA Tables to Notion Markdown or JSON" />
+  <meta property="og:description" content="Convert HTML tables and React ARIA grids into clean Markdown pipes for Notion, Obsidian, and ChatGPT or JSON locally in Chrome, Edge, and Firefox." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/html-table-to-notion-markdown/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/ts-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Copy HTML and ARIA Tables to Notion Markdown or JSON" />
+  <meta name="twitter:description" content="Convert HTML tables and React ARIA grids into clean Markdown pipes for Notion, Obsidian, and ChatGPT or JSON locally in Chrome, Edge, and Firefox." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/ts-preview.png" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What happens if a table has duplicate column headers when exporting JSON?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "TableSkim automatically appends numeric suffixes (for example, Q2 and Q2_2) so no JSON keys are overwritten."
-      }
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to copy any web or React ARIA table into Notion Markdown or JSON",
+    "description": "Convert HTML tables and React ARIA grids into clean Markdown pipes for Notion, Obsidian, and ChatGPT or JSON locally in Chrome, Edge, and Firefox.",
+    "author": {
+      "@type": "Person",
+      "name": "Vova Zalevsky"
     },
-    {
-      "@type": "Question",
-      "name": "Is TableSkim free and local?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. It is free, requires no account, and runs 100% locally in Chrome."
-      }
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zalevsky Tools",
+      "url": "https://zalevskyvova.github.io/"
+    },
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-25",
+    "image": "https://zalevskyvova.github.io/assets/ts-preview.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://zalevskyvova.github.io/html-table-to-notion-markdown/"
     }
-  ]
-}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Zalevsky Tools",
+        "item": "https://zalevskyvova.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TableSkim",
+        "item": "https://zalevskyvova.github.io/tableskim/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Web Table to Notion Markdown and JSON",
+        "item": "https://zalevskyvova.github.io/html-table-to-notion-markdown/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What happens if a table has duplicate column headers when exporting JSON?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "TableSkim automatically appends numeric suffixes (for example, Q2 and Q2_2) so no JSON keys are overwritten."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is TableSkim free and local?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It is free, requires no account, and runs 100% locally in Chrome, Edge, and Firefox."
+        }
+      }
+    ]
+  }
   </script>
 </head>
 <body>
-  <nav class="nav" aria-label="Primary">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="../">zalevsky tools</a>
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="../tabspine/">TabSpine</a>
         <a href="../trackshelf/">TrackShelf</a>
         <a href="../reviewpulse/">ReviewPulse</a>
         <a href="../tableskim/">TableSkim</a>
         <a href="../privacy.html">Privacy</a>
-      </div>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="hero">
-      <div class="kicker">guide / web table -> notion markdown & json</div>
+      <div class="kicker">guide / web table to notion markdown &amp; json</div>
       <h1>How to copy any web or React ARIA table into Notion Markdown or JSON</h1>
-      <p class="lead">Pasting a web table into Notion dumps raw unformatted text across blocks, and older table copiers completely miss modern React apps built with ARIA role=grid. TableSkim detects both and exports clean Markdown or JSON in one click.</p>
+      <p class="guide-meta">By Vova Zalevsky | Updated December 25, 2026</p>
+      <p class="lead">Pasting a web table into Notion dumps raw unformatted text across blocks, and older table copiers completely miss modern React apps built with ARIA role=grid. TableSkim detects both in Chrome, Edge, and Firefox and exports clean Markdown or JSON in one click.</p>
       <div class="cta-row">
-        <a class="btn btn-green" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb?utm_source=site&amp;utm_medium=html-table-to-notion-markdown&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install TableSkim Free</a>
+        <a class="btn btn-green" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb?utm_source=site&amp;utm_medium=html-table-to-notion-markdown&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install for Chrome</a>
         <a class="btn btn-outline" href="https://microsoftedge.microsoft.com/addons/detail/oiigibcnkiijddcgggjhfakmcakfhihh?utm_source=site&amp;utm_medium=html-table-to-notion-markdown&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install for Edge</a>
         <a class="btn btn-outline" href="https://addons.mozilla.org/en-US/firefox/addon/tableskim/?utm_source=site&amp;utm_medium=html-table-to-notion-markdown&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install for Firefox</a>
         <a class="btn btn-outline" href="../tableskim/">Extension Overview</a>
@@ -63,21 +126,42 @@
     <section class="section">
       <h2>Step by step</h2>
       <ul class="spec-list">
-        <li><strong>1. Open any webpage or React dashboard</strong><span>Load the page containing an HTML table or a modern ARIA role=grid / role=table data grid.</span></li>
-        <li><strong>2. Select the table in TableSkim</strong><span>Open TableSkim from the Chrome toolbar. Each detected table shows its row and column dimensions and an inline preview.</span></li>
+        <li><strong>1. Open any webpage or React dashboard</strong><span>Load the page containing an HTML table or a modern ARIA role=grid / role=table data grid in Chrome, Edge, or Firefox.</span></li>
+        <li><strong>2. Select the table in TableSkim</strong><span>Open TableSkim from your browser toolbar. Each detected table shows its row and column dimensions and an inline preview.</span></li>
         <li><strong>3. Click Markdown or JSON</strong><span>Click Markdown to copy escaped pipe-table syntax ready for Notion, Obsidian, GitHub, or ChatGPT, or click JSON to download a structured array.</span></li>
       </ul>
     </section>
 
     <section class="section">
-      <img class="shot" width="1280" height="800" src="../assets/ts-preview.png" alt="TableSkim previewing and exporting a web table to Markdown and JSON" loading="lazy" />
+      <h2>Formatting rules and edge cases in Markdown vs JSON</h2>
+      <p>GitHub-flavored Markdown tables require every row to have the exact same column count and disallow unescaped pipe characters or raw line breaks inside cells. That is why copying a Wikipedia table or pricing grid straight into Notion or Obsidian frequently breaks into scattered paragraphs. TableSkim normalizes the matrix before copying so the pasted Markdown renders as a real table on the first try.</p>
+      <ul class="spec-list">
+        <li><strong>Merged cells flattened cleanly</strong><span>Before generating pipe syntax, TableSkim expands <code>colspan</code> and <code>rowspan</code> spans into a rectangular grid so header dividers match every body column.</span></li>
+        <li><strong>Safe pipe and newline escaping</strong><span>Literal <code>|</code> characters inside cell text are escaped as <code>\|</code> and multi-line cell fragments are collapsed to single lines so Notion, Obsidian, GitHub, and ChatGPT parse every row cleanly.</span></li>
+        <li><strong>Duplicate headers in JSON exports</strong><span>When a comparison table repeats column names (for example two columns titled <code>Plan</code> or <code>Q2</code>), JSON export appends numeric suffixes (<code>Q2_2</code>) instead of silently dropping values.</span></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <picture>
+        <source type="image/webp" srcset="../assets/ts-preview.webp" />
+        <img class="shot" width="1280" height="800" src="../assets/ts-preview.png" alt="TableSkim previewing and exporting a web table to Markdown and JSON" loading="lazy" decoding="async" />
+      </picture>
     </section>
 
     <section class="section">
       <h2>FAQ</h2>
       <div class="faq">
         <div class="faq-item"><h3>What happens if a table has duplicate column headers when exporting JSON?</h3><p>TableSkim automatically appends numeric suffixes (for example, Q2 and Q2_2) so no JSON keys are overwritten.</p></div>
-        <div class="faq-item"><h3>Is TableSkim free and local?</h3><p>Yes. It is free, requires no account, and runs 100% locally in Chrome.</p></div>
+        <div class="faq-item"><h3>Is TableSkim free and local?</h3><p>Yes. It is free, requires no account, and runs 100% locally in Chrome, Edge, and Firefox.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Related TableSkim guides</h2>
+      <div class="callout">
+        <p><strong>Explore more workflows:</strong> <a href="../copy-wikipedia-table-to-excel/">Copy Wikipedia tables to Excel</a>, <a href="../copy-yahoo-finance-table-to-excel/">Copy Yahoo Finance tables to Excel</a>, <a href="../copy-sec-filing-table-to-excel/">Export SEC EDGAR 10-K tables</a>, <a href="../copy-sports-stats-to-google-sheets/">Copy sports stats to Google Sheets</a>, and <a href="../export-react-aria-grid-to-csv/">Export React ARIA grids to CSV</a>.</p>
+        <a class="btn btn-outline" href="../tableskim/">TableSkim Overview</a>
       </div>
     </section>
 
@@ -93,6 +177,7 @@
     <div class="wrap footer-inner">
       <span>Zalevsky Tools</span>
       <div class="nav-links">
+        <a href="../tableskim/">TableSkim</a>
         <a href="../">All Tools</a>
         <a href="../privacy.html">Privacy Policy</a>
       </div>

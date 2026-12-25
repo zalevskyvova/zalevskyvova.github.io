@@ -3,57 +3,120 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to Export React and ARIA role=grid Tables to CSV or JSON</title>
-  <meta name="description" content="Older Chrome table copiers miss modern React and SaaS data grids built with ARIA role=grid. TableSkim detects both HTML tables and ARIA grids locally." />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'" />
+  <title>Export React and ARIA role=grid Tables to CSV/JSON</title>
+  <meta name="description" content="Older table copiers miss React and SaaS data grids built with ARIA role=grid. Export HTML tables and ARIA grids locally in Chrome, Edge, or Firefox." />
   <link rel="canonical" href="https://zalevskyvova.github.io/export-react-aria-grid-to-csv/" />
   <link rel="icon" type="image/png" href="../assets/ts-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Export React and ARIA role=grid Tables to CSV/JSON" />
+  <meta property="og:description" content="Older table copiers miss React and SaaS data grids built with ARIA role=grid. Export HTML tables and ARIA grids locally in Chrome, Edge, or Firefox." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/export-react-aria-grid-to-csv/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/ts-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Export React and ARIA role=grid Tables to CSV/JSON" />
+  <meta name="twitter:description" content="Older table copiers miss React and SaaS data grids built with ARIA role=grid. Export HTML tables and ARIA grids locally in Chrome, Edge, or Firefox." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/ts-preview.png" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Why do older table extensions show 0 tables on modern web apps?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Most legacy extensions only run document.querySelectorAll('table'). TableSkim also parses ARIA role=grid and role=table structures."
-      }
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to export React and ARIA role=grid tables to CSV or JSON",
+    "description": "Older table copiers miss React and SaaS data grids built with ARIA role=grid. Export HTML tables and ARIA grids locally in Chrome, Edge, or Firefox.",
+    "author": {
+      "@type": "Person",
+      "name": "Vova Zalevsky"
     },
-    {
-      "@type": "Question",
-      "name": "Can I test HTML table conversion right in the browser?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Try our free HTML Table Converter tool on this site, or install TableSkim for live pages and ARIA grids."
-      }
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zalevsky Tools",
+      "url": "https://zalevskyvova.github.io/"
+    },
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-25",
+    "image": "https://zalevskyvova.github.io/assets/ts-preview.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://zalevskyvova.github.io/export-react-aria-grid-to-csv/"
     }
-  ]
-}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Zalevsky Tools",
+        "item": "https://zalevskyvova.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TableSkim",
+        "item": "https://zalevskyvova.github.io/tableskim/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Export React ARIA Grids to CSV and JSON",
+        "item": "https://zalevskyvova.github.io/export-react-aria-grid-to-csv/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do older table extensions show 0 tables on modern web apps?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most legacy extensions only run document.querySelectorAll('table'). TableSkim also parses ARIA role=grid and role=table structures."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I test HTML table conversion right in the browser?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Try our free HTML Table Converter tool on this site, or install TableSkim for live pages and ARIA grids."
+        }
+      }
+    ]
+  }
   </script>
 </head>
 <body>
-  <nav class="nav" aria-label="Primary">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="../">zalevsky tools</a>
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="../tabspine/">TabSpine</a>
         <a href="../trackshelf/">TrackShelf</a>
         <a href="../reviewpulse/">ReviewPulse</a>
         <a href="../tableskim/">TableSkim</a>
         <a href="../privacy.html">Privacy</a>
-      </div>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="hero">
-      <div class="kicker">guide / react aria grid -> csv & json</div>
+      <div class="kicker">guide / react aria grid to csv &amp; json</div>
       <h1>How to export React and ARIA role=grid tables to CSV or JSON</h1>
-      <p class="lead">Modern SaaS dashboards, Airtable-like views, and React apps rarely use classic HTML <table> tags. Instead they render divs with role=grid, role=row, and role=gridcell. TableSkim detects both and exports clean CSV, TSV, Markdown, or JSON.</p>
+      <p class="guide-meta">By Vova Zalevsky | Updated December 25, 2026</p>
+      <p class="lead">Modern SaaS dashboards, Airtable-like views, and React apps rarely use classic HTML <code>&lt;table&gt;</code> tags. Instead they render divs with <code>role="grid"</code>, <code>role="row"</code>, and <code>role="gridcell"</code>. TableSkim detects both locally in Chrome, Edge, and Firefox and exports clean CSV, TSV, Markdown, or JSON.</p>
       <div class="cta-row">
-        <a class="btn btn-green" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb?utm_source=site&amp;utm_medium=export-react-aria-grid-to-csv&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install TableSkim Free</a>
+        <a class="btn btn-green" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb?utm_source=site&amp;utm_medium=export-react-aria-grid-to-csv&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install for Chrome</a>
         <a class="btn btn-outline" href="https://microsoftedge.microsoft.com/addons/detail/oiigibcnkiijddcgggjhfakmcakfhihh?utm_source=site&amp;utm_medium=export-react-aria-grid-to-csv&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install for Edge</a>
         <a class="btn btn-outline" href="https://addons.mozilla.org/en-US/firefox/addon/tableskim/?utm_source=site&amp;utm_medium=export-react-aria-grid-to-csv&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install for Firefox</a>
         <a class="btn btn-outline" href="../tableskim/">Extension Overview</a>
@@ -61,16 +124,29 @@
     </section>
 
     <section class="section">
-      <h2>Key steps</h2>
+      <h2>Step by step</h2>
       <ul class="spec-list">
-        <li><strong>1. Open any modern web app or React dashboard</strong><span>Load the view containing an ARIA role=grid or role=table component.</span></li>
-        <li><strong>2. Open TableSkim</strong><span>TableSkim labels each detected table as HTML Table or ARIA Grid with exact dimensions.</span></li>
-        <li><strong>3. Export to CSV, JSON, Markdown, or Sheets</strong><span>Click JSON for a clean array of objects (duplicate headers are auto-suffixed) or CSV/TSV for spreadsheets.</span></li>
+        <li><strong>1. Open any modern web app or React dashboard</strong><span>Load the view containing an ARIA <code>role="grid"</code> or <code>role="table"</code> component in Chrome, Edge, or Firefox.</span></li>
+        <li><strong>2. Open TableSkim</strong><span>TableSkim scans the active tab and labels each detected structure as HTML Table or ARIA Grid with exact row and column dimensions.</span></li>
+        <li><strong>3. Export to CSV, JSON, Markdown, or Sheets</strong><span>Click JSON for a clean array of objects (duplicate headers are auto-suffixed), Markdown for Notion or GitHub, or CSV and TSV for spreadsheets.</span></li>
       </ul>
     </section>
 
     <section class="section">
-      <img class="shot" width="1280" height="800" src="../assets/ts-preview.png" alt="TableSkim exporting an ARIA data grid to CSV and JSON" loading="lazy" />
+      <h2>How ARIA grid extraction works and common edge cases</h2>
+      <p>Component libraries such as MUI DataGrid, AG Grid, TanStack Table, and custom React dashboards frequently build grids out of nested flex or CSS Grid <code>div</code> elements annotated with WAI-ARIA attributes (<code>role="grid"</code>, <code>role="treegrid"</code>, <code>role="row"</code>, <code>role="columnheader"</code>, and <code>role="gridcell"</code>). Because there is no native <code>&lt;table&gt;</code> node in the DOM, legacy table scrapers report zero tables found.</p>
+      <ul class="spec-list">
+        <li><strong>Virtualized scrolling caveat</strong><span>TableSkim reads every row currently mounted in the page DOM. If a SaaS dashboard uses window virtualization (unmounting off-screen rows as you scroll), increase the app's rows-per-page setting or switch to a non-virtualized view before exporting.</span></li>
+        <li><strong>Nested badges and action buttons</strong><span>TableSkim extracts normalized visible text from each <code>role="gridcell"</code> and collapses multi-line whitespace, while keeping column alignment intact even when cells contain status pills or icons.</span></li>
+        <li><strong>JSON keys and Excel formula safety</strong><span>Duplicate column headers are automatically suffixed (for example <code>Status</code> and <code>Status_2</code>) in JSON exports, and CSV downloads write a UTF-8 BOM with formula-character escaping for Excel.</span></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <picture>
+        <source type="image/webp" srcset="../assets/ts-preview.webp" />
+        <img class="shot" width="1280" height="800" src="../assets/ts-preview.png" alt="TableSkim exporting an ARIA data grid to CSV and JSON" loading="lazy" decoding="async" />
+      </picture>
     </section>
 
     <section class="section">
@@ -78,6 +154,14 @@
       <div class="faq">
         <div class="faq-item"><h3>Why do older table extensions show 0 tables on modern web apps?</h3><p>Most legacy extensions only run document.querySelectorAll('table'). TableSkim also parses ARIA role=grid and role=table structures.</p></div>
         <div class="faq-item"><h3>Can I test HTML table conversion right in the browser?</h3><p>Yes. Try our free HTML Table Converter tool on this site, or install TableSkim for live pages and ARIA grids.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Related TableSkim guides</h2>
+      <div class="callout">
+        <p><strong>Explore more workflows:</strong> <a href="../copy-wikipedia-table-to-excel/">Copy Wikipedia tables to Excel</a>, <a href="../html-table-to-notion-markdown/">Copy web tables to Notion Markdown &amp; JSON</a>, <a href="../copy-yahoo-finance-table-to-excel/">Copy Yahoo Finance tables to Excel</a>, <a href="../copy-sec-filing-table-to-excel/">Export SEC EDGAR 10-K tables</a>, and <a href="../copy-sports-stats-to-google-sheets/">Copy sports stats to Google Sheets</a>.</p>
+        <a class="btn btn-outline" href="../tableskim/">TableSkim Overview</a>
       </div>
     </section>
 
@@ -93,6 +177,7 @@
     <div class="wrap footer-inner">
       <span>Zalevsky Tools</span>
       <div class="nav-links">
+        <a href="../tableskim/">TableSkim</a>
         <a href="../">All Tools</a>
         <a href="../privacy.html">Privacy Policy</a>
       </div>

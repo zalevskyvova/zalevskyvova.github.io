@@ -3,21 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReviewPulse: Export Shopify, Trustpilot, Amazon, G2 and Capterra Reviews to CSV</title>
-  <meta name="description" content="Free local Edge and Firefox extension that exports up to 20 pages of reviews from Shopify App Store, Trustpilot, Amazon, G2, and Capterra into UTF-8 Excel CSV or ChatGPT/Claude prompts." />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'" />
+  <title>ReviewPulse: Export Customer Reviews to CSV and AI</title>
+  <meta name="description" content="Free local Edge and Firefox extension to export up to 20 pages of Shopify, Trustpilot, Amazon, G2, and Capterra reviews to UTF-8 CSV or AI prompts." />
   <link rel="canonical" href="https://zalevskyvova.github.io/reviewpulse/" />
   <link rel="icon" type="image/png" href="../assets/rp-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ReviewPulse: Export Customer Reviews to CSV and AI" />
+  <meta property="og:description" content="Free local Edge and Firefox extension to export up to 20 pages of Shopify, Trustpilot, Amazon, G2, and Capterra reviews to UTF-8 CSV or AI prompts." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/reviewpulse/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/rp-extract.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ReviewPulse: Export Customer Reviews to CSV and AI" />
+  <meta name="twitter:description" content="Free local Edge and Firefox extension to export up to 20 pages of Shopify, Trustpilot, Amazon, G2, and Capterra reviews to UTF-8 CSV or AI prompts." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/rp-extract.png" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "ReviewPulse: Export Reviews to CSV & AI Markdown",
+    "softwareVersion": "0.1.4",
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Edge, Firefox",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "url": "https://microsoftedge.microsoft.com/addons/detail/djgnfgkpimpihmgjoaliancmabcimkee",
-    "description": "Local Edge and Firefox extension that scans up to 20 pages of customer reviews from Shopify App Store, Trustpilot, Amazon, G2, and Capterra into CSV or ChatGPT/Claude prompts."
+    "url": "https://zalevskyvova.github.io/reviewpulse/",
+    "downloadUrl": "https://microsoftedge.microsoft.com/addons/detail/djgnfgkpimpihmgjoaliancmabcimkee",
+    "screenshot": [
+      "https://zalevskyvova.github.io/assets/rp-extract.png",
+      "https://zalevskyvova.github.io/assets/rp-ai.png"
+    ],
+    "author": { "@type": "Person", "name": "Vova Zalevsky" },
+    "description": "Local Edge and Firefox extension that scans up to 20 pages of customer reviews from Shopify App Store, Trustpilot, Amazon, G2, and Capterra into UTF-8 CSV or ChatGPT and Claude prompts."
   }
   </script>
   <script type="application/ld+json">
@@ -30,7 +48,23 @@
         "name": "How do I export Shopify App Store or Trustpilot reviews to CSV for free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Install ReviewPulse in Microsoft Edge or Firefox, open any review page on Shopify App Store, Trustpilot, Amazon, G2, or Capterra, select 1 to 20 pages, click Extract Reviews, and click Download CSV or Copy for ChatGPT / Claude."
+          "text": "Install ReviewPulse in Microsoft Edge or Firefox, open any review page on Shopify App Store, Trustpilot, Amazon, G2, or Capterra, pick up to 20 pages, and click Extract Reviews. Then click Download CSV or Copy for ChatGPT / Claude."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which browser permissions does it ask for?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only activeTab, scripting, and storage. It does not run in the background and does not ask for access to all websites."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an account or API key?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. There is no signup, no API key, and no external server involved."
         }
       },
       {
@@ -57,22 +91,33 @@
     "embedUrl": "https://www.youtube-nocookie.com/embed/zWfLixfFC-Y"
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://zalevskyvova.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "ReviewPulse", "item": "https://zalevskyvova.github.io/reviewpulse/" }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <nav class="nav" aria-label="Primary">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="../">zalevsky tools</a>
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="../tabspine/">TabSpine</a>
         <a href="../trackshelf/">TrackShelf</a>
-        <a href="./" class="active">ReviewPulse</a>
+        <a href="./" class="active" aria-current="page">ReviewPulse</a>
         <a href="../tableskim/">TableSkim</a>
         <a href="../privacy.html">Privacy</a>
-      </div>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="hero">
       <div class="kicker">reviewpulse v0.1.4 / free edge &amp; firefox extension</div>
       <h1>Export 200+ competitor reviews to CSV or ChatGPT in one click</h1>
@@ -86,8 +131,14 @@
     </section>
 
     <section class="grid-2">
-      <img class="shot" width="1280" height="800" src="../assets/rp-extract.png" alt="ReviewPulse multi-page review extraction" />
-      <img class="shot" width="1280" height="800" src="../assets/rp-ai.png" alt="ReviewPulse ChatGPT and Claude prompt output" />
+      <picture>
+        <source type="image/webp" srcset="../assets/rp-extract.webp" />
+        <img class="shot" width="1280" height="800" src="../assets/rp-extract.png" alt="ReviewPulse multi-page review extraction" fetchpriority="high" decoding="async" />
+      </picture>
+      <picture>
+        <source type="image/webp" srcset="../assets/rp-ai.webp" />
+        <img class="shot" width="1280" height="800" src="../assets/rp-ai.png" alt="ReviewPulse ChatGPT and Claude prompt output" decoding="async" />
+      </picture>
     </section>
 
     <section class="section">
@@ -126,12 +177,42 @@
       </ul>
     </section>
 
+    <section class="section" id="guides">
+      <h2>Review export guides</h2>
+      <ul class="spec-list">
+        <li>
+          <strong><a href="../export-shopify-reviews/">Export Shopify App Store reviews to CSV or ChatGPT</a></strong>
+          <span>Scan up to 20 pages of merchant reviews for competitor audits without paid scrapers.</span>
+        </li>
+        <li>
+          <strong><a href="../export-trustpilot-reviews/">Export Trustpilot reviews to Excel CSV for free</a></strong>
+          <span>Pull company ratings, titles, dates, and expanded review text locally in Edge and Firefox.</span>
+        </li>
+        <li>
+          <strong><a href="../export-amazon-reviews/">Export Amazon product reviews into ChatGPT or CSV</a></strong>
+          <span>Collect multi-page buyer feedback to spot defects, sizing complaints, and messaging angles.</span>
+        </li>
+        <li>
+          <strong><a href="../export-g2-capterra-reviews/">Export G2 and Capterra software reviews to CSV and Claude</a></strong>
+          <span>Extract B2B pros, cons, and switching triggers locally with zero login or API key.</span>
+        </li>
+        <li>
+          <strong><a href="../competitor-review-analysis-prompts/">4 ChatGPT and Claude prompts for competitor review analysis</a></strong>
+          <span>Copy structured prompts to turn 200 exported reviews into product and ad insights.</span>
+        </li>
+        <li>
+          <strong><a href="../free-review-scraper-vs-paid/">Free local review exporter vs $29/mo cloud scrapers</a></strong>
+          <span>Compare when a local extension is faster and safer vs when cloud monitoring makes sense.</span>
+        </li>
+      </ul>
+    </section>
+
     <section class="section">
       <h2>FAQ</h2>
       <div class="faq">
         <div class="faq-item">
           <h3>How do I export Shopify App Store or Trustpilot reviews to CSV for free?</h3>
-          <p>Open any review page on Shopify App Store, Trustpilot, Amazon, G2, or Capterra, open ReviewPulse, pick up to 20 pages, and click Extract Reviews. Then click Download CSV or Copy for ChatGPT / Claude.</p>
+          <p>Install ReviewPulse in Microsoft Edge or Firefox, open any review page on Shopify App Store, Trustpilot, Amazon, G2, or Capterra, pick up to 20 pages, and click Extract Reviews. Then click Download CSV or Copy for ChatGPT / Claude.</p>
         </div>
         <div class="faq-item">
           <h3>Which browser permissions does it ask for?</h3>
@@ -140,6 +221,10 @@
         <div class="faq-item">
           <h3>Do I need an account or API key?</h3>
           <p>No. There is no signup, no API key, and no external server involved.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does ReviewPulse send page data to an external server?</h3>
+          <p>No. Everything runs locally in your active tab using only <code>activeTab</code>, <code>scripting</code>, and local browser storage.</p>
         </div>
       </div>
     </section>

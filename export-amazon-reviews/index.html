@@ -3,41 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to Export Amazon Product Reviews to ChatGPT and CSV (Free Edge &amp; Firefox Tool)</title>
-  <meta name="description" content="Pull up to 20 pages of Amazon product reviews locally in Edge and Firefox and paste a clean competitor audit prompt into ChatGPT or Claude, or download UTF-8 CSV." />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'" />
+  <title>Export Amazon Product Reviews to CSV and ChatGPT</title>
+  <meta name="description" content="Pull up to 20 pages of Amazon product reviews locally in Edge and Firefox and export UTF-8 Excel CSV or a ready ChatGPT and Claude audit prompt." />
   <link rel="canonical" href="https://zalevskyvova.github.io/export-amazon-reviews/" />
   <link rel="icon" type="image/png" href="../assets/rp-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Export Amazon Product Reviews to CSV and ChatGPT" />
+  <meta property="og:description" content="Pull up to 20 pages of Amazon product reviews locally in Edge and Firefox and export UTF-8 Excel CSV or a ready ChatGPT and Claude audit prompt." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/export-amazon-reviews/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/rp-extract.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Export Amazon Product Reviews to CSV and ChatGPT" />
+  <meta name="twitter:description" content="Pull up to 20 pages of Amazon product reviews locally in Edge and Firefox and export UTF-8 Excel CSV or a ready ChatGPT and Claude audit prompt." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/rp-extract.png" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Does ReviewPulse work without an Amazon API key?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. It runs locally on the Amazon page already loaded in your active browser tab."
-      }
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to export Amazon product reviews into ChatGPT or CSV",
+    "description": "Pull up to 20 pages of Amazon product reviews locally in Edge and Firefox and export UTF-8 Excel CSV or a ready ChatGPT and Claude audit prompt.",
+    "author": {
+      "@type": "Person",
+      "name": "Vova Zalevsky"
     },
-    {
-      "@type": "Question",
-      "name": "Can I export both CSV and Markdown from the same scan?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Once reviews are collected locally, you can download CSV, download .md, or copy any AI prompt preset without rescanning."
-      }
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zalevsky Tools",
+      "url": "https://zalevskyvova.github.io/"
+    },
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-25",
+    "image": "https://zalevskyvova.github.io/assets/rp-extract.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://zalevskyvova.github.io/export-amazon-reviews/"
     }
-  ]
-}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Zalevsky Tools",
+        "item": "https://zalevskyvova.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "ReviewPulse",
+        "item": "https://zalevskyvova.github.io/reviewpulse/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Export Amazon Product Reviews",
+        "item": "https://zalevskyvova.github.io/export-amazon-reviews/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does ReviewPulse work without an Amazon API key?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It runs locally on the Amazon page already loaded in your active browser tab."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I export both CSV and Markdown from the same scan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Once reviews are collected locally, you can download CSV, download .md, or copy any AI prompt preset without rescanning."
+        }
+      }
+    ]
+  }
   </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    "name": "How to Export Amazon Reviews to Excel CSV & ChatGPT Free (No Helium 10, 2026)",
-    "description": "Step-by-step 60-second walkthrough showing how to export Amazon product reviews to clean UTF-8 Excel CSV or ChatGPT Markdown locally in Edge and Firefox and Firefox using ReviewPulse.",
+    "name": "How to Export Amazon Reviews to Excel CSV and ChatGPT Free (No Helium 10, 2026)",
+    "description": "Step-by-step 60-second walkthrough showing how to export Amazon product reviews to clean UTF-8 Excel CSV or ChatGPT Markdown locally in Edge and Firefox using ReviewPulse.",
     "thumbnailUrl": "https://i.ytimg.com/vi/DEXhGrJxWl4/maxresdefault.jpg",
     "uploadDate": "2026-12-08T00:00:00+02:00",
     "duration": "PT1M0S",
@@ -47,24 +108,26 @@
   </script>
 </head>
 <body>
-  <nav class="nav" aria-label="Primary">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="../">zalevsky tools</a>
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="../tabspine/">TabSpine</a>
         <a href="../trackshelf/">TrackShelf</a>
         <a href="../reviewpulse/">ReviewPulse</a>
         <a href="../tableskim/">TableSkim</a>
         <a href="../privacy.html">Privacy</a>
-      </div>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="hero">
-      <div class="kicker">guide / amazon -> chatgpt & csv</div>
+      <div class="kicker">guide / amazon to chatgpt &amp; csv</div>
       <h1>How to export Amazon product reviews into ChatGPT or CSV</h1>
-      <p class="lead">Amazon FBA sellers and ecommerce teams use 1-star and 3-star competitor reviews to find packaging defects, missing size details, and listing objections. ReviewPulse collects up to 20 pages in seconds directly in your browser.</p>
+      <p class="guide-meta">By Vova Zalevsky | Updated December 25, 2026</p>
+      <p class="lead">Amazon FBA sellers and ecommerce teams use 1-star and 3-star competitor reviews to find packaging defects, missing size details, and listing objections. ReviewPulse collects up to 20 pages in seconds directly in Edge and Firefox.</p>
       <div class="cta-row">
         <a class="btn btn-blue" href="https://microsoftedge.microsoft.com/addons/detail/djgnfgkpimpihmgjoaliancmabcimkee?utm_source=site&amp;utm_medium=export-amazon-reviews&amp;utm_campaign=reviewpulse" target="_blank" rel="noopener noreferrer">Install for Edge</a>
         <a class="btn btn-outline" href="https://addons.mozilla.org/en-US/firefox/addon/reviewpulse/?utm_source=site&amp;utm_medium=export-amazon-reviews&amp;utm_campaign=reviewpulse" target="_blank" rel="noopener noreferrer">Install for Firefox</a>
@@ -76,8 +139,8 @@
       <h2>Step by step</h2>
       <ul class="spec-list">
         <li><strong>1. Open the Amazon product reviews page</strong><span>Open any Amazon product page and click See more reviews (filter by critical reviews if you want product flaws fast).</span></li>
-        <li><strong>2. Run ReviewPulse on the active tab</strong><span>Click ReviewPulse, select up to 20 pages, and press Extract Reviews. Duplicates across pages are stripped automatically.</span></li>
-        <li><strong>3. Paste straight into ChatGPT or download CSV</strong><span>Choose Pain Points & Gaps or Copywriting & Ad Angles, click Copy for ChatGPT / Claude, and paste directly into your AI chat.</span></li>
+        <li><strong>2. Run ReviewPulse on the active tab</strong><span>Click ReviewPulse in Edge or Firefox, select up to 20 pages, and press Extract Reviews. Duplicates across pages are stripped automatically.</span></li>
+        <li><strong>3. Paste straight into ChatGPT or download CSV</strong><span>Choose Pain Points &amp; Gaps or Copywriting &amp; Ad Angles, click Copy for ChatGPT / Claude, and paste directly into your AI chat.</span></li>
       </ul>
     </section>
 
@@ -88,15 +151,19 @@
           src="https://www.youtube-nocookie.com/embed/DEXhGrJxWl4"
           title="How to Export Amazon Reviews to Excel CSV and ChatGPT Free"
           loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
         ></iframe>
       </div>
-      <p class="video-caption">16:9 walkthrough: filter Amazon 1-star and 2-star reviews, scan locally, and export clean UTF-8 CSV or a ChatGPT audit prompt.</p>
+      <p class="video-caption">16:9 walkthrough: filter Amazon 1-star and 2-star reviews, scan locally in Edge or Firefox, and export clean UTF-8 CSV or a ChatGPT audit prompt.</p>
     </section>
 
     <section class="section">
-      <img class="shot" width="1280" height="800" src="../assets/rp-extract.png" alt="ReviewPulse extracting product reviews locally in Edge and Firefox" loading="lazy" />
+      <picture>
+        <source type="image/webp" srcset="../assets/rp-extract.webp" />
+        <img class="shot" width="1280" height="800" src="../assets/rp-extract.png" alt="ReviewPulse extracting product reviews locally in Edge and Firefox" loading="lazy" decoding="async" />
+      </picture>
     </section>
 
     <section class="section">
@@ -104,6 +171,14 @@
       <div class="faq">
         <div class="faq-item"><h3>Does ReviewPulse work without an Amazon API key?</h3><p>Yes. It runs locally on the Amazon page already loaded in your active browser tab.</p></div>
         <div class="faq-item"><h3>Can I export both CSV and Markdown from the same scan?</h3><p>Yes. Once reviews are collected locally, you can download CSV, download .md, or copy any AI prompt preset without rescanning.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Related ReviewPulse guides</h2>
+      <div class="callout">
+        <p><strong>Explore more workflows:</strong> <a href="../export-shopify-reviews/">Export Shopify App Store reviews</a>, <a href="../export-trustpilot-reviews/">Export Trustpilot reviews</a>, <a href="../export-g2-capterra-reviews/">Export G2 &amp; Capterra reviews</a>, <a href="../competitor-review-analysis-prompts/">4 ChatGPT &amp; Claude review prompts</a>, and <a href="../free-review-scraper-vs-paid/">Local review exporter vs paid scrapers</a>.</p>
+        <a class="btn btn-outline" href="../reviewpulse/">ReviewPulse Overview</a>
       </div>
     </section>
 
@@ -119,6 +194,7 @@
     <div class="wrap footer-inner">
       <span>Zalevsky Tools</span>
       <div class="nav-links">
+        <a href="../reviewpulse/">ReviewPulse</a>
         <a href="../">All Tools</a>
         <a href="../privacy.html">Privacy Policy</a>
       </div>

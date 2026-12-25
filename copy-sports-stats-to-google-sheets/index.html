@@ -3,57 +3,120 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to Copy NBA, NFL and ESPN Stats Tables into Google Sheets (1 Click)</title>
-  <meta name="description" content="Copy sports stats tables with merged headers from ESPN, Basketball Reference, or Wikipedia straight into Google Sheets without broken columns." />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'" />
+  <title>Copy Sports Stats Tables to Google Sheets Easily</title>
+  <meta name="description" content="Copy NBA, NFL, MLB, and ESPN stats tables with merged headers into Google Sheets without broken columns in Chrome, Edge, and Firefox for free." />
   <link rel="canonical" href="https://zalevskyvova.github.io/copy-sports-stats-to-google-sheets/" />
   <link rel="icon" type="image/png" href="../assets/ts-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Copy Sports Stats Tables to Google Sheets Easily" />
+  <meta property="og:description" content="Copy NBA, NFL, MLB, and ESPN stats tables with merged headers into Google Sheets without broken columns in Chrome, Edge, and Firefox for free." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/copy-sports-stats-to-google-sheets/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/ts-detect.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Copy Sports Stats Tables to Google Sheets Easily" />
+  <meta name="twitter:description" content="Copy NBA, NFL, MLB, and ESPN stats tables with merged headers into Google Sheets without broken columns in Chrome, Edge, and Firefox for free." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/ts-detect.png" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Does TableSkim strip ugly background colors and links?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. TSV and CSV exports contain clean plain text values so your Google Sheet keeps its own formatting."
-      }
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to copy NBA, NFL and sports stats tables into Google Sheets",
+    "description": "Copy NBA, NFL, MLB, and ESPN stats tables with merged headers into Google Sheets without broken columns in Chrome, Edge, and Firefox for free.",
+    "author": {
+      "@type": "Person",
+      "name": "Vova Zalevsky"
     },
-    {
-      "@type": "Question",
-      "name": "Is there a row limit?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No artificial row limit. TableSkim parses the full rendered table on your current tab."
-      }
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zalevsky Tools",
+      "url": "https://zalevskyvova.github.io/"
+    },
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-25",
+    "image": "https://zalevskyvova.github.io/assets/ts-detect.png",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://zalevskyvova.github.io/copy-sports-stats-to-google-sheets/"
     }
-  ]
-}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Zalevsky Tools",
+        "item": "https://zalevskyvova.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TableSkim",
+        "item": "https://zalevskyvova.github.io/tableskim/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Copy Sports Stats to Google Sheets",
+        "item": "https://zalevskyvova.github.io/copy-sports-stats-to-google-sheets/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does TableSkim strip ugly background colors and links?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. TSV and CSV exports contain clean plain text values so your Google Sheet keeps its own formatting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a row limit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No artificial row limit. TableSkim parses the full rendered table on your current tab."
+        }
+      }
+    ]
+  }
   </script>
 </head>
 <body>
-  <nav class="nav" aria-label="Primary">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="../">zalevsky tools</a>
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="../tabspine/">TabSpine</a>
         <a href="../trackshelf/">TrackShelf</a>
         <a href="../reviewpulse/">ReviewPulse</a>
         <a href="../tableskim/">TableSkim</a>
         <a href="../privacy.html">Privacy</a>
-      </div>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="hero">
-      <div class="kicker">guide / sports stats -> google sheets</div>
+      <div class="kicker">guide / sports stats to google sheets</div>
       <h1>How to copy NBA, NFL and sports stats tables into Google Sheets</h1>
-      <p class="lead">Sports stat pages pack multi-row headers (Offense, Defense, Per Game) above hundreds of player rows. TableSkim expands merged headers cleanly and copies tab-separated rows ready for Ctrl+V in Google Sheets.</p>
+      <p class="guide-meta">By Vova Zalevsky | Updated December 25, 2026</p>
+      <p class="lead">Sports stat pages pack multi-row headers (Offense, Defense, Per Game) above hundreds of player rows. TableSkim expands merged headers cleanly in Chrome, Edge, and Firefox and copies tab-separated rows ready for Ctrl+V in Google Sheets.</p>
       <div class="cta-row">
-        <a class="btn btn-green" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb?utm_source=site&amp;utm_medium=copy-sports-stats-to-google-sheets&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install TableSkim Free</a>
+        <a class="btn btn-green" href="https://chromewebstore.google.com/detail/kdhkjlfofkagbiloeahnemfamaafpmfb?utm_source=site&amp;utm_medium=copy-sports-stats-to-google-sheets&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install for Chrome</a>
         <a class="btn btn-outline" href="https://microsoftedge.microsoft.com/addons/detail/oiigibcnkiijddcgggjhfakmcakfhihh?utm_source=site&amp;utm_medium=copy-sports-stats-to-google-sheets&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install for Edge</a>
         <a class="btn btn-outline" href="https://addons.mozilla.org/en-US/firefox/addon/tableskim/?utm_source=site&amp;utm_medium=copy-sports-stats-to-google-sheets&amp;utm_campaign=tableskim" target="_blank" rel="noopener noreferrer">Install for Firefox</a>
         <a class="btn btn-outline" href="../tableskim/">Extension Overview</a>
@@ -61,16 +124,29 @@
     </section>
 
     <section class="section">
-      <h2>Key steps</h2>
+      <h2>Step by step</h2>
       <ul class="spec-list">
-        <li><strong>1. Open the stats leaderboard in Chrome</strong><span>Open any NBA, NFL, MLB, Premier League, or Wikipedia season table.</span></li>
-        <li><strong>2. Highlight and preview in TableSkim</strong><span>Click the TableSkim icon, verify the row and column count, and check the preview headers.</span></li>
-        <li><strong>3. Copy for Sheets / Excel</strong><span>Click Copy for Sheets / Excel (TSV) and paste directly into Google Sheets with zero styling clutter.</span></li>
+        <li><strong>1. Open the stats leaderboard in Chrome, Edge, or Firefox</strong><span>Open any NBA, NFL, MLB, Premier League, ESPN, Basketball Reference, or Wikipedia season table.</span></li>
+        <li><strong>2. Highlight and preview in TableSkim</strong><span>Click the TableSkim icon in your browser toolbar, verify the row and column count, and check the inline preview headers.</span></li>
+        <li><strong>3. Copy for Sheets / Excel</strong><span>Click Copy for Sheets / Excel (TSV) and press Ctrl+V directly into Google Sheets with zero styling clutter.</span></li>
       </ul>
     </section>
 
     <section class="section">
-      <img class="shot" width="1280" height="800" src="../assets/ts-detect.png" alt="TableSkim copying sports statistics tables into Google Sheets" loading="lazy" />
+      <h2>Sports table formatting notes and edge cases</h2>
+      <p>Sports reference sites present two classic spreadsheet traps: grouped super-headers (such as Passing, Rushing, and Scoring spanning multiple stat columns) and heavy HTML styling with alternating row backgrounds, team logos, and player profile links. Plain browser copy-paste pulls that HTML clutter into Google Sheets and breaks sorting formulas.</p>
+      <ul class="spec-list">
+        <li><strong>Repeated mid-table header rows</strong><span>Long leaderboards on reference sites often repeat the column header row every 20 players. Because TableSkim keeps every column aligned, you can turn on a Sheet filter and remove repeated header rows in seconds.</span></li>
+        <li><strong>Keep win-loss records from turning into dates</strong><span>Google Sheets automatically converts strings like <code>12-4</code> or <code>8-2</code> into calendar dates when pasted into General columns. Format your record column as Plain Text (Format, Number, Plain text) before pressing <code>Ctrl+V</code>.</span></li>
+        <li><strong>Split frozen-name tables on ESPN</strong><span>Some ESPN views render player names in one sticky table and numeric stats in a second side-by-side table. TableSkim lists both tables with matching row counts so you can copy each into adjacent columns cleanly.</span></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <picture>
+        <source type="image/webp" srcset="../assets/ts-detect.webp" />
+        <img class="shot" width="1280" height="800" src="../assets/ts-detect.png" alt="TableSkim copying sports statistics tables into Google Sheets" loading="lazy" decoding="async" />
+      </picture>
     </section>
 
     <section class="section">
@@ -78,6 +154,14 @@
       <div class="faq">
         <div class="faq-item"><h3>Does TableSkim strip ugly background colors and links?</h3><p>Yes. TSV and CSV exports contain clean plain text values so your Google Sheet keeps its own formatting.</p></div>
         <div class="faq-item"><h3>Is there a row limit?</h3><p>No artificial row limit. TableSkim parses the full rendered table on your current tab.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Related TableSkim guides</h2>
+      <div class="callout">
+        <p><strong>Explore more workflows:</strong> <a href="../copy-wikipedia-table-to-excel/">Copy Wikipedia tables to Excel</a>, <a href="../html-table-to-notion-markdown/">Copy web tables to Notion Markdown &amp; JSON</a>, <a href="../copy-yahoo-finance-table-to-excel/">Copy Yahoo Finance tables to Excel</a>, <a href="../copy-sec-filing-table-to-excel/">Export SEC EDGAR 10-K tables</a>, and <a href="../export-react-aria-grid-to-csv/">Export React ARIA grids to CSV</a>.</p>
+        <a class="btn btn-outline" href="../tableskim/">TableSkim Overview</a>
       </div>
     </section>
 
@@ -93,6 +177,7 @@
     <div class="wrap footer-inner">
       <span>Zalevsky Tools</span>
       <div class="nav-links">
+        <a href="../tableskim/">TableSkim</a>
         <a href="../">All Tools</a>
         <a href="../privacy.html">Privacy Policy</a>
       </div>

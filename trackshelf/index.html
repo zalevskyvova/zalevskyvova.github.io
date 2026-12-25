@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'" />
   <title>TrackShelf for Suno: Organize, Rate &amp; Export Suno Songs</title>
   <meta name="description" content="Free local browser extension for Suno. Rate tracks 1-5 stars, organize into folders (crates), add tags and notes, search your library, and export CSV/JSON." />
   <link rel="canonical" href="https://zalevskyvova.github.io/trackshelf/" />
@@ -60,7 +62,7 @@
         "name": "How do I organize Suno songs into folders and search my own library?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Install TrackShelf for Suno in Chrome, open suno.com, and click Rate on any song or open the TrackShelf panel. Assign 1 to 5 stars, create folders (crates) and custom tags inline, write short notes, and combine search text, crate, multiple tags, and minimum rating in one query."
+          "text": "Install TrackShelf for Suno in Chrome, Edge, or Firefox, open suno.com, and click Rate on any song or open the TrackShelf panel. Assign 1 to 5 stars, create folders (crates) and custom tags inline, write short notes, and combine search text, crate, multiple tags, and minimum rating in one query."
         }
       },
       {
@@ -98,20 +100,31 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://zalevskyvova.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "TrackShelf for Suno", "item": "https://zalevskyvova.github.io/trackshelf/" }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <nav class="nav" aria-label="Primary">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="../">zalevsky tools</a>
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="../tabspine/">TabSpine</a>
-        <a href="./" class="active">TrackShelf</a>
+        <a href="./" class="active" aria-current="page">TrackShelf</a>
         <a href="../reviewpulse/">ReviewPulse</a>
         <a href="../tableskim/">TableSkim</a>
         <a href="../privacy.html">Privacy</a>
-      </div>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <main class="wrap" id="main">
     <section class="hero">
@@ -131,8 +144,14 @@
     </section>
 
     <section class="grid-2">
-      <img class="shot" src="../assets/trackshelf-1.png" width="1280" height="800" fetchpriority="high" decoding="async" alt="TrackShelf for Suno inline star ratings, custom tags, crates, and notes" />
-      <img class="shot" src="../assets/trackshelf-2.png" width="1280" height="800" decoding="async" alt="TrackShelf compound library search, multi-tag filters, and duplicate version grouping" />
+      <picture>
+        <source type="image/webp" srcset="../assets/trackshelf-1.webp" />
+        <img class="shot" src="../assets/trackshelf-1.png" width="1280" height="800" fetchpriority="high" decoding="async" alt="TrackShelf for Suno inline star ratings, custom tags, crates, and notes" />
+      </picture>
+      <picture>
+        <source type="image/webp" srcset="../assets/trackshelf-2.webp" />
+        <img class="shot" src="../assets/trackshelf-2.png" width="1280" height="800" decoding="async" alt="TrackShelf compound library search, multi-tag filters, and duplicate version grouping" />
+      </picture>
     </section>
 
     <section class="section" id="demo">
@@ -177,7 +196,10 @@
 
     <section class="section">
       <h2>Export and backup locally</h2>
-      <img class="shot" src="../assets/trackshelf-3.png" width="1280" height="800" loading="lazy" decoding="async" alt="TrackShelf CSV, Markdown, and JSON local backup export" />
+      <picture>
+        <source type="image/webp" srcset="../assets/trackshelf-3.webp" />
+        <img class="shot" src="../assets/trackshelf-3.png" width="1280" height="800" loading="lazy" decoding="async" alt="TrackShelf CSV, Markdown, and JSON local backup export" />
+      </picture>
     </section>
 
 
@@ -204,7 +226,7 @@
       <div class="faq">
         <div class="faq-item">
           <h3>How do I organize Suno songs into folders and search my own library?</h3>
-          <p>Install TrackShelf for Suno in Chrome, open <code>suno.com</code>, and click Rate on any song or open the TrackShelf panel. Assign 1 to 5 stars, create folders (crates) and custom tags inline, write short notes, and combine search text, crate, multiple tags, and minimum rating in one query.</p>
+          <p>Install TrackShelf for Suno in Chrome, Edge, or Firefox, open <code>suno.com</code>, and click Rate on any song or open the TrackShelf panel. Assign 1 to 5 stars, create folders (crates) and custom tags inline, write short notes, and combine search text, crate, multiple tags, and minimum rating in one query.</p>
         </div>
         <div class="faq-item">
           <h3>Does TrackShelf download Suno audio or call Suno APIs?</h3>
