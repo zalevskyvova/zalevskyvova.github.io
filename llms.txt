@@ -15,6 +15,7 @@ Local-first browser extensions (free core, optional one-time TabSpine Pro licens
 - [CSV and TSV to Markdown Table Converter](https://zalevskyvova.github.io/tools/csv-to-markdown/): Client-side converter for CSV, Excel, or Google Sheets TSV into Markdown tables for Notion, GitHub, Obsidian, and ChatGPT.
 - [CSV Reviews to ChatGPT and Claude Prompt Builder](https://zalevskyvova.github.io/tools/review-prompt-builder/): Client-side builder that formats customer review CSV data into structured competitor analysis prompts.
 - [Review CSV Deduplicator and Star Rating Analyzer](https://zalevskyvova.github.io/tools/review-csv-analyzer/): Client-side tool to deduplicate review CSVs, calculate 1-5 star distributions, filter negative reviews, and download Excel-safe UTF-8 CSV.
+- [TabSpine interactive demo](https://zalevskyvova.github.io/tabspine/demo/) lets you move sample tabs, add a note, save a trip and restore it without installing the extension or changing your open tabs.
 - [Tabs Outliner Backup Viewer](https://zalevskyvova.github.io/tabs-outliner-backup-viewer/): Local browser viewer for Tabs Outliner HTML, JSON, and .tree backups plus TabSpine JSON exports. Zero uploads, zero storage, zero network requests, expandable tree preview, and optional duplicate URL analysis.
 
 ## Policies

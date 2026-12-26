@@ -139,10 +139,11 @@
         updated++;
       }
     }
-    const demo = doc.querySelector?.('a[href="./demo/"]');
-    if (demo) {
+    for (const path of ["./demo/", "../tabspine/demo/"]) {
+      const demo = doc.querySelector?.(`a[href="${path}"]`);
+      if (!demo) continue;
       const next = buildAttributedUrl(CWS_URL + "?utm_medium=interactive_demo", loc.search);
-      if (next) demo.setAttribute("href", "./demo/" + new URL(next).search);
+      if (next) demo.setAttribute("href", path + new URL(next).search);
     }
     return updated;
   }
