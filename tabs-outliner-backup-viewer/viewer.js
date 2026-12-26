@@ -120,6 +120,7 @@
   });
 
   const parser = globalThis.TabSpineBackupParser;
+  let pendingReader = null;
 
   const state = {
     result: null,
@@ -203,6 +204,8 @@
   }
 
   function clearAll() {
+    pendingReader?.abort();
+    pendingReader = null;
     state.result = null;
     state.nodesById.clear();
     state.collapsedIds.clear();
@@ -520,12 +523,16 @@
 
   function handleFile(file) {
     if (!file) return;
+    clearAll();
     const reader = new FileReader();
+    pendingReader = reader;
     reader.onload = () => {
+      pendingReader = null;
       const text = typeof reader.result === "string" ? reader.result : "";
       loadBackupText(text, file.name);
     };
     reader.onerror = () => {
+      pendingReader = null;
       showError("Failed to read the selected file.");
     };
     reader.readAsText(file);
@@ -537,6 +544,7 @@
   });
 
   el.sampleBtn.addEventListener("click", () => {
+    clearAll();
     loadBackupText(SYNTHETIC_SAMPLE_CONTENT, SYNTHETIC_SAMPLE_FILENAME);
   });
 
