@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';" />
+  <title>Tabs Outliner Backup Viewer (Local) | TabSpine</title>
+  <meta name="description" content="Inspect Tabs Outliner HTML, JSON, and .tree backups locally in your browser. Zero uploads, zero storage, tree preview, and optional duplicate check." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/tabs-outliner-backup-viewer/" />
+  <link rel="icon" type="image/png" href="../assets/tabspine-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tabs Outliner Backup Viewer (Local) | TabSpine" />
+  <meta property="og:description" content="Inspect Tabs Outliner HTML, JSON, and .tree backups locally in your browser. Zero uploads, zero storage, tree preview, and optional duplicate check." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/tabs-outliner-backup-viewer/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-01-import.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tabs Outliner Backup Viewer (Local) | TabSpine" />
+  <meta name="twitter:description" content="Inspect Tabs Outliner HTML, JSON, and .tree backups locally in your browser. Zero uploads, zero storage, tree preview, and optional duplicate check." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/tabspine-01-import.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="./viewer.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tabs Outliner Backup Viewer",
+    "url": "https://zalevskyvova.github.io/tabs-outliner-backup-viewer/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Vova Zalevsky"
+    },
+    "description": "Free client-side viewer for Tabs Outliner HTML, JSON, and .tree backups plus TabSpine JSON exports. Parses entirely in your browser with zero uploads, zero storage, and zero network requests."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Zalevsky Tools",
+        "item": "https://zalevskyvova.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TabSpine",
+        "item": "https://zalevskyvova.github.io/tabspine/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Tabs Outliner Backup Viewer",
+        "item": "https://zalevskyvova.github.io/tabs-outliner-backup-viewer/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">zalevsky tools</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="../trackshelf/">TrackShelf</a>
+        <a href="../reviewpulse/">ReviewPulse</a>
+        <a href="../tableskim/">TableSkim</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="kicker">local tool / tabs outliner backup viewer</div>
+      <h1>Tabs Outliner Backup Viewer</h1>
+      <p class="lead">
+        Inspect your Tabs Outliner <code>.html</code>, <code>.json</code>, or <code>.tree</code> backup (or a TabSpine JSON export) without installing anything. Uses the same parser as TabSpine with an expandable tree preview, item counts, depth check, and optional duplicate URL analysis.
+      </p>
+      <p class="privacy-pill">Parsed entirely in your browser. Zero uploads, zero storage, zero network requests.</p>
+    </section>
+
+    <section class="section" aria-labelledby="input-heading">
+      <h2 id="input-heading">Open a backup file</h2>
+      <div class="tool-box">
+        <div id="drop-zone" class="drop-zone" role="region" aria-label="Backup file drop zone">
+          <p class="drop-title">Drop your Tabs Outliner HTML, JSON, or .tree file here</p>
+          <p class="drop-sub">Or choose a file from your device. Nothing leaves your browser memory, and refreshing clears everything.</p>
+          <div class="viewer-controls">
+            <label class="btn btn-blue file-btn" for="backup-file">Choose backup file</label>
+            <input id="backup-file" class="visually-hidden" type="file" accept=".html,.htm,.json,.tree,text/html,application/json" />
+            <button id="load-sample-btn" class="btn btn-outline" type="button">Load synthetic sample</button>
+            <button id="clear-btn" class="btn btn-outline" type="button">Clear</button>
+          </div>
+          <p id="file-status" class="tool-status" role="status" aria-live="polite">No file loaded.</p>
+        </div>
+        <p class="safety-note">Do not share unreviewed backups containing sensitive URLs.</p>
+      </div>
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+    </section>
+
+    <section id="summary-section" class="section" aria-labelledby="summary-heading" hidden>
+      <h2 id="summary-heading">Backup summary</h2>
+      <dl class="summary-grid">
+        <div class="summary-card">
+          <dt>Format</dt>
+          <dd id="stat-format">-</dd>
+        </div>
+        <div class="summary-card">
+          <dt>Total items</dt>
+          <dd id="stat-total">0</dd>
+        </div>
+        <div class="summary-card">
+          <dt>Windows</dt>
+          <dd id="stat-windows">0</dd>
+        </div>
+        <div class="summary-card">
+          <dt>Groups</dt>
+          <dd id="stat-groups">0</dd>
+        </div>
+        <div class="summary-card">
+          <dt>Tabs</dt>
+          <dd id="stat-tabs">0</dd>
+        </div>
+        <div class="summary-card">
+          <dt>Notes</dt>
+          <dd id="stat-notes">0</dd>
+        </div>
+        <div class="summary-card">
+          <dt>Max depth</dt>
+          <dd id="stat-depth">0</dd>
+        </div>
+        <div class="summary-card">
+          <dt>Unsafe URLs stripped</dt>
+          <dd id="stat-unsafe">0</dd>
+        </div>
+      </dl>
+      <div id="warnings-box" class="warnings-box" hidden>
+        <h3>Warnings</h3>
+        <ul id="warnings-list"></ul>
+      </div>
+    </section>
+
+    <section id="tree-section" class="section" aria-labelledby="tree-heading" hidden>
+      <div class="tree-header">
+        <h2 id="tree-heading">Tree preview</h2>
+        <div class="viewer-controls">
+          <button id="expand-all-btn" class="btn btn-outline" type="button">Expand all</button>
+          <button id="collapse-all-btn" class="btn btn-outline" type="button">Collapse all</button>
+          <label class="toggle-label" for="dupe-toggle">
+            <input id="dupe-toggle" type="checkbox" />
+            <span>Analyze duplicate URLs</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="dupe-panel" class="dupe-panel" hidden>
+        <p id="dupe-summary" class="dupe-summary"></p>
+        <ul id="dupe-list" class="dupe-list"></ul>
+        <button id="dupe-more-btn" class="btn btn-outline" type="button" hidden>Show more duplicate groups</button>
+      </div>
+
+      <p id="tree-status" class="tool-status" aria-live="polite"></p>
+      <ul id="tree-list" class="tree-list" role="tree" aria-label="Parsed backup tree"></ul>
+      <div class="tree-footer">
+        <button id="show-more-btn" class="btn btn-outline" type="button" hidden>Show more items</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="callout">
+        <p><strong>Want to import this backup into Chrome MV3?</strong> TabSpine imports Tabs Outliner HTML, JSON, and <code>.tree</code> backups for free with a pre-import safety snapshot, Side Panel or separate window modes, and local tab storage.</p>
+        <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=zalevskytools&amp;utm_medium=backup_viewer&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Install TabSpine for Chrome - Free</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Related guides</h2>
+      <ul class="spec-list">
+        <li>
+          <strong><a href="../tabs-outliner-alternative/">Tabs Outliner Alternative (MV3)</a></strong>
+          <span>Compare Manifest V3 tree tab managers and move your saved sessions to Chrome.</span>
+        </li>
+        <li>
+          <strong><a href="../export-tabs-outliner-backup/">Export and back up Tabs Outliner</a></strong>
+          <span>How to save a Ctrl+S HTML export or JSON/.tree backup before migrating.</span>
+        </li>
+        <li>
+          <strong><a href="../tabspine/">TabSpine Overview</a></strong>
+          <span>See screenshots, the 24-second demo, Free vs Pro comparison, and privacy details.</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>TabSpine by Vova Zalevsky</span>
+      <div class="nav-links">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="../tabspine/feedback/">Feedback</a>
+        <a href="../tabspine/privacy/">Privacy Policy</a>
+        <a href="../">All Tools</a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="./parser.bundle.js"></script>
+  <script defer src="./viewer.js"></script>
+</body>
+</html>

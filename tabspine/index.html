@@ -53,7 +53,7 @@
     "@context": "https://schema.org",
     "@type": "VideoObject",
     "name": "TabSpine 24-Second Product Demo: Tree Tab Outliner & Tabs Outliner Import",
-    "description": "24-second silent 1080p walkthrough of TabSpine showing the 10,000-item Tabs Outliner import preview, Side Panel and separate window modes, branch drag-and-drop, Trash and snapshots recovery, and Pro search with duplicate filtering.",
+    "description": "24-second silent 1080p walkthrough of TabSpine showing the 10,000-item Tabs Outliner import preview, Side Panel and separate window modes, branch drag-and-drop, Trash and snapshots recovery, and Pro search with Find duplicates.",
     "thumbnailUrl": "https://zalevskyvova.github.io/assets/tabspine-demo-poster.jpg",
     "uploadDate": "2026-12-22T00:00:00+02:00",
     "duration": "PT24S",
@@ -70,7 +70,7 @@
         "name": "Can TabSpine import large Tabs Outliner backups reliably?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. TabSpine includes a free parser for both Tabs Outliner Ctrl+S HTML exports and JSON/.tree backups, tested on 10+ MB files with 10,000 items. A safety snapshot is created automatically before every import."
+          "text": "Yes. TabSpine includes a free parser for both Tabs Outliner Ctrl+S HTML exports and JSON/.tree backups, tested on 10+ MB files with 10,000 items (50 windows, 50 groups, 9,250 tabs, and 650 notes). A safety snapshot is created automatically before every import."
         }
       },
       {
@@ -94,7 +94,7 @@
         "name": "Does TabSpine send my tabs or browsing history to a server?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Tab trees, notes, snapshots and Trash stay on your device. TabSpine ignores incognito windows. See the TabSpine Privacy Policy for details about Pro license checks."
+          "text": "No. Your tabs stay local: tab trees, notes, snapshots, and Trash stay on your device, and TabSpine ignores incognito windows. Network access is used only for optional Pro license verification (Paddle and our Cloudflare Worker). See the TabSpine Privacy Policy for details."
         }
       },
       {
@@ -140,16 +140,20 @@
         <div class="product">
           <img src="../assets/tabspine-icon.png" width="40" height="40" alt="" />
           <strong>TabSpine</strong>
-          <span>Chrome &amp; Edge extension</span>
+          <span>Chrome extension (Edge pending)</span>
         </div>
         <h1 id="title">All your tabs,<br /><span>in one tree.</span></h1>
-        <p class="lead">TabSpine is a Manifest V3 tree tab outliner and session manager for Chrome and Edge. Group related tabs with notes, save a branch to close its tabs, and reopen them together later.</p>
+        <p class="lead">TabSpine is a Manifest V3 tree tab outliner and session manager for Chrome (Edge pending review). Group related tabs with notes, save a branch to close its tabs, and reopen saved tabs anytime.</p>
         <div class="cta-row">
           <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=landing&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">
             <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9.16M8.54 14 4 6.14M15.46 14l-4.6 7.94"/></svg>
             Add to Chrome
           </a>
           <a class="btn btn-outline" href="#pricing">See pricing <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="mobile-copy-wrap">
+          <button type="button" class="btn btn-outline copy-desktop-link" data-copy-url="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=landing&amp;utm_campaign=tabspine" aria-describedby="copy-link-status">Copy desktop link</button>
+          <span id="copy-link-status" class="copy-status" role="status" aria-live="polite"></span>
         </div>
         <p class="offer"><a href="#demo">Watch 24s demo</a> · <a href="#migration">Free Tabs Outliner import</a> · Pay $15 once for Pro.</p>
       </div>
@@ -167,7 +171,7 @@
 
     <ul class="trust" aria-label="Product details">
       <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 1.5 5 2.7 8 3v6c0 6-4.6 9.1-8 11-3.4-1.9-8-5-8-11V5c3-.3 6-1.5 8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg> Manifest V3</li>
-      <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-13M4 12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5"/></svg> 100% local tab storage</li>
+      <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-13M4 12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5"/></svg> Your tabs stay local</li>
       <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M2 10h20M6 15.5h4"/></svg> No subscription</li>
       <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m1-16a4 4 0 0 1 0 8m2 3a5 5 0 0 1 3 5"/></svg> Up to 10 profiles with Pro</li>
     </ul>
@@ -175,7 +179,7 @@
     <section class="section demo-section" id="demo" aria-labelledby="demo-title">
       <div class="demo-head">
         <h2 id="demo-title">See TabSpine in 24 seconds</h2>
-        <p class="subtitle">Import 10,000 Tabs Outliner items, toggle Side Panel or separate window, recover branches, and spot duplicates with Pro.</p>
+        <p class="subtitle">Watch the walkthrough or <a href="./demo/">try the interactive demo</a> with sample tabs. No installation needed.</p>
       </div>
       <div class="demo-frame">
         <video controls playsinline preload="metadata" width="1920" height="1080" poster="../assets/tabspine-demo-poster.jpg" aria-label="TabSpine 24-second product walkthrough video">
@@ -191,7 +195,7 @@
           <li><strong>0:06 to 0:09 - Side Panel and separate window:</strong> Shows the same Manifest V3 research tree synced in Chrome's light Native Side Panel and a dark Separate Companion Window, switchable in one click.</li>
           <li><strong>0:10 to 0:11 - Nested tabs and notes:</strong> Drags an entire branch of tabs and inline notes into another saved session in a single move.</li>
           <li><strong>0:12 to 0:13 - Recovery and backups:</strong> Opens Recovery &amp; Backups showing free Trash restoration for deleted branches and Pro manual or scheduled snapshots with one-click Rollback.</li>
-          <li><strong>0:14 to 0:19 - Pro search and duplicates:</strong> Searches "forest" across open and saved tabs, then switches to the Dupes filter to isolate duplicate URLs.</li>
+          <li><strong>0:14 to 0:19 - Pro search and Find duplicates:</strong> Searches "forest" across open and saved tabs, then switches to Find duplicates (Pro) to isolate duplicate URLs.</li>
           <li><strong>0:20 to 0:24 - Summary:</strong> TabSpine for Chrome and Microsoft Edge: free core, Pro $15 one-time for up to 10 profiles, stored locally in IndexedDB with no subscription.</li>
         </ol>
       </details>
@@ -233,7 +237,7 @@
             <span class="visually-hidden"> (enlarge)</span>
             <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
           </a>
-          <figcaption>Drag a branch to move its tabs and notes together. Save it to close those tabs, then reopen the whole branch later.</figcaption>
+          <figcaption>Drag a branch to move its tabs and notes together. Save it to close those tabs, then reopen saved tabs when you need them.</figcaption>
         </figure>
         <figure id="view-panels" role="tabpanel" aria-labelledby="tab-panels">
           <a class="zoom-shot" href="../assets/tabspine-02-display-modes.png">
@@ -266,7 +270,7 @@
             <span class="visually-hidden"> (enlarge)</span>
             <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
           </a>
-          <figcaption>Recover a deleted branch from Trash. With Pro, schedule local snapshots and roll back to an earlier tree.</figcaption>
+          <figcaption>Recover a deleted branch from Trash (Free). With Pro, schedule local snapshots every 1, 6, or 24 hours and roll back to an earlier tree.</figcaption>
         </figure>
         <figure id="view-search" role="tabpanel" aria-labelledby="tab-search">
           <a class="zoom-shot" href="../assets/tabspine-05-search.png">
@@ -277,7 +281,7 @@
             <span class="visually-hidden"> (enlarge)</span>
             <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
           </a>
-          <figcaption>Search titles, URLs and notes across your tree with Pro. Switch to Dupes to see which pages appear more than once.</figcaption>
+          <figcaption>Search titles, URLs, and notes across your tree with Pro. Use Find duplicates (Pro) to see which pages appear more than once.</figcaption>
         </figure>
       </div>
     </section>
@@ -295,7 +299,7 @@
 
     <section id="migration" class="section" aria-labelledby="migration-title">
       <h2 id="migration-title">Switch from Tabs Outliner</h2>
-      <p class="subtitle">A 60-second guide to moving your tree for free.</p>
+      <p class="subtitle">Move your tree for free in three simple steps.</p>
       <ol class="steps">
         <li>
           <h3>Save your backup</h3>
@@ -311,7 +315,7 @@
         </li>
       </ol>
       <div class="proof">
-        <p>In our Chrome and Edge tests, all <strong>10,000 items</strong> were still there after a reload.</p>
+        <p>In our Chrome and Edge tests, all <strong>10,000 items</strong> (50 windows, 50 groups, 9,250 tabs, and 650 notes) were still there after a reload.</p>
         <a href="../tabs-outliner-alternative/">Read the migration guide <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       </div>
     </section>
@@ -325,17 +329,20 @@
           <p class="price"><strong>$0</strong> No license needed</p>
           <ul>
             <li>Nest tabs and notes at any depth</li>
-            <li>Save sessions and restore deleted branches</li>
+            <li>Save sessions, filter (All, Open, Saved, Notes), and restore deleted branches</li>
             <li>Import your Tabs Outliner backups</li>
           </ul>
-          <a class="btn btn-outline" href="#comparison">Compare all features</a>
+          <div class="plan-actions">
+            <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=pricing_free&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome - Free</a>
+            <a class="compare-link" href="#comparison">Compare features</a>
+          </div>
         </article>
         <article class="pro">
           <h3>TabSpine Pro <span>Launch price</span></h3>
           <p class="price"><strong>$15</strong> USD one-time <span>Regular price $19</span></p>
           <ul>
-            <li>Search all tabs and find duplicates</li>
-            <li>Schedule backups and restore snapshots</li>
+            <li>Full-tree search and Find duplicates</li>
+            <li>Scheduled backups (1/6/24h, auto JSON) and snapshot rollback</li>
             <li>Use Pro in up to 10 Chrome or Edge profiles</li>
           </ul>
           <button id="buy-pro" class="btn btn-blue" type="button">Buy TabSpine Pro for $15 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
@@ -359,10 +366,10 @@
             <tr><th scope="row">Unlimited tree depth, Tab Groups and notes</th><td>Included</td><td>Included</td></tr>
             <tr><th scope="row">Side panel and separate window</th><td>Included</td><td>Included</td></tr>
             <tr><th scope="row">Drag and drop, Save &amp; Close, crash recovery and Trash</th><td>Included</td><td>Included</td></tr>
-            <tr><th scope="row">Tabs Outliner import, view filters and JSON export</th><td>Included</td><td>Included</td></tr>
+            <tr><th scope="row">Tabs Outliner import, basic filters (All / Open / Saved / Notes) and JSON export</th><td>Included</td><td>Included</td></tr>
             <tr><th scope="row">Local snapshots and rollback</th><td>Before import</td><td>Before import, on demand or every 1, 6 or 24 hours</td></tr>
-            <tr><th scope="row">Automatic JSON backups to Downloads</th><td>No</td><td>Optional</td></tr>
-            <tr><th scope="row">Full-tree search and duplicate finder</th><td>No</td><td>Included</td></tr>
+            <tr><th scope="row">Automatic JSON backups to Downloads</th><td>No</td><td>Optional (Pro)</td></tr>
+            <tr><th scope="row">Full-tree search and Find duplicates</th><td>No</td><td>Included</td></tr>
             <tr><th scope="row">Keyboard shortcuts and Markdown copy</th><td>F2, Ctrl+Z</td><td>All shortcuts and Markdown copy</td></tr>
             <tr><th scope="row">Chrome and Edge profiles</th><td>Unlimited</td><td>Up to 10 active profiles per key</td></tr>
           </tbody>
@@ -413,7 +420,7 @@
       <div>
         <details>
           <summary>Can TabSpine import large Tabs Outliner backups reliably?</summary>
-          <p>Yes. TabSpine includes a free parser for both Tabs Outliner Ctrl+S HTML exports and JSON/.tree backups, tested on 10+ MB files with 10,000 items. A safety snapshot is created automatically before every import.</p>
+          <p>Yes. TabSpine includes a free parser for both Tabs Outliner Ctrl+S HTML exports and JSON/.tree backups, tested on 10+ MB files with 10,000 items (50 windows, 50 groups, 9,250 tabs, and 650 notes). A safety snapshot is created automatically before every import.</p>
         </details>
         <details>
           <summary>Does TabSpine work in Chrome Side Panel or a separate window?</summary>
@@ -425,12 +432,23 @@
         </details>
         <details>
           <summary>Does TabSpine send my tabs or browsing history to a server?</summary>
-          <p>No. Tab trees, notes, snapshots and Trash stay on your device. TabSpine ignores incognito windows. See the <a href="./privacy/">TabSpine Privacy Policy</a> for details about Pro license checks.</p>
+          <p>No. Your tabs stay local: tab trees, notes, snapshots, and Trash stay on your device, and TabSpine ignores incognito windows. Network access is used only for optional Pro license verification (Paddle and our Cloudflare Worker). See the <a href="./privacy/">TabSpine Privacy Policy</a> for details.</p>
         </details>
         <details>
           <summary>Is TabSpine affiliated with Tabs Outliner?</summary>
           <p>No. TabSpine is an independent tool by Zalevsky Tools. It is not affiliated with, endorsed by, or sponsored by Tabs Outliner or its developer. Tabs Outliner is a trademark of its respective owner.</p>
         </details>
+      </div>
+    </section>
+
+    <section class="section post-faq-cta" aria-labelledby="post-faq-title">
+      <div>
+        <h2 id="post-faq-title">Ready to organize your tabs?</h2>
+        <p class="subtitle">Free core with local tab storage and Tabs Outliner import. No account required.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=post_faq&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome - Free</a>
+        <a class="btn btn-outline" href="#pricing">See Pro pricing</a>
       </div>
     </section>
   </main>
@@ -450,5 +468,7 @@
   </footer>
   <script defer src="./gallery.js"></script>
   <script defer src="./checkout.js"></script>
+  <script defer src="./attribution.js"></script>
+  <script defer src="./copy-link.js"></script>
 </body>
 </html>

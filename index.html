@@ -74,10 +74,10 @@
 
   <main class="wrap" id="main">
     <section class="hero">
-      <div class="kicker">browser extensions / 100% local</div>
+      <div class="kicker">browser extensions / local-first</div>
       <h1>Small browser utilities that stay inside your browser</h1>
       <p class="lead">
-        I got tired of paying $29/mo for simple scrapers or handing over full-site permissions just to organize tabs, copy a table, or manage tracks. The extensions below run locally in your browser, request minimal permissions, and never upload your browsing or library data to a server.
+        I got tired of paying $29/mo for simple scrapers or handing over full-site permissions just to organize tabs, copy a table, or manage tracks. The extensions below keep your tabs and library data local in your browser and request minimal permissions. TabSpine offers an optional Pro license check via Paddle and a Cloudflare Worker.
       </p>
     </section>
 
@@ -93,7 +93,7 @@
         <p>
           Unlimited-depth tree tab outliner for Chrome Side Panel or separate window. Native Chrome Tab Group support, crash recovery, Undo/Trash, and free import of large Tabs Outliner HTML and JSON backups.
         </p>
-        <div class="meta-line">v1.0.0 / Chrome &amp; Edge / 100% local IndexedDB</div>
+        <div class="meta-line">v1.0.0 / Chrome (Edge pending) / Your tabs stay local</div>
         <div class="cta-row">
           <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=home&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Install for Chrome</a>
           <a class="btn btn-outline" href="./tabspine/">Overview</a>
@@ -199,8 +199,8 @@
       <h2>How they are built</h2>
       <ul class="spec-list">
         <li>
-          <strong>No backend servers</strong>
-          <span>Parsing, deduplication, and file exports run directly in your browser tab. Nothing gets uploaded or logged.</span>
+          <strong>Your data stays local</strong>
+          <span>Parsing, deduplication, and file exports run directly in your browser. Optional TabSpine Pro license checks contact only our Cloudflare Worker and Paddle.</span>
         </li>
         <li>
           <strong>Minimal permissions</strong>
@@ -223,5 +223,6 @@
       </div>
     </div>
   </footer>
+  <script defer src="./tabspine/attribution.js"></script>
 </body>
 </html>

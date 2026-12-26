@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';" />
+  <title>Try TabSpine with sample tabs | Interactive demo</title>
+  <meta name="description" content="Organize a sample trip in a tab tree. Move tabs, add notes and restore a saved branch without installing TabSpine." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/tabspine/demo/" />
+  <link rel="icon" href="../../assets/tabspine-icon.png" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="./demo.css" />
+  <script defer src="../attribution.js"></script>
+  <script defer src="../copy-link.js"></script>
+  <script defer src="./sample.bundle.js"></script>
+  <script defer src="./demo.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../">zalevsky tools</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../" class="active">TabSpine</a>
+        <a href="../../trackshelf/">TrackShelf</a>
+        <a href="../../reviewpulse/">ReviewPulse</a>
+        <a href="../../tableskim/">TableSkim</a>
+        <a href="../../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <div class="product"><img src="../../assets/tabspine-icon.png" alt="" width="28" height="28" /> TabSpine <span>Interactive demo</span></div>
+      <h1>Close tabs. Keep your plans.</h1>
+      <p>Save a trip and bring it back. This demo uses sample tabs and leaves your real tabs untouched.</p>
+    </div>
+    <noscript>Enable JavaScript to try the sample tree or <a href="../#demo">watch the 24-second walkthrough</a>.</noscript>
+    <section id="workspace" aria-label="Sample tab manager" hidden>
+      <header class="bar">
+        <span id="total"></span>
+        <button type="button" id="reset">Reset demo</button>
+      </header>
+      <div class="split">
+        <div class="controls">
+          <p class="kicker" id="kind">Selected branch</p>
+          <h2 id="title"></h2>
+          <div class="actions">
+            <button class="btn btn-blue" type="button" id="save"></button>
+            <button class="btn btn-blue" type="button" id="restore"></button>
+            <button class="btn btn-outline" type="button" id="note">Add note</button>
+            <button class="btn btn-outline" type="button" id="move">Move</button>
+          </div>
+          <p id="message" role="status"></p>
+        </div>
+        <div class="outline">
+          <ul id="tree" aria-label="Sample windows and tabs"></ul>
+          <p class="hint">Drag a tab onto another row to nest it, or select a tab and choose Move.</p>
+        </div>
+      </div>
+    </section>
+    <dialog aria-labelledby="editor-label">
+      <form method="dialog">
+        <label id="editor-label" for="text">Add note</label>
+        <input id="text" maxlength="120" autocomplete="off" required pattern=".*\S.*" placeholder="Check train times on Friday" />
+        <div class="actions">
+          <button class="btn btn-blue" type="submit">Save note</button>
+          <button class="btn btn-outline" type="button" id="cancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="install">
+      <div>
+        <h2>Try it with your own tabs</h2>
+        <p>Demo changes disappear on refresh. <a href="../#features">See current extension features</a>.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=interactive_demo&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome - Free</a>
+        <button class="btn btn-outline copy-desktop-link" type="button" aria-describedby="copy-status">Copy desktop link</button>
+        <span id="copy-status" role="status"></span>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>TabSpine by Vova Zalevsky</span>
+      <div class="nav-links">
+        <a href="../">TabSpine</a>
+        <a href="../feedback/">Feedback</a>
+        <a href="../privacy/">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

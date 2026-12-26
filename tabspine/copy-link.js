@@ -1,0 +1,69 @@
+(() => {
+  "use strict";
+
+  const CWS_ORIGIN = "https://chromewebstore.google.com";
+  const CWS_PATH = "/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb";
+  const DEFAULT_URL = CWS_ORIGIN + CWS_PATH + "?utm_source=site&utm_medium=landing&utm_campaign=tabspine";
+  const ALLOWED_PARAMS = new Set(["utm_source", "utm_medium", "utm_campaign"]);
+
+  function resolveDesktopUrl(rawHref) {
+    if (typeof rawHref !== "string" || !rawHref) return DEFAULT_URL;
+    let parsed;
+    try {
+      parsed = new URL(rawHref);
+    } catch {
+      return DEFAULT_URL;
+    }
+    if (parsed.origin !== CWS_ORIGIN || parsed.pathname !== CWS_PATH) return DEFAULT_URL;
+
+    const clean = new URL(CWS_ORIGIN + CWS_PATH);
+    for (const [key, value] of parsed.searchParams.entries()) {
+      if (ALLOWED_PARAMS.has(key) && value) {
+        clean.searchParams.set(key, value);
+      }
+    }
+    return clean.search ? clean.href : DEFAULT_URL;
+  }
+
+  async function copyDesktopLink(button, statusEl, deps) {
+    const doc = deps && deps.doc ? deps.doc : (typeof document !== "undefined" ? document : null);
+    const nav = deps && deps.nav ? deps.nav : (typeof navigator !== "undefined" ? navigator : null);
+    const heroLink = doc && typeof doc.querySelector === "function" ? doc.querySelector(".chrome-install") : null;
+    const rawHref = (heroLink && heroLink.getAttribute("href")) || (button && button.getAttribute("data-copy-url")) || "";
+    const url = resolveDesktopUrl(rawHref);
+
+    try {
+      if (!nav || !nav.clipboard || typeof nav.clipboard.writeText !== "function") {
+        throw new Error("clipboard_unavailable");
+      }
+      await nav.clipboard.writeText(url);
+      if (statusEl) statusEl.textContent = "Copied link for desktop Chrome.";
+      return { copied: true, url };
+    } catch {
+      if (statusEl) statusEl.textContent = "Copy unavailable. Open on desktop: " + url;
+      return { copied: false, url };
+    }
+  }
+
+  function initCopyLinks(doc, nav) {
+    if (!doc || typeof doc.querySelectorAll !== "function") return 0;
+    const buttons = doc.querySelectorAll(".copy-desktop-link");
+    let bound = 0;
+    for (const button of buttons) {
+      const statusId = button.getAttribute("aria-describedby");
+      const statusEl = statusId && typeof doc.getElementById === "function" ? doc.getElementById(statusId) : null;
+      button.addEventListener("click", () => {
+        copyDesktopLink(button, statusEl, { doc, nav });
+      });
+      bound++;
+    }
+    return bound;
+  }
+
+  const api = { resolveDesktopUrl, copyDesktopLink, initCopyLinks, DEFAULT_URL };
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  } else if (typeof document !== "undefined") {
+    initCopyLinks(document, typeof navigator !== "undefined" ? navigator : null);
+  }
+})();
