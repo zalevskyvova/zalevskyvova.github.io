@@ -13,6 +13,7 @@
 body { background: var(--surface); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 :target, :focus { scroll-margin-top: 24px; }
+#import-formats:target { scroll-margin-top: 90px; }
 .icon {
   flex: none;
   fill: none;
@@ -42,6 +43,7 @@ h3 { font-size: 19px; line-height: 1.35; letter-spacing: -.02em; }
 p, label, td { color: var(--body); }
 p a { text-decoration: underline; text-underline-offset: 3px; }
 .offer { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.offer a { white-space: nowrap; }
 .mobile-copy-wrap { display: none; }
 .copy-status { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
 .copy-status:empty { display: none; }

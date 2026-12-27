@@ -39,6 +39,7 @@
     "landing",
     "home",
     "migration",
+    "migration_end",
     "guide",
     "feedback",
     "pricing_free",
@@ -48,6 +49,7 @@
     "tabs-outliner-alternative",
     "export-tabs-outliner-backup",
     "chrome-tree-tab-manager",
+    "session-buddy-alternative",
     "save-chrome-tab-groups-sessions",
     "r_chrome_extensions",
     "r_browsers",
@@ -68,6 +70,19 @@
     "short_overload",
     "short_switching",
     "short_migration",
+  ]);
+
+  // Only content links on the install path. Keep file previews and policies untagged.
+  const PAGE_MEDIA = new Map([
+    ["./demo/", "interactive_demo"],
+    ["../tabspine/demo/", "interactive_demo"],
+    ["../#features", "interactive_demo"],
+    ["../tabspine/", "landing"],
+    ["../tabs-outliner-alternative/", "tabs-outliner-alternative"],
+    ["../export-tabs-outliner-backup/", "export-tabs-outliner-backup"],
+    ["../chrome-tree-tab-manager/", "chrome-tree-tab-manager"],
+    ["../save-chrome-tab-groups-sessions/", "save-chrome-tab-groups-sessions"],
+    ["../session-buddy-alternative/", "session-buddy-alternative"],
   ]);
 
   function normalize(value) {
@@ -139,11 +154,13 @@
         updated++;
       }
     }
-    for (const path of ["./demo/", "../tabspine/demo/"]) {
-      const demo = doc.querySelector?.(`a[href="${path}"]`);
-      if (!demo) continue;
-      const next = buildAttributedUrl(CWS_URL + "?utm_medium=interactive_demo", loc.search);
-      if (next) demo.setAttribute("href", path + new URL(next).search);
+    for (const link of doc.querySelectorAll("main a[href]")) {
+      const path = link.getAttribute("href");
+      const medium = PAGE_MEDIA.get(path);
+      if (!medium) continue;
+      const next = buildAttributedUrl(CWS_URL + "?utm_medium=" + medium, loc.search);
+      const [base, fragment = ""] = path.split(/(?=#)/);
+      if (next) link.setAttribute("href", base + new URL(next).search + fragment);
     }
     return updated;
   }

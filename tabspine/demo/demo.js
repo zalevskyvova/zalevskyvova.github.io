@@ -8,10 +8,11 @@
   const input = byId("text");
   const save = byId("save");
   const restore = byId("restore");
+  const reopen = byId("reopen");
   const move = byId("move");
   const note = byId("note");
   const message = byId("message");
-  let state, selected, dragging, moving;
+  let state, selected, dragging, moving, justClosed;
 
   function reset() {
     state = sample.createSampleTree();
@@ -139,7 +140,7 @@
     focusRow();
   }
 
-  function render(hint = "") {
+  function render(hint = "", closedIds = []) {
     const node = state.nodes[selected];
     const nodes = Object.values(state.nodes);
     const items = branch(selected);
@@ -155,6 +156,8 @@
     note.hidden = moving;
     move.hidden = node.type === "window";
     move.textContent = moving ? "Cancel move" : "Move";
+    justClosed = closedIds;
+    reopen.hidden = !justClosed.length;
     message.textContent = hint;
     tree.replaceChildren(...state.rootIds.map(row));
   }
@@ -162,16 +165,20 @@
   save.onclick = () => {
     const result = sample.sampleSaveAndClose(state, selected);
     state = result.tree;
-    render("Closed " + tabs(result.savedTabIds.length) + ". Bring them back with " +
-      (branch(selected).length > 1 ? "Restore branch." : "Open tab."));
-    restore.focus({ preventScroll: true });
+    render("Just closed " + tabs(result.savedTabIds.length) + ".", result.savedTabIds);
+    reopen.focus();
   };
-  restore.onclick = () => {
-    const result = sample.sampleRestoreBranch(state, selected);
+  function finishRestore(result) {
     state = result.tree;
     render("Reopened " + tabs(result.restoredCount) + ". Try adding a note or moving a tab.");
-    save.focus({ preventScroll: true });
+    save.focus();
+  }
+  reopen.onclick = () => {
+    if (!justClosed.length) return;
+    const windowId = state.nodes[selected].type === "window" ? selected : undefined;
+    finishRestore(sample.sampleRestoreTabs(state, justClosed, windowId));
   };
+  restore.onclick = () => finishRestore(sample.sampleRestoreBranch(state, selected));
   move.onclick = () => {
     moving = !moving;
     render(moving ? "Choose a destination row. Moving into a closed window saves open tabs." : "");

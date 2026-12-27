@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'" />
-  <title>Export and Back Up Tabs Outliner (HTML/JSON) | TabSpine</title>
-  <meta name="description" content="Export your Tabs Outliner tree via Ctrl+S HTML or JSON/.tree backup and verify every window, group, tab, and note locally in TabSpine for free." />
+  <title>Export Tabs Outliner or Open a .tree Backup | TabSpine</title>
+  <meta name="description" content="Save your Tabs Outliner tree with Ctrl+S or open an existing .tree, JSON or HTML backup locally. Check your tabs and notes before importing into Chrome." />
   <link rel="canonical" href="https://zalevskyvova.github.io/export-tabs-outliner-backup/" />
   <link rel="icon" type="image/png" href="../assets/tabspine-icon.png" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Export and Back Up Tabs Outliner (HTML/JSON) | TabSpine" />
-  <meta property="og:description" content="Export your Tabs Outliner tree via Ctrl+S HTML or JSON/.tree backup and verify every window, group, tab, and note locally in TabSpine for free." />
+  <meta property="og:title" content="Export Tabs Outliner or Open a .tree Backup | TabSpine" />
+  <meta property="og:description" content="Save your Tabs Outliner tree with Ctrl+S or open an existing .tree, JSON or HTML backup locally. Check your tabs and notes before importing into Chrome." />
   <meta property="og:url" content="https://zalevskyvova.github.io/export-tabs-outliner-backup/" />
   <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-01-import.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Export and Back Up Tabs Outliner (HTML/JSON) | TabSpine" />
-  <meta name="twitter:description" content="Export your Tabs Outliner tree via Ctrl+S HTML or JSON/.tree backup and verify every window, group, tab, and note locally in TabSpine for free." />
+  <meta name="twitter:title" content="Export Tabs Outliner or Open a .tree Backup | TabSpine" />
+  <meta name="twitter:description" content="Save your Tabs Outliner tree with Ctrl+S or open an existing .tree, JSON or HTML backup locally. Check your tabs and notes before importing into Chrome." />
   <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/tabspine-01-import.png" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
@@ -24,7 +24,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "How to export and back up your Tabs Outliner tree",
-    "description": "Export your Tabs Outliner tree via Ctrl+S HTML or JSON/.tree backup and verify every window, group, tab, and note locally in TabSpine for free.",
+    "description": "Save your Tabs Outliner tree with Ctrl+S or open an existing .tree, JSON or HTML backup locally. Check your tabs and notes before importing into Chrome.",
     "author": {
       "@type": "Person",
       "name": "Vova Zalevsky"
@@ -35,7 +35,7 @@
       "url": "https://zalevskyvova.github.io/"
     },
     "datePublished": "2026-12-22",
-    "dateModified": "2026-12-26",
+    "dateModified": "2026-12-27",
     "image": "https://zalevskyvova.github.io/assets/tabspine-01-import.png",
     "mainEntityOfPage": {
       "@type": "WebPage",
@@ -74,6 +74,14 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I open a .tree file if Tabs Outliner no longer runs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Choose a copy of your .tree file in the free backup viewer. You can expand branches and read notes locally without installing an extension. You need an existing backup. The viewer cannot recover data directly from a Chrome profile."
+        }
+      },
       {
         "@type": "Question",
         "name": "Should I expand collapsed branches before pressing Ctrl+S in Tabs Outliner?",
@@ -129,31 +137,33 @@
     <section class="hero">
       <div class="kicker">guide / tabs outliner backup &amp; export</div>
       <h1>How to export and back up your Tabs Outliner tree</h1>
-      <p class="guide-meta">By Vova Zalevsky | Updated December 26, 2026</p>
+      <p class="guide-meta">By Vova Zalevsky | Updated December 27, 2026</p>
       <p class="lead">
-        If you have years of research windows, saved sessions, and text notes inside Tabs Outliner, save a portable local backup before Chrome's Manifest V2 shutdown locks you out. Here is how to export your HTML or JSON/.tree file and verify the structure locally in TabSpine.
+        If Tabs Outliner still opens, <a href="#export-steps">save a copy of your tree</a>. Already have an HTML, JSON or <code>.tree</code> backup? Preview it in your browser, even if the old extension no longer opens.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=export-tabs-outliner-backup&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome (Free)</a>
-        <a class="btn btn-outline" href="../tabspine/">Explore TabSpine</a>
-        <a class="btn btn-outline" href="../tabs-outliner-alternative/">Tabs Outliner Alternative</a>
+      <div class="cta-row" id="migration-actions">
+        <a class="btn btn-blue" href="../tabs-outliner-backup-viewer/">Preview a backup</a>
+        <a class="btn btn-outline chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=export-tabs-outliner-backup&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome - Free</a>
+        <button class="btn btn-outline copy-desktop-link" type="button" aria-describedby="copy-status">Copy desktop link</button>
+        <span id="copy-status" role="status"></span>
       </div>
+      <p>The preview runs locally without installing anything. <a href="../tabspine/">Explore TabSpine</a> or <a href="../tabs-outliner-alternative/">read the migration guide</a>.</p>
     </section>
 
-    <section class="section">
-      <h2>Step by step</h2>
+    <section class="section" id="export-steps">
+      <h2>From export to saved sessions</h2>
       <ul class="spec-list">
         <li>
           <strong>1. Export your tree from Tabs Outliner</strong>
           <span>Open the Tabs Outliner window, expand the branches you want preserved, and press <code>Ctrl+S</code> (Save Page) to save <code>Tabs Outliner.html</code>. Keep a copy of any existing <code>.tree</code> or JSON backup alongside it.</span>
         </li>
         <li>
-          <strong>2. Check your file in TabSpine's local preview</strong>
-          <span>Open TabSpine in Chrome or Edge, click Import &amp; Export in the top bar, and drop your <code>.html</code>, <code>.json</code>, or <code>.tree</code> file. TabSpine detects the structure locally and shows exact counts of windows, groups, tabs, and notes before writing anything.</span>
+          <strong>2. Check a copy before you import</strong>
+          <span>Choose the file in the <a href="../tabs-outliner-backup-viewer/">backup viewer</a>. Check the window, group, tab and note counts. Expand a branch you recognize. If anything looks wrong, keep the original and check another copy before importing.</span>
         </li>
         <li>
-          <strong>3. Append safely with a pre-import snapshot</strong>
-          <span>Keep the default Append mode so your currently open browser windows stay untouched. TabSpine automatically records a local pre-import safety snapshot before saving the imported tree into IndexedDB.</span>
+          <strong>3. Import the file as saved sessions in Chrome</strong>
+          <span>In TabSpine, open Import &amp; Export and choose the same file. Check the counts, select Append at bottom and click Import Tree. TabSpine takes a local snapshot first. Your open tabs stay in place.</span>
         </li>
       </ul>
     </section>
@@ -186,6 +196,10 @@
     <section class="section">
       <h2>FAQ</h2>
       <div class="faq">
+        <div class="faq-item">
+          <h3>Can I open a .tree file if Tabs Outliner no longer runs?</h3>
+          <p>Yes. Choose a copy of your .tree file in the free backup viewer. You can expand branches and read notes locally without installing an extension. You need an existing backup. The viewer cannot recover data directly from a Chrome profile.</p>
+        </div>
         <div class="faq-item">
           <h3>Should I expand collapsed branches before pressing Ctrl+S in Tabs Outliner?</h3>
           <p>Yes. Expanding the branches you want to keep before pressing <code>Ctrl+S</code> ensures that nested tabs and notes are rendered into the saved HTML tree file.</p>
@@ -225,5 +239,6 @@
     </div>
   </footer>
   <script defer src="../tabspine/attribution.js"></script>
+  <script defer src="../tabspine/copy-link.js"></script>
 </body>
 </html>

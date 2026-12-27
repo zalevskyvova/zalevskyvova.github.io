@@ -52,7 +52,10 @@
             <button class="btn btn-outline" type="button" id="note">Add note</button>
             <button class="btn btn-outline" type="button" id="move">Move</button>
           </div>
-          <p id="message" role="status"></p>
+          <div class="feedback">
+            <p id="message" role="status"></p>
+            <button type="button" id="reopen" aria-describedby="message" hidden>Reopen</button>
+          </div>
         </div>
         <div class="outline">
           <ul id="tree" aria-label="Sample windows and tabs"></ul>

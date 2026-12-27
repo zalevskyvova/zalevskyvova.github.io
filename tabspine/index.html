@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin" />
   <title>TabSpine: Tree Tab Outliner &amp; Session Manager</title>
-  <meta name="description" content="Manifest V3 tree tab outliner and session manager for Chrome and Edge. Side Panel or separate window, local storage, and free Tabs Outliner import." />
+  <meta name="description" content="Organize Chrome tabs by project, add notes and restore saved branches. Import Tabs Outliner, OneTab and Session Buddy collections for free. Your tabs stay local." />
   <link rel="canonical" href="https://zalevskyvova.github.io/tabspine/" />
   <link rel="icon" type="image/png" href="../assets/tabspine-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TabSpine: Tree Tab Outliner &amp; Session Manager" />
-  <meta property="og:description" content="Manifest V3 tree tab outliner and session manager for Chrome and Edge. Side Panel or separate window, local storage, and free Tabs Outliner import." />
+  <meta property="og:description" content="Organize Chrome tabs by project, add notes and restore saved branches. Import Tabs Outliner, OneTab and Session Buddy collections for free. Your tabs stay local." />
   <meta property="og:url" content="https://zalevskyvova.github.io/tabspine/" />
   <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-02-display-modes.png" />
   <meta property="og:image:width" content="1280" />
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="The same TabSpine research tree in a light side panel and a dark separate window" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="TabSpine: Tree Tab Outliner &amp; Session Manager" />
-  <meta name="twitter:description" content="Manifest V3 tree tab outliner and session manager for Chrome and Edge. Side Panel or separate window, local storage, and free Tabs Outliner import." />
+  <meta name="twitter:description" content="Organize Chrome tabs by project, add notes and restore saved branches. Import Tabs Outliner, OneTab and Session Buddy collections for free. Your tabs stay local." />
   <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/tabspine-02-display-modes.png" />
   <meta name="twitter:image:alt" content="The same TabSpine research tree in a light side panel and a dark separate window" />
   <link rel="stylesheet" href="../styles.css" />
@@ -28,9 +28,9 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "TabSpine - Tree Tab Outliner & Session Manager",
-    "softwareVersion": "1.0.0",
+    "softwareVersion": "1.1.0",
     "applicationCategory": "BrowserApplication",
-    "operatingSystem": "Chrome, Edge",
+    "operatingSystem": "Chrome",
     "offers": [
       { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free Core" },
       { "@type": "Offer", "price": "15", "priceCurrency": "USD", "name": "TabSpine Pro Launch (One-Time, Up to 10 Profiles)" }
@@ -45,7 +45,7 @@
       "https://zalevskyvova.github.io/assets/tabspine-05-search.png"
     ],
     "author": { "@type": "Person", "name": "Vova Zalevsky" },
-    "description": "Clean Manifest V3 tree tab outliner and session manager with Chrome Side Panel and separate window modes, crash recovery, unlimited depth, and free import of 10+ MB Tabs Outliner HTML and JSON backups."
+    "description": "Organize Chrome tabs by project, add notes and restore saved branches. Import Tabs Outliner, OneTab and Session Buddy collections for free. Your tabs stay local."
   }
   </script>
   <script type="application/ld+json">
@@ -65,6 +65,14 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which files can I import for free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Import Tabs Outliner HTML, JSON or .tree backups, OneTab text lists, Session Buddy collections JSON, Chrome bookmarks HTML or Tab Session Manager JSON. For Session Buddy, export collections without private folders. Full backups and history are unsupported."
+        }
+      },
       {
         "@type": "Question",
         "name": "Can TabSpine import large Tabs Outliner backups reliably?",
@@ -140,10 +148,10 @@
         <div class="product">
           <img src="../assets/tabspine-icon.png" width="40" height="40" alt="" />
           <strong>TabSpine</strong>
-          <span>Chrome extension (Edge pending)</span>
+          <span>Chrome extension 1.1.0</span>
         </div>
         <h1 id="title">All your tabs,<br /><span>in one tree.</span></h1>
-        <p class="lead">TabSpine is a Manifest V3 tree tab outliner and session manager for Chrome (Edge pending review). Group related tabs with notes, save a branch to close its tabs, and reopen saved tabs anytime.</p>
+        <p class="lead">Keep each project in a branch of Chrome tabs and notes. Close the branch when you switch tasks, then bring back one page or the whole project.</p>
         <div class="cta-row">
           <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=landing&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">
             <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9.16M8.54 14 4 6.14M15.46 14l-4.6 7.94"/></svg>
@@ -155,7 +163,7 @@
           <button type="button" class="btn btn-outline copy-desktop-link" data-copy-url="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=landing&amp;utm_campaign=tabspine" aria-describedby="copy-link-status">Copy desktop link</button>
           <span id="copy-link-status" class="copy-status" role="status" aria-live="polite"></span>
         </div>
-        <p class="offer"><a href="#demo">Watch 24s demo</a> · <a href="#migration">Free Tabs Outliner import</a> · Pay $15 once for Pro.</p>
+        <p class="offer"><a href="./demo/">Try sample tree</a> · <a href="#demo">Watch 24s demo</a> · <a href="#migration">Tabs Outliner import</a></p>
       </div>
       <a class="hero-preview zoom-shot" href="../assets/tabspine-02-display-modes.png">
         <span class="panel-crop">
@@ -328,9 +336,10 @@
           <h3>TabSpine Free</h3>
           <p class="price"><strong>$0</strong> No license needed</p>
           <ul>
-            <li>Nest tabs and notes at any depth</li>
-            <li>Save sessions, filter (All, Open, Saved, Notes), and restore deleted branches</li>
-            <li>Import your Tabs Outliner backups</li>
+            <li>Organize tabs and notes in a tree</li>
+            <li>Save a project and restore one tab or a whole branch</li>
+            <li>Share a reading list with Copy links. Notes stay private.</li>
+            <li><a href="#import-formats">Import from five tab and bookmark tools</a></li>
           </ul>
           <div class="plan-actions">
             <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=pricing_free&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome - Free</a>
@@ -366,7 +375,8 @@
             <tr><th scope="row">Unlimited tree depth, Tab Groups and notes</th><td>Included</td><td>Included</td></tr>
             <tr><th scope="row">Side panel and separate window</th><td>Included</td><td>Included</td></tr>
             <tr><th scope="row">Drag and drop, Save &amp; Close, crash recovery and Trash</th><td>Included</td><td>Included</td></tr>
-            <tr><th scope="row">Tabs Outliner import, basic filters (All / Open / Saved / Notes) and JSON export</th><td>Included</td><td>Included</td></tr>
+            <tr><th scope="row">Reopen recently closed tabs, Restore branch and Copy links</th><td>Included</td><td>Included</td></tr>
+            <tr><th scope="row">Imports, basic filters (All / Open / Saved / Notes) and JSON export</th><td>Included</td><td>Included</td></tr>
             <tr><th scope="row">Local snapshots and rollback</th><td>Before import</td><td>Before import, on demand or every 1, 6 or 24 hours</td></tr>
             <tr><th scope="row">Automatic JSON backups to Downloads</th><td>No</td><td>Optional (Pro)</td></tr>
             <tr><th scope="row">Full-tree search and Find duplicates</th><td>No</td><td>Included</td></tr>
@@ -394,7 +404,7 @@
 
     <section class="section" id="guides" aria-labelledby="guides-title">
       <h2 id="guides-title">Tab management guides</h2>
-      <p class="subtitle">Step-by-step workflows for Tabs Outliner migration, display modes, and crash recovery.</p>
+      <p class="subtitle">Move your saved tabs, choose a display mode or recover a session.</p>
       <ul class="spec-list">
         <li>
           <strong><a href="../tabs-outliner-alternative/">Tabs Outliner alternative for Manifest V3</a></strong>
@@ -403,6 +413,10 @@
         <li>
           <strong><a href="../export-tabs-outliner-backup/">How to export and back up your Tabs Outliner tree</a></strong>
           <span>Save a Ctrl+S HTML export or JSON/.tree backup and verify item counts before importing.</span>
+        </li>
+        <li>
+          <strong><a href="../session-buddy-alternative/">Move Session Buddy collections to TabSpine</a></strong>
+          <span>Check the JSON format and see how folders become groups in TabSpine 1.1.0.</span>
         </li>
         <li>
           <strong><a href="../chrome-tree-tab-manager/">Tree style tabs for Chrome and Edge: Side Panel vs window</a></strong>
@@ -418,6 +432,10 @@
     <section class="section questions" aria-labelledby="faq-title">
       <h2 id="faq-title">Frequently asked questions</h2>
       <div>
+        <details>
+          <summary>Which files can I import for free?</summary>
+          <p id="import-formats">Import Tabs Outliner HTML, JSON or .tree backups, OneTab text lists, Session Buddy collections JSON, Chrome bookmarks HTML or Tab Session Manager JSON. For Session Buddy, export collections without private folders. Full backups and history are unsupported.</p>
+        </details>
         <details>
           <summary>Can TabSpine import large Tabs Outliner backups reliably?</summary>
           <p>Yes. TabSpine includes a free parser for both Tabs Outliner Ctrl+S HTML exports and JSON/.tree backups, tested on 10+ MB files with 10,000 items (50 windows, 50 groups, 9,250 tabs, and 650 notes). A safety snapshot is created automatically before every import.</p>

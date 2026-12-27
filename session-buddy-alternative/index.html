@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>Session Buddy alternative for Chrome | TabSpine</title>
+  <meta name="description" content="Import Session Buddy collections JSON into a Chrome tab tree. See how TabSpine keeps folders, link order and duplicates, and which files to skip." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/session-buddy-alternative/" />
+  <link rel="icon" type="image/png" href="../assets/tabspine-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Session Buddy alternative for Chrome | TabSpine" />
+  <meta property="og:description" content="Import Session Buddy collections JSON into a Chrome tab tree. See how TabSpine keeps folders, link order and duplicates, and which files to skip." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/session-buddy-alternative/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-03-nested-tabs.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Session Buddy alternative for Chrome | TabSpine" />
+  <meta name="twitter:description" content="Import Session Buddy collections JSON into a Chrome tab tree. See how TabSpine keeps folders, link order and duplicates, and which files to skip." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/tabspine-03-nested-tabs.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Move Session Buddy collections to TabSpine",
+    "description": "Import Session Buddy collections JSON into a Chrome tab tree. See how TabSpine keeps folders, link order and duplicates, and which files to skip.",
+    "author": { "@type": "Person", "name": "Vova Zalevsky" },
+    "publisher": { "@type": "Organization", "name": "Zalevsky Tools", "url": "https://zalevskyvova.github.io/" },
+    "dateModified": "2026-12-27",
+    "image": "https://zalevskyvova.github.io/assets/tabspine-03-nested-tabs.png",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://zalevskyvova.github.io/session-buddy-alternative/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Zalevsky Tools", "item": "https://zalevskyvova.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "TabSpine", "item": "https://zalevskyvova.github.io/tabspine/" },
+      { "@type": "ListItem", "position": 3, "name": "Session Buddy alternative", "item": "https://zalevskyvova.github.io/session-buddy-alternative/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I use a full Session Buddy backup?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Full backups, history and private folders are unsupported. Export your non-private collections as JSON. Keep your original backup for use with Session Buddy." }
+      },
+      {
+        "@type": "Question",
+        "name": "Will an import replace my sessions or open all my tabs?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. This import is append-only. It adds saved windows below your existing sessions and leaves your open tabs alone. Importing the same file twice adds a second copy." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why was my file rejected?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Check for private folders, empty collections or folders, and links other than HTTP or HTTPS. A link with embedded credentials also blocks the whole file. Fix a copy of the export or export a smaller collection and try again." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I try the tree before installing TabSpine?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The interactive demo uses sample tabs. To preview your own Session Buddy file, use Import & Export in TabSpine 1.1.0 or later in Chrome." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">zalevsky tools</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="../trackshelf/">TrackShelf</a>
+        <a href="../reviewpulse/">ReviewPulse</a>
+        <a href="../tableskim/">TableSkim</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="kicker">guide / session buddy alternative for chrome</div>
+      <h1>Move Session Buddy collections to TabSpine</h1>
+      <p class="guide-meta">By Vova Zalevsky | Updated December 27, 2026</p>
+      <p class="lead">Keep your collections together without reopening every link. TabSpine turns each collection into a saved window and each folder into a group. You can open one tab when you need it and leave the rest saved.</p>
+      <div class="cta-row" id="migration-actions">
+        <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=session-buddy-alternative&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome - Free</a>
+        <a class="btn btn-outline" href="../tabspine/demo/">Try the sample tree</a>
+        <button class="btn btn-outline copy-desktop-link" type="button" aria-describedby="copy-status">Copy desktop link</button>
+        <span id="copy-status" role="status"></span>
+      </div>
+      <p>Use a collections JSON export with TabSpine 1.1.0 or later. Full backups, history and private folders are unsupported.</p>
+    </section>
+
+    <section class="section">
+      <h2>Import your collections for free</h2>
+      <ol class="spec-list" role="list">
+        <li>
+          <strong>1. Export from Session Buddy</strong>
+          <span>In Session Buddy 4.1.2, choose Export &gt; All collections &gt; JSON. Exclude private folders. Keep the original file until you have checked the result.</span>
+        </li>
+        <li>
+          <strong>2. Check the preview</strong>
+          <span>Open Import &amp; Export in TabSpine and select the file. Look for Session Buddy JSON. Compare the window, group and tab counts with your export. The file stays in your browser.</span>
+        </li>
+        <li>
+          <strong>3. Choose Import Tree</strong>
+          <span>TabSpine takes a local safety snapshot first. Find the new saved windows at the bottom of your tree. Expand a group to check the order before opening a link.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="example">
+      <h2 id="example">What happens to folders and repeated links?</h2>
+      <p class="lead">Our Session Buddy 4.1.2 example shows <strong>10 items (2 windows, 3 groups, 5 tabs, 0 notes)</strong> in the preview. Each row below represents one folder, with its links in export order.</p>
+      <div class="table-wrap">
+        <table class="compare-table" aria-label="Imported windows, groups and saved tabs in tree order">
+          <thead>
+            <tr><th scope="col">Saved window</th><th scope="col">Group</th><th scope="col">Tabs in order</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Trip planning</th><td>Travel</td><td>Train times, Hotel shortlist</td></tr>
+            <tr><th scope="row">Trip planning</th><td>Budget</td><td>Trip costs</td></tr>
+            <tr><th scope="row">Research</th><td>Folder 1</td><td>Train times, Station map</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Train times appears in both collections, so the tree keeps both copies. The first folder in Research had no name. TabSpine labels it Folder 1.</p>
+    </section>
+
+    <section class="section">
+      <h2>Working with the tree in Chrome</h2>
+      <p class="lead">Drag related tabs together or put a note beside a page you want to revisit. This example shows the TabSpine interface with a separate set of sample tabs.</p>
+      <picture>
+        <source type="image/webp" srcset="../assets/tabspine-03-nested-tabs.webp" />
+        <img class="shot" src="../assets/tabspine-03-nested-tabs.png" width="1280" height="800" loading="lazy" decoding="async" alt="TabSpine showing nested tabs and tab groups in a Chrome side panel" />
+      </picture>
+    </section>
+
+    <section class="section">
+      <h2>Session Buddy import questions</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>Can I use a full Session Buddy backup?</h3>
+          <p>No. Full backups, history and private folders are unsupported. Export your non-private collections as JSON. Keep your original backup for use with Session Buddy.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Will an import replace my sessions or open all my tabs?</h3>
+          <p>No. This import is append-only. It adds saved windows below your existing sessions and leaves your open tabs alone. Importing the same file twice adds a second copy.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why was my file rejected?</h3>
+          <p>Check for private folders, empty collections or folders, and links other than HTTP or HTTPS. A link with embedded credentials also blocks the whole file. Fix a copy of the export or export a smaller collection and try again.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I try the tree before installing TabSpine?</h3>
+          <p>Yes. The interactive demo uses sample tabs. To preview your own Session Buddy file, use Import &amp; Export in TabSpine 1.1.0 or later in Chrome.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>More ways to organize Chrome tabs</h2>
+      <p>Read about <a href="../save-chrome-tab-groups-sessions/">saving tab groups and recovering sessions</a> or <a href="../tabs-outliner-alternative/">moving a Tabs Outliner tree</a>.</p>
+      <p>TabSpine is an independent product by Zalevsky Tools. It is not affiliated with, endorsed by, or sponsored by Session Buddy.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>TabSpine by Vova Zalevsky</span>
+      <div class="nav-links">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="../tabspine/feedback/">Feedback</a>
+        <a href="../tabspine/privacy/">Privacy Policy</a>
+        <a href="../">All Tools</a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="../tabspine/attribution.js"></script>
+  <script defer src="../tabspine/copy-link.js"></script>
+</body>
+</html>

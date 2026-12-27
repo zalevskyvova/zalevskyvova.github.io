@@ -6,25 +6,25 @@
   <meta name="referrer" content="strict-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'" />
   <title>Tabs Outliner Alternative for Chrome MV3 | TabSpine</title>
-  <meta name="description" content="Switch from Tabs Outliner to TabSpine in Chrome and Edge. Use Side Panel or a separate window, crash recovery, and free HTML or JSON tree import." />
+  <meta name="description" content="Preview your Tabs Outliner HTML, JSON or .tree backup locally. Import it for free with TabSpine for Chrome. Your open tabs stay in place." />
   <link rel="canonical" href="https://zalevskyvova.github.io/tabs-outliner-alternative/" />
   <link rel="icon" type="image/png" href="../assets/tabspine-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Tabs Outliner Alternative for Chrome MV3 | TabSpine" />
-  <meta property="og:description" content="Switch from Tabs Outliner to TabSpine in Chrome and Edge. Use Side Panel or a separate window, crash recovery, and free HTML or JSON tree import." />
+  <meta property="og:description" content="Preview your Tabs Outliner HTML, JSON or .tree backup locally. Import it for free with TabSpine for Chrome. Your open tabs stay in place." />
   <meta property="og:url" content="https://zalevskyvova.github.io/tabs-outliner-alternative/" />
   <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-01-import.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tabs Outliner Alternative for Chrome MV3 | TabSpine" />
-  <meta name="twitter:description" content="Switch from Tabs Outliner to TabSpine in Chrome and Edge. Use Side Panel or a separate window, crash recovery, and free HTML or JSON tree import." />
+  <meta name="twitter:description" content="Preview your Tabs Outliner HTML, JSON or .tree backup locally. Import it for free with TabSpine for Chrome. Your open tabs stay in place." />
   <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/tabspine-01-import.png" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "Tabs Outliner Alternative: Manifest V3, Side Panel and Tree Import",
-    "description": "Switch from Tabs Outliner to TabSpine in Chrome and Edge. Use Side Panel or a separate window, crash recovery, and free HTML or JSON tree import.",
+    "headline": "Move your Tabs Outliner tree to TabSpine",
+    "description": "Preview your Tabs Outliner HTML, JSON or .tree backup locally. Import it for free with TabSpine for Chrome. Your open tabs stay in place.",
     "author": {
       "@type": "Person",
       "name": "Vova Zalevsky"
@@ -35,7 +35,7 @@
       "url": "https://zalevskyvova.github.io/"
     },
     "datePublished": "2026-12-22",
-    "dateModified": "2026-12-26",
+    "dateModified": "2026-12-27",
     "image": "https://zalevskyvova.github.io/assets/tabspine-01-import.png",
     "mainEntityOfPage": {
       "@type": "WebPage",
@@ -79,7 +79,7 @@
         "name": "Is Tabs Outliner import really free in TabSpine?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Importing large Tabs Outliner HTML and JSON backups (tested on 10+ MB files with 10,000 items: 50 windows, 50 groups, 9,250 tabs, and 650 notes) and exporting portable TabSpine JSON backups are free forever with no item limits."
+          "text": "Yes. Importing a Tabs Outliner backup and exporting a TabSpine JSON backup are free. We tested a file over 10 MB with 10,000 items, including 50 windows, 50 groups, 9,250 tabs and 650 notes."
         }
       },
       {
@@ -127,22 +127,39 @@
 
   <main class="wrap" id="main">
     <section class="hero">
-      <div class="kicker">migration guide / manifest v3 tabs outliner alternative</div>
-      <h1>Tabs Outliner Alternative: Manifest V3, Side Panel &amp; Tree Import</h1>
-      <p class="guide-meta">By Vova Zalevsky | Updated December 26, 2026</p>
-      <p class="lead">
-        Tabs Outliner pioneered hierarchical tab trees in Chrome, but years without updates, Manifest V2 deprecation, single-profile license lock-in, and accidental tree wipes pushed power users to look for a clean modern replacement. Most alternatives cap nesting at 2 levels, force Side Panel, require a cloud login, or drop 90% of large imports. <strong>TabSpine</strong> addresses those workflows with local tab storage in pure Manifest V3, plus optional Pro license verification if you upgrade.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=tabs-outliner-alternative&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome (Free)</a>
-        <a class="btn btn-outline" href="../tabspine/">Explore TabSpine</a>
-        <a class="btn btn-outline" href="#how-to-migrate">Migration Guide</a>
-        <a class="btn btn-outline" href="#comparison">Feature Comparison</a>
+      <div class="kicker">migration guide / chrome manifest v3</div>
+      <h1>Move your Tabs Outliner tree to TabSpine</h1>
+      <p class="guide-meta">By Vova Zalevsky | Updated December 27, 2026</p>
+      <p class="lead">Check your HTML, JSON or .tree backup in the free viewer without installing anything. When you're ready, import it into TabSpine as saved sessions. Your open tabs stay in place.</p>
+      <div class="cta-row" id="migration-actions">
+        <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=tabs-outliner-alternative&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome - Free</a>
+        <a class="btn btn-outline" href="../tabs-outliner-backup-viewer/">Preview a backup</a>
+        <button class="btn btn-outline copy-desktop-link" type="button" aria-describedby="copy-status">Copy desktop link</button>
+        <span id="copy-status" role="status"></span>
       </div>
+      <p>Your backup stays on this device. <a href="#comparison">Compare features</a> or <a href="../tabspine/">explore TabSpine</a>.</p>
+    </section>
+
+    <section class="section" id="how-to-migrate">
+      <h2>Import your backup in three steps</h2>
+      <ul class="spec-list">
+        <li>
+          <strong>1. Export your tree from Tabs Outliner</strong>
+          <span>In the Tabs Outliner window, click Expand All so collapsed branches are included, then press <code>Ctrl+S</code> (Save Page) to save <code>Tabs Outliner.html</code>. If you have a JSON or <code>.tree</code> backup file, TabSpine reads that too.</span>
+        </li>
+        <li>
+          <strong>2. Preview your file in TabSpine</strong>
+          <span>In TabSpine, open Import &amp; Export. Select your <code>.html</code>, <code>.json</code> or <code>.tree</code> file. Check the number of windows, groups, tabs and notes against your backup.</span>
+        </li>
+        <li>
+          <strong>3. Append your saved sessions</strong>
+          <span>Leave Append at bottom selected and choose Import Tree. TabSpine takes a safety snapshot first. Check the new sessions at the bottom of the tree before putting your original file away.</span>
+        </li>
+      </ul>
     </section>
 
     <section class="section" id="comparison">
-      <h2>TabSpine vs Tabs Outliner &amp; legacy alternatives</h2>
+      <h2>TabSpine and Tabs Outliner compared</h2>
       <div class="table-wrap">
         <table class="compare-table" aria-label="Feature comparison between Tabs Outliner and TabSpine">
           <thead>
@@ -155,8 +172,8 @@
           <tbody>
             <tr>
               <th scope="row">Chrome Manifest V3</th>
-              <td>Legacy architecture, unmaintained</td>
-              <td>Built from scratch for Manifest V3 (Chrome &amp; Edge)</td>
+              <td>Original Manifest V2 extension</td>
+              <td>Manifest V3 for Chrome</td>
             </tr>
             <tr>
               <th scope="row">Display mode</th>
@@ -175,8 +192,8 @@
             </tr>
             <tr>
               <th scope="row">Accidental delete &amp; crash safety</th>
-              <td>Frequent user reports of lost trees</td>
-              <td>Normalized IndexedDB + Crash Reconciler + Ctrl+Z Undo &amp; 50-item Trash</td>
+              <td>Keep an exported copy of the original tree</td>
+              <td>Recover saved sessions, undo a deletion with Ctrl+Z or restore one of the last 50 deletions from Trash</td>
             </tr>
             <tr>
               <th scope="row">Saved tab lifecycle</th>
@@ -191,33 +208,15 @@
             <tr>
               <th scope="row">Account / Cloud requirement</th>
               <td>Optional Google Drive sync</td>
-              <td>Your tabs stay local, no login; online check for optional Pro license (Paddle + Cloudflare Worker)</td>
+              <td>Local tab storage without a login. Optional Pro requires an online license check.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="section" id="how-to-migrate">
-      <h2>How to move your Tabs Outliner tree to TabSpine safely</h2>
-      <ul class="spec-list">
-        <li>
-          <strong>1. Export your tree from Tabs Outliner</strong>
-          <span>In the Tabs Outliner window, click Expand All so collapsed branches are included, then press <code>Ctrl+S</code> (Save Page) to save <code>Tabs Outliner.html</code>. If you have a JSON or <code>.tree</code> backup file, TabSpine reads that too.</span>
-        </li>
-        <li>
-          <strong>2. Drop the file into TabSpine Import</strong>
-          <span>Open TabSpine in Chrome Side Panel or separate window, click the Import/Export icon in the top bar, and drop your <code>.html</code> or <code>.json</code> file. TabSpine detects the exact Tabs Outliner format automatically and strips the empty Tabs Outliner self-popup window.</span>
-        </li>
-        <li>
-          <strong>3. Preview exact counts and commit safely</strong>
-          <span>Check the preview (exact counts of windows, groups, tabs, and notes), choose Append at bottom (safest) or Replace saved sessions, and click Import Tree. TabSpine automatically records a pre-import safety snapshot before touching your saved tree.</span>
-        </li>
-      </ul>
-    </section>
-
     <section class="section">
-      <h2>Why heavy tab users stay on TabSpine</h2>
+      <h2>Working with your imported tabs</h2>
       <ul class="spec-list">
         <li>
           <strong>Keep new tabs at the window level</strong>
@@ -239,7 +238,7 @@
       <div class="faq">
         <div class="faq-item">
           <h3>Is Tabs Outliner import really free in TabSpine?</h3>
-          <p>Yes. Importing large Tabs Outliner HTML and JSON backups (tested on 10+ MB files with 10,000 items: 50 windows, 50 groups, 9,250 tabs, and 650 notes) and exporting portable TabSpine JSON backups are free forever with no item limits.</p>
+          <p>Yes. Importing a Tabs Outliner backup and exporting a TabSpine JSON backup are free. We tested a file over 10 MB with 10,000 items, including 50 windows, 50 groups, 9,250 tabs and 650 notes.</p>
         </div>
         <div class="faq-item">
           <h3>What happens if Chrome crashes or restarts?</h3>
@@ -280,8 +279,11 @@
 
     <section class="section">
       <div class="callout">
-        <p><strong>Ready to switch?</strong> Review the full feature matrix, keyboard shortcuts, and local privacy guarantees on the TabSpine overview page, or vote on v1.1+ features on the <a href="../tabspine/feedback/">TabSpine Feedback page</a>.</p>
-        <a class="btn btn-blue" href="../tabspine/">Go to TabSpine Overview</a>
+        <p><strong>Ready to import?</strong> Install TabSpine on desktop Chrome, or practice organizing a sample tree first.</p>
+        <div class="cta-row">
+          <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=migration_end&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome - Free</a>
+          <a class="btn btn-outline" href="../tabspine/demo/">Try the interactive demo</a>
+        </div>
       </div>
     </section>
   </main>
@@ -298,5 +300,6 @@
     </div>
   </footer>
   <script defer src="../tabspine/attribution.js"></script>
+  <script defer src="../tabspine/copy-link.js"></script>
 </body>
 </html>

@@ -200,6 +200,19 @@ h1 {
   align-items: center;
 }
 
+#migration-actions {
+  margin-bottom: 14px;
+}
+
+#migration-actions .copy-desktop-link,
+#migration-actions [role="status"]:empty {
+  display: none;
+}
+
+#migration-actions [role="status"] {
+  overflow-wrap: anywhere;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -593,6 +606,9 @@ pre.prompt-code {
 }
 
 @media (max-width: 640px) {
+  #migration-actions .copy-desktop-link {
+    display: inline-flex;
+  }
   .compare-table td:first-child {
     white-space: normal;
   }

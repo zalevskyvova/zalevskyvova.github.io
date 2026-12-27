@@ -32,7 +32,26 @@ button:focus-visible { outline-offset: -3px; }
 .actions { flex-wrap: wrap; gap: 8px; }
 .controls .btn { flex: 1 1 auto; }
 .controls .btn-blue { flex-basis: 100%; }
-#message { font-size: 14px; margin-top: 18px; }
+.feedback { display: flex; align-items: center; gap: 8px; }
+#message { font-size: 14px; }
+#message:not(:empty) { margin-top: 14px; }
+.feedback:has(#reopen:not([hidden])) {
+  margin-top: 14px;
+  padding: 2px 6px 2px 12px;
+  background: #eaf0ff;
+  border-radius: 8px;
+}
+.feedback #message:has(+ #reopen:not([hidden])) { margin-top: 0; }
+#reopen {
+  margin-left: auto;
+  padding: 0 8px;
+  min-height: 44px;
+  color: var(--blue-hover);
+  font-weight: 650;
+  font-size: 14px;
+  border-radius: 6px;
+}
+#reopen:hover { text-decoration: underline; }
 .outline { min-width: 0; padding: 8px 14px 14px; }
 #tree, #tree ul { list-style: none; }
 #tree ul { margin-left: 16px; border-left: 1px solid var(--border-strong); }
@@ -109,7 +128,7 @@ dialog input { display: block; width: 100%; margin: 10px 0 18px; border: 1px sol
   .kicker { display: none; }
   .controls .btn { padding: 9px 10px; font-size: 13px; }
   .controls .btn-blue { flex-basis: auto; }
-  #message { font-size: 13px; line-height: 1.45; margin-top: 8px; }
+  #message { font-size: 13px; line-height: 1.45; }
   #message:empty { display: none; }
   .outline { padding: 4px 6px; }
   #tree { max-height: clamp(218px, 34svh, 340px); overflow: auto; }
