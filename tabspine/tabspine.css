@@ -360,6 +360,7 @@ details[open] summary::after { content: "-"; }
     margin-top: 12px;
   }
   .copy-desktop-link { width: min(100%, 280px); min-height: 46px; }
+  .plan-actions .mobile-copy-wrap { margin-top: 0; }
 }
 @media (max-width: 660px) {
   .wrap { padding-inline: 18px; }

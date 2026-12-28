@@ -28,8 +28,9 @@
   async function copyDesktopLink(button, statusEl, deps) {
     const doc = deps && deps.doc ? deps.doc : (typeof document !== "undefined" ? document : null);
     const nav = deps && deps.nav ? deps.nav : (typeof navigator !== "undefined" ? navigator : null);
-    const heroLink = doc && typeof doc.querySelector === "function" ? doc.querySelector(".chrome-install") : null;
-    const rawHref = (heroLink && heroLink.getAttribute("href")) || (button && button.getAttribute("data-copy-url")) || "";
+    const target = button?.dataset?.copyTarget;
+    const install = target ? doc?.getElementById(target) : doc?.querySelector(".chrome-install");
+    const rawHref = install?.getAttribute("href") || button?.getAttribute("data-copy-url") || "";
     const url = resolveDesktopUrl(rawHref);
 
     try {

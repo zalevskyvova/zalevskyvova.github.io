@@ -157,6 +157,11 @@
       </p>
     </section>
 
+    <div class="mobile-install">
+      <button class="btn btn-outline copy-desktop-link" type="button" aria-describedby="copy-status">Copy TabSpine link for desktop</button>
+      <span id="copy-status" role="status">Only the Chrome Web Store link is copied. Your backup stays here.</span>
+    </div>
+
     <section id="tree-section" class="section" aria-labelledby="tree-heading" hidden>
       <div class="tree-header">
         <h2 id="tree-heading">Tree preview</h2>
@@ -186,7 +191,7 @@
     <section class="section">
       <div class="callout">
         <p><strong>Want to import this backup into Chrome MV3?</strong> TabSpine imports Tabs Outliner HTML, JSON, and <code>.tree</code> backups for free with a pre-import safety snapshot, Side Panel or separate window modes, and local tab storage.</p>
-        <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=zalevskytools&amp;utm_medium=backup_viewer&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Install TabSpine for Chrome - Free</a>
+        <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=zalevskytools&amp;utm_medium=backup_viewer&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Install TabSpine for Chrome - Free</a>
       </div>
     </section>
 
@@ -222,5 +227,6 @@
   </footer>
   <script defer src="./parser.bundle.js"></script>
   <script defer src="./viewer.js"></script>
+  <script defer src="../tabspine/copy-link.js"></script>
 </body>
 </html>
