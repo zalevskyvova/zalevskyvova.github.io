@@ -72,11 +72,12 @@
     "short_migration",
   ]);
 
-  // Only content links on the install path. Keep file previews and policies untagged.
+  // Only links on the install path. Keep file previews and policies untagged.
   const PAGE_MEDIA = new Map([
     ["./demo/", "interactive_demo"],
     ["../tabspine/demo/", "interactive_demo"],
     ["../#features", "interactive_demo"],
+    ["./tabspine/", "landing"],
     ["../tabspine/", "landing"],
     ["../tabs-outliner-alternative/", "tabs-outliner-alternative"],
     ["../export-tabs-outliner-backup/", "export-tabs-outliner-backup"],
@@ -154,9 +155,10 @@
         updated++;
       }
     }
-    for (const link of doc.querySelectorAll("main a[href]")) {
+    for (const link of doc.querySelectorAll("main a[href], .nav-links a[href]")) {
       const path = link.getAttribute("href");
-      const medium = PAGE_MEDIA.get(path);
+      const landing = (path === "../" || path === "./") && link.pathname === "/tabspine/";
+      const medium = landing ? "landing" : PAGE_MEDIA.get(path);
       if (!medium) continue;
       const next = buildAttributedUrl(CWS_URL + "?utm_medium=" + medium, loc.search);
       const [base, fragment = ""] = path.split(/(?=#)/);
