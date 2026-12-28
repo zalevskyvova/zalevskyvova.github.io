@@ -5,26 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'" />
-  <title>Tree Style Tabs for Chrome and Edge | TabSpine</title>
-  <meta name="description" content="Organize Chrome and Edge tabs in an unlimited-depth tree with opener nesting, inline notes, and a 1-click toggle between Side Panel and window." />
+  <title>Tree Style Tabs for Chrome | TabSpine</title>
+  <meta name="description" content="Compare the Chrome side panel and a separate window. See how TabSpine groups links under the tab that opened them and keeps notes with each branch." />
   <link rel="canonical" href="https://zalevskyvova.github.io/chrome-tree-tab-manager/" />
   <link rel="icon" type="image/png" href="../assets/tabspine-icon.png" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Tree Style Tabs for Chrome and Edge | TabSpine" />
-  <meta property="og:description" content="Organize Chrome and Edge tabs in an unlimited-depth tree with opener nesting, inline notes, and a 1-click toggle between Side Panel and window." />
+  <meta property="og:title" content="Tree Style Tabs for Chrome | TabSpine" />
+  <meta property="og:description" content="Compare the Chrome side panel and a separate window. See how TabSpine groups links under the tab that opened them and keeps notes with each branch." />
   <meta property="og:url" content="https://zalevskyvova.github.io/chrome-tree-tab-manager/" />
   <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-02-display-modes.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Tree Style Tabs for Chrome and Edge | TabSpine" />
-  <meta name="twitter:description" content="Organize Chrome and Edge tabs in an unlimited-depth tree with opener nesting, inline notes, and a 1-click toggle between Side Panel and window." />
+  <meta name="twitter:title" content="Tree Style Tabs for Chrome | TabSpine" />
+  <meta name="twitter:description" content="Compare the Chrome side panel and a separate window. See how TabSpine groups links under the tab that opened them and keeps notes with each branch." />
   <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/tabspine-02-display-modes.png" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "Tree style tabs for Chrome and Edge: Side Panel vs separate window",
-    "description": "Organize Chrome and Edge tabs in an unlimited-depth tree with opener nesting, inline notes, and a 1-click toggle between Side Panel and window.",
+    "headline": "Tree style tabs for Chrome: Side Panel vs separate window",
+    "description": "Compare the Chrome side panel and a separate window. See how TabSpine groups links under the tab that opened them and keeps notes with each branch.",
     "author": {
       "@type": "Person",
       "name": "Vova Zalevsky"
@@ -35,7 +35,7 @@
       "url": "https://zalevskyvova.github.io/"
     },
     "datePublished": "2026-12-22",
-    "dateModified": "2026-12-25",
+    "dateModified": "2026-12-28",
     "image": "https://zalevskyvova.github.io/assets/tabspine-02-display-modes.png",
     "mainEntityOfPage": {
       "@type": "WebPage",
@@ -63,7 +63,7 @@
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "Tree Style Tabs for Chrome and Edge",
+        "name": "Tree Style Tabs for Chrome",
         "item": "https://zalevskyvova.github.io/chrome-tree-tab-manager/"
       }
     ]
@@ -119,16 +119,17 @@
 
   <main class="wrap" id="main">
     <section class="hero">
-      <div class="kicker">guide / chrome &amp; edge tree tab manager</div>
-      <h1>Tree style tabs for Chrome and Edge: Side Panel vs separate window</h1>
-      <p class="guide-meta">By Vova Zalevsky | Updated December 25, 2026</p>
+      <div class="kicker">guide / chrome tree tab manager</div>
+      <h1>Tree style tabs for Chrome: Side Panel vs separate window</h1>
+      <p class="guide-meta">By Vova Zalevsky | Updated December 28, 2026</p>
       <p class="lead">
-        Flat vertical tab bars still flatten your research context after 30 open pages. If you are used to nested hierarchies, TabSpine gives Chrome and Microsoft Edge an unlimited-depth tree with automatic opener nesting, inline notes, and your choice of Side Panel or separate window mode.
+        Open a hotel, a train timetable and a map from the same travel guide. TabSpine keeps those tabs under the guide. Use the side panel on a laptop or move the same tree to a separate window on a second screen.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=chrome-tree-tab-manager&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome (Free)</a>
-        <a class="btn btn-outline" href="../tabspine/">Explore TabSpine</a>
-        <a class="btn btn-outline" href="../tabs-outliner-alternative/">Tabs Outliner Alternative</a>
+      <div class="cta-row" id="migration-actions">
+        <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=chrome-tree-tab-manager&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome - Free</a>
+        <a class="btn btn-outline" href="../tabspine/demo/">Try the sample tree</a>
+        <button class="btn btn-outline copy-desktop-link" type="button" aria-describedby="copy-status">Copy desktop link</button>
+        <span id="copy-status" role="status"></span>
       </div>
     </section>
 
@@ -214,6 +215,7 @@
 
     <section class="section">
       <div class="callout">
+        <p>Already have saved collections? <a href="../session-buddy-alternative/">Import Session Buddy collections from JSON</a> to keep folders and link order without opening every tab.</p>
         <p><strong>More TabSpine guides:</strong> <a href="../export-tabs-outliner-backup/">Export Tabs Outliner Backups</a>, <a href="../save-chrome-tab-groups-sessions/">Save Chrome Tab Groups &amp; Recover Sessions</a>, and <a href="../tabs-outliner-alternative/">Tabs Outliner Alternative</a>.</p>
         <a class="btn btn-outline" href="../tabspine/">TabSpine Overview</a>
       </div>
@@ -232,5 +234,6 @@
     </div>
   </footer>
   <script defer src="../tabspine/attribution.js"></script>
+  <script defer src="../tabspine/copy-link.js"></script>
 </body>
 </html>

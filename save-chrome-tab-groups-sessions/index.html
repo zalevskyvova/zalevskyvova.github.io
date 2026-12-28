@@ -35,7 +35,7 @@
       "url": "https://zalevskyvova.github.io/"
     },
     "datePublished": "2026-12-22",
-    "dateModified": "2026-12-26",
+    "dateModified": "2026-12-28",
     "image": "https://zalevskyvova.github.io/assets/tabspine-04-recovery.png",
     "mainEntityOfPage": {
       "@type": "WebPage",
@@ -121,14 +121,15 @@
     <section class="hero">
       <div class="kicker">guide / chrome tab groups &amp; session recovery</div>
       <h1>How to save Chrome Tab Groups and recover sessions after a crash</h1>
-      <p class="guide-meta">By Vova Zalevsky | Updated December 26, 2026</p>
+      <p class="guide-meta">By Vova Zalevsky | Updated December 28, 2026</p>
       <p class="lead">
-        Keeping 80 tabs open across six Chrome Tab Groups eats memory, and closing the wrong window or hitting a browser crash can wipe a week of research. TabSpine tracks native Chrome Tab Groups inside your local tree so you can unload branches anytime and recover cleanly.
+        Save a project before switching tasks. TabSpine keeps the group names, colors and notes together when you close the tabs. Reopen the pages you just closed or restore a saved branch later.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=save-chrome-tab-groups-sessions&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome (Free)</a>
-        <a class="btn btn-outline" href="../tabspine/">Explore TabSpine</a>
-        <a class="btn btn-outline" href="../tabs-outliner-alternative/">Tabs Outliner Alternative</a>
+      <div class="cta-row" id="migration-actions">
+        <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=save-chrome-tab-groups-sessions&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome - Free</a>
+        <a class="btn btn-outline" href="../tabspine/demo/">Try the sample tree</a>
+        <button class="btn btn-outline copy-desktop-link" type="button" aria-describedby="copy-status">Copy desktop link</button>
+        <span id="copy-status" role="status"></span>
       </div>
     </section>
 
@@ -140,8 +141,8 @@
           <span>Click Save &amp; Close on a live window or parent tab. Live pages close to free memory while the hierarchy, group titles and colors, and inline notes stay saved in IndexedDB so you can reopen saved windows or tabs anytime.</span>
         </li>
         <li>
-          <strong>2. Automatic cold-start crash reconciliation</strong>
-          <span>When Chrome or Edge restarts, TabSpine rebinds restored tabs by URL sequence and turns any unrecovered open window into a saved session rather than discarding it.</span>
+          <strong>2. Recover after restarting Chrome</strong>
+          <span>When Chrome restarts, TabSpine matches restored windows by the order of their URLs. A window that Chrome did not reopen stays in your tree as a saved session.</span>
         </li>
         <li>
           <strong>3. Instant Undo, 50-entry Trash, and scheduled snapshots</strong>
@@ -177,7 +178,8 @@
 
     <section class="section">
       <div class="callout">
-        <p><strong>More TabSpine guides:</strong> <a href="../export-tabs-outliner-backup/">Export Tabs Outliner Backups</a>, <a href="../chrome-tree-tab-manager/">Tree Style Tabs for Chrome &amp; Edge</a>, and <a href="../tabs-outliner-alternative/">Tabs Outliner Alternative</a>.</p>
+        <p>Already have saved collections? <a href="../session-buddy-alternative/">Import Session Buddy collections from JSON</a> to keep folders and link order without opening every tab.</p>
+        <p><strong>More TabSpine guides:</strong> <a href="../export-tabs-outliner-backup/">Export Tabs Outliner Backups</a>, <a href="../chrome-tree-tab-manager/">Tree Style Tabs for Chrome</a>, and <a href="../tabs-outliner-alternative/">Tabs Outliner Alternative</a>.</p>
         <a class="btn btn-outline" href="../tabspine/">TabSpine Overview</a>
       </div>
     </section>
@@ -195,5 +197,6 @@
     </div>
   </footer>
   <script defer src="../tabspine/attribution.js"></script>
+  <script defer src="../tabspine/copy-link.js"></script>
 </body>
 </html>
