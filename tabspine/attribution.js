@@ -9,6 +9,7 @@
     "producthunt",
     "reddit",
     "youtube",
+    "tiktok",
     "alternativeto",
     "saashub",
     "uneed",

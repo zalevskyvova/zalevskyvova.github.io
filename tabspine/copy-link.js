@@ -58,6 +58,24 @@
       });
       bound++;
     }
+    const share = doc.getElementById?.("share-desktop-link");
+    if (share && typeof nav?.share === "function") {
+      const url = resolveDesktopUrl(doc.querySelector(".chrome-install")?.getAttribute("href"));
+      const data = { title: "TabSpine by Zalevsky Tools", url };
+      if (!nav.canShare || nav.canShare(data)) {
+        share.hidden = false;
+        share.addEventListener("click", async () => {
+          const status = doc.getElementById("copy-status");
+          status.textContent = "";
+          try {
+            await nav.share(data);
+          } catch (error) {
+            if (error?.name !== "AbortError") status.textContent = "Sharing unavailable. Use Copy desktop link.";
+          }
+        });
+        bound++;
+      }
+    }
     return bound;
   }
 

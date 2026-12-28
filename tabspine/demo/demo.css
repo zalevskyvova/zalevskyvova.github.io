@@ -105,7 +105,7 @@ button:focus-visible { outline-offset: -3px; }
 .install { justify-content: space-between; flex-wrap: wrap; margin: 28px 0 36px; }
 .install h2 { margin: 0 0 4px; font-size: 18px; }
 .install p { font-size: 14px; }
-.copy-desktop-link { display: none; }
+.copy-desktop-link, #share-desktop-link, .transfer-hint { display: none; }
 #copy-status { overflow-wrap: anywhere; font-size: 13px; }
 #copy-status:empty { display: none; }
 dialog { margin: auto; width: min(400px, 90vw); padding: 24px; }
@@ -136,5 +136,9 @@ dialog input { display: block; width: 100%; margin: 10px 0 18px; border: 1px sol
   #tree ul { margin-left: 10px; }
   .select, .toggle { min-height: 44px; }
   .select { padding: 6px; gap: 6px; }
-  .copy-desktop-link { display: inline-flex; }
+  .transfer-hint { display: block; margin-top: 8px; }
+  .install .cta-row { width: 100%; }
+  .install .btn { justify-content: center; min-height: 44px; flex: 1 1 auto; }
+  .install .chrome-install { flex-basis: 100%; }
+  .copy-desktop-link, #share-desktop-link { display: inline-flex; }
 }
