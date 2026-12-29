@@ -29,6 +29,7 @@ Local-first browser extensions (free core, optional one-time TabSpine Pro licens
 
 - [Tabs Outliner Alternative (MV3, Side Panel & Tree Import)](https://zalevskyvova.github.io/tabs-outliner-alternative/)
 - [How to Export and Back Up Tabs Outliner (HTML & JSON Guide)](https://zalevskyvova.github.io/export-tabs-outliner-backup/)
+- [OneTab alternative for Chrome](https://zalevskyvova.github.io/onetab-alternative/) previews OneTab .txt exports locally before installation. Each block becomes a saved window in TabSpine. The append-only import preserves order, titles and repeated links. The text export omits group names and dates.
 - [Session Buddy alternative for Chrome](https://zalevskyvova.github.io/session-buddy-alternative/) covers append-only collections JSON import in TabSpine 1.1.0, including groups, link order and duplicates. Full backups, history and private folders are unsupported.
 - [Tree Style Tabs for Chrome: Side Panel vs Separate Window](https://zalevskyvova.github.io/chrome-tree-tab-manager/)
 - [How to Save Chrome Tab Groups and Recover Sessions After a Crash](https://zalevskyvova.github.io/save-chrome-tab-groups-sessions/)

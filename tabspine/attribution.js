@@ -51,6 +51,7 @@
     "export-tabs-outliner-backup",
     "chrome-tree-tab-manager",
     "session-buddy-alternative",
+    "onetab-alternative",
     "save-chrome-tab-groups-sessions",
     "r_chrome_extensions",
     "r_browsers",
@@ -73,7 +74,7 @@
     "short_migration",
   ]);
 
-  // Only links on the install path. Keep file previews and policies untagged.
+  // Only links on the install path. Keep the backup viewer and policies untagged.
   const PAGE_MEDIA = new Map([
     ["./demo/", "interactive_demo"],
     ["../demo/", "interactive_demo"],
@@ -86,6 +87,7 @@
     ["../chrome-tree-tab-manager/", "chrome-tree-tab-manager"],
     ["../save-chrome-tab-groups-sessions/", "save-chrome-tab-groups-sessions"],
     ["../session-buddy-alternative/", "session-buddy-alternative"],
+    ["../onetab-alternative/", "onetab-alternative"],
   ]);
 
   function normalize(value) {

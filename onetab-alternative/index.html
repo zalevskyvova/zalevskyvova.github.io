@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>OneTab alternative for Chrome | TabSpine export preview</title>
+  <meta name="description" content="Preview a OneTab .txt export in your browser. Check tab order and group breaks, then import the list into TabSpine for Chrome without opening every link." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/onetab-alternative/" />
+  <link rel="icon" type="image/png" href="../assets/tabspine-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="OneTab alternative for Chrome | TabSpine export preview" />
+  <meta property="og:description" content="Preview a OneTab .txt export in your browser. Check tab order and group breaks, then import the list into TabSpine for Chrome without opening every link." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/onetab-alternative/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-03-nested-tabs.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OneTab alternative for Chrome | TabSpine export preview" />
+  <meta name="twitter:description" content="Preview a OneTab .txt export in your browser. Check tab order and group breaks, then import the list into TabSpine for Chrome without opening every link." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/tabspine-03-nested-tabs.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="./preview.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Preview your OneTab export",
+    "description": "Preview a OneTab .txt export in your browser. Check tab order and group breaks, then import the list into TabSpine for Chrome without opening every link.",
+    "author": { "@type": "Person", "name": "Vova Zalevsky" },
+    "publisher": { "@type": "Organization", "name": "Zalevsky Tools", "url": "https://zalevskyvova.github.io/" },
+    "dateModified": "2026-12-29",
+    "image": "https://zalevskyvova.github.io/assets/tabspine-03-nested-tabs.png",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://zalevskyvova.github.io/onetab-alternative/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Zalevsky Tools", "item": "https://zalevskyvova.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "TabSpine", "item": "https://zalevskyvova.github.io/tabspine/" },
+      { "@type": "ListItem", "position": 3, "name": "OneTab alternative", "item": "https://zalevskyvova.github.io/onetab-alternative/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does this preview upload my tabs?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Your browser reads the file locally. The preview uses the same OneTab parser as TabSpine. It does not store the file, fetch icons or visit any of the links." }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens to groups and duplicates?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A blank line starts a new saved window. Tab order and duplicates stay intact. OneTab 2.24 leaves group names and dates out of the text export, so TabSpine numbers the windows in order." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did the preview stop at one line?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Each entry needs an HTTP or HTTPS address without embedded credentials. Fix the reported line in a copy of the export and try again. A single invalid entry stops the whole import." }
+      },
+      {
+        "@type": "Question",
+        "name": "Will importing replace my current tabs?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. OneTab import is append-only. TabSpine adds saved windows at the bottom of your tree and leaves your open tabs alone. Importing the same file twice creates two copies." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">zalevsky tools</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="../trackshelf/">TrackShelf</a>
+        <a href="../reviewpulse/">ReviewPulse</a>
+        <a href="../tableskim/">TableSkim</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="intro">
+        <div class="kicker"><img src="../assets/tabspine-icon.png" width="28" height="28" alt="" />TabSpine / OneTab alternative for Chrome</div>
+        <h1>Preview your OneTab export</h1>
+        <p class="lead">See how your lists will look in TabSpine before you install it. Keep related tabs together and reopen one page or a whole project.</p>
+        <div class="cta-row" id="migration-actions">
+          <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=onetab-alternative&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome - Free</a>
+          <a class="btn btn-outline" href="../tabspine/demo/">Try the demo</a>
+          <button class="btn btn-outline copy-desktop-link" type="button" aria-describedby="copy-status">Copy desktop link</button>
+          <span id="copy-status" role="status"></span>
+        </div>
+        <p class="guide-meta">By Vova Zalevsky | Updated December 29, 2026</p>
+      </div>
+
+      <div class="preview" role="region" aria-labelledby="preview-heading" hidden>
+        <div class="preview-header">
+          <h2 id="preview-heading">Sample tree</h2>
+          <button type="button" class="btn btn-outline" id="choose-file" aria-describedby="file-hint">Choose .txt file</button>
+          <input type="file" id="file" accept=".txt,text/plain" aria-label="OneTab text export" hidden />
+        </div>
+        <p id="file-hint">Your file stays in this browser. Preview up to 2 MiB and 10,000 tabs.</p>
+        <p id="preview-status" role="status" aria-atomic="true"></p>
+        <div id="tree" translate="no"></div>
+        <button type="button" id="clear-file" hidden>Clear file and show sample</button>
+      </div>
+      <noscript>Enable JavaScript for a local preview or follow the import steps below.</noscript>
+    </section>
+
+    <section class="section" aria-labelledby="steps">
+      <h2 id="steps">How to move from OneTab to TabSpine</h2>
+      <ol class="spec-list" role="list">
+        <li>
+          <strong>1. Export your links</strong>
+          <span>In OneTab, open Export / Import URLs. Copy the exported text into a plain .txt file. Keep the blank lines between lists and save the original as a backup.</span>
+        </li>
+        <li>
+          <strong>2. Check the windows</strong>
+          <span>Choose your file above. Compare the tab and window counts with OneTab. If you see a line number, correct that line in a copy of the file.</span>
+        </li>
+        <li>
+          <strong>3. Import in Chrome</strong>
+          <span>Open Import &amp; Export in TabSpine, select the same .txt file and look for OneTab text. Choose Import Tree. TabSpine takes a local safety snapshot before adding the saved windows.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section example" aria-labelledby="example">
+      <div>
+        <h2 id="example">How blank lines shape the tree</h2>
+        <p>In this OneTab 2.24 export, four tabs become three saved windows. The last two links stay together because there is no blank line between them.</p>
+        <p>The first <code> | </code> separates a URL from its title. The second one in <strong>Train times | Weekdays</strong> stays in the title. A URL alone works too.</p>
+        <details>
+          <summary>See the sample .txt file</summary>
+          <pre id="sample-text">https://example.org/route?day=1 | Trip planning again
+
+https://example.org/train | Train times | Weekdays
+
+https://example.org/docs | Reference
+https://example.org/route?day=1 | Trip planning again</pre>
+        </details>
+      </div>
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="../assets/tabspine-03-nested-tabs.webp" />
+          <img class="shot" src="../assets/tabspine-03-nested-tabs.png" width="1280" height="800" loading="lazy" decoding="async" alt="Nested tabs and tab groups in the TabSpine side panel in Chrome" />
+        </picture>
+        <figcaption>After import, you can drag tabs into branches. This screenshot shows a separate example in Chrome.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="questions">
+      <h2 id="questions">OneTab import questions</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>Does this preview upload my tabs?</h3>
+          <p>No. Your browser reads the file locally. The preview uses the same OneTab parser as TabSpine. It does not store the file, fetch icons or visit any of the links.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What happens to groups and duplicates?</h3>
+          <p>A blank line starts a new saved window. Tab order and duplicates stay intact. OneTab 2.24 leaves group names and dates out of the text export, so TabSpine numbers the windows in order.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why did the preview stop at one line?</h3>
+          <p>Each entry needs an HTTP or HTTPS address without embedded credentials. Fix the reported line in a copy of the export and try again. A single invalid entry stops the whole import.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Will importing replace my current tabs?</h3>
+          <p>No. OneTab import is append-only. TabSpine adds saved windows at the bottom of your tree and leaves your open tabs alone. Importing the same file twice creates two copies.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Try a project with saved tabs</h2>
+      <p>In the <a href="../tabspine/demo/">interactive demo</a>, select Active Research, choose Save &amp; Close, then Reopen. The demo uses sample tabs only.</p>
+      <p>Moving a different file? See <a href="../session-buddy-alternative/">Session Buddy collections</a> or <a href="../tabs-outliner-alternative/">Tabs Outliner backups</a>.</p>
+      <p class="disclaimer">TabSpine is an independent product by Zalevsky Tools. It is not affiliated with, endorsed by, or sponsored by OneTab.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>TabSpine by Vova Zalevsky</span>
+      <div class="nav-links">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="../tabspine/feedback/">Feedback</a>
+        <a href="../tabspine/privacy/">Privacy Policy</a>
+        <a href="../">All Tools</a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="../tabspine/attribution.js"></script>
+  <script defer src="../tabspine/copy-link.js"></script>
+  <script defer src="./parser.bundle.js"></script>
+  <script defer src="./preview.js"></script>
+</body>
+</html>
