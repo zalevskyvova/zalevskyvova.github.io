@@ -5,6 +5,7 @@
   const viewport = dialog.querySelector(".viewport");
   const title = document.getElementById("viewer-title");
   const zoom = document.getElementById("zoom");
+  const zoomIn = zoom.textContent;
   const close = document.getElementById("close-viewer");
   const previous = document.getElementById("previous");
   let current = 0;
@@ -50,7 +51,7 @@
 
   function setZoom(large) {
     viewport.classList.toggle("full-size", large);
-    zoom.textContent = large ? "Zoom out" : "Zoom in";
+    zoom.textContent = large ? (zoom.dataset.out || "Zoom out") : zoomIn;
     viewport.tabIndex = large ? 0 : -1;
     if (!large && document.activeElement === viewport) zoom.focus({ preventScroll: true });
     viewport.scrollTo(0, 0);

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin" />
+  <title>TabSpine - Chrome のタブをツリーで整理・保存</title>
+  <meta name="description" content="Chrome のタブをプロジェクトごとにツリーで整理。メモを添えて保存し、必要なタブや枝をまとめて復元できます。Tabs Outliner、OneTab、Session Buddy からの移行は無料。データは端末内に保存されます。" />
+  <link rel="canonical" href="https://zalevskyvova.github.io/tabspine/ja/" />
+  <link rel="alternate" hreflang="en" href="https://zalevskyvova.github.io/tabspine/" />
+  <link rel="alternate" hreflang="de" href="https://zalevskyvova.github.io/tabspine/de/" />
+  <link rel="alternate" hreflang="es" href="https://zalevskyvova.github.io/tabspine/es/" />
+  <link rel="alternate" hreflang="ja" href="https://zalevskyvova.github.io/tabspine/ja/" />
+  <link rel="alternate" hreflang="x-default" href="https://zalevskyvova.github.io/tabspine/" />
+  <meta property="og:locale" content="ja_JP" />
+  <link rel="icon" type="image/png" href="../../assets/tabspine-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TabSpine - Chrome のタブをツリーで整理・保存" />
+  <meta property="og:description" content="Chrome のタブをプロジェクトごとにツリーで整理。メモを添えて保存し、必要なタブや枝をまとめて復元できます。Tabs Outliner、OneTab、Session Buddy からの移行は無料。データは端末内に保存されます。" />
+  <meta property="og:url" content="https://zalevskyvova.github.io/tabspine/ja/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-ja-02-display-modes.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="800" />
+  <meta property="og:image:alt" content="日本旅行のツリーを明るいサイドパネルと暗い別ウィンドウに表示" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TabSpine - Chrome のタブをツリーで整理・保存" />
+  <meta name="twitter:description" content="Chrome のタブをプロジェクトごとにツリーで整理。メモを添えて保存し、必要なタブや枝をまとめて復元できます。Tabs Outliner、OneTab、Session Buddy からの移行は無料。データは端末内に保存されます。" />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/tabspine-ja-02-display-modes.png" />
+  <meta name="twitter:image:alt" content="日本旅行のツリーを明るいサイドパネルと暗い別ウィンドウに表示" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../tabspine.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TabSpine - Chrome のタブツリーとセッション管理",
+    "softwareVersion": "1.1.1",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zalevsky Tools",
+      "url": "https://zalevskyvova.github.io/"
+    },
+    "inLanguage": "ja",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome",
+    "offers": [
+      {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "name": "無料の基本機能"
+      },
+      {
+        "@type": "Offer",
+        "price": "15",
+        "priceCurrency": "USD",
+        "name": "TabSpine Pro 発売記念価格（買い切り、最大10プロファイル）"
+      }
+    ],
+    "url": "https://zalevskyvova.github.io/tabspine/ja/",
+    "downloadUrl": "https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb",
+    "screenshot": [
+      "https://zalevskyvova.github.io/assets/tabspine-ja-03-nested-tabs.png",
+      "https://zalevskyvova.github.io/assets/tabspine-ja-02-display-modes.png",
+      "https://zalevskyvova.github.io/assets/tabspine-ja-01-import.png",
+      "https://zalevskyvova.github.io/assets/tabspine-ja-04-recovery.png",
+      "https://zalevskyvova.github.io/assets/tabspine-ja-05-search.png"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "Vova Zalevsky"
+    },
+    "description": "Chrome のタブをプロジェクトごとにツリーで整理。メモを添えて保存し、必要なタブや枝をまとめて復元できます。Tabs Outliner、OneTab、Session Buddy からの移行は無料。データは端末内に保存されます。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "24秒でわかる TabSpine - タブのインポートから整理まで",
+    "description": "Tabs Outliner の1万項目を読み込む様子、表示の切り替え、枝の移動と復元、Pro の重複検索を紹介する無音のデモです。",
+    "thumbnailUrl": "https://zalevskyvova.github.io/assets/tabspine-demo-poster.jpg",
+    "uploadDate": "2026-12-22T00:00:00+02:00",
+    "duration": "PT24S",
+    "contentUrl": "https://zalevskyvova.github.io/assets/tabspine-demo.mp4",
+    "inLanguage": "en"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "無料でインポートできるファイルは何ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tabs Outliner の HTML・JSON・.tree、OneTab のテキストリスト、Session Buddy のコレクション JSON、Chrome のブックマーク HTML、Tab Session Manager の JSON に対応しています。Session Buddy は非公開フォルダを除いて書き出してください。完全バックアップと履歴には対応していません。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Tabs Outliner の大きなバックアップにも対応していますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。Ctrl+S で保存した HTML、JSON、.tree に対応し、10 MB を超える1万項目のデータ（ウィンドウ50、グループ50、タブ9,250、メモ650）でもテスト済みです。毎回、インポート前にスナップショットを自動作成します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "表示言語はどうやって変更しますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "TabSpine 1.1.1 は16言語に対応しています。初期設定ではブラウザの言語を使います。「設定」から別の言語に変更できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "サイドパネルと別ウィンドウの両方で使えますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。通常は Chrome のサイドパネルで開きます。ワンクリックで別ウィンドウに切り替えると、サイズと位置が記憶されます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1つのライセンスを複数の Chrome プロファイルで使えますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。端末を問わず、キー1つで Chrome または Edge の最大10プロファイルで同時に使えます。ツリーはプロファイルごとに独立しています。「設定」でプロファイルを無効にすると枠を空けられます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "タブや閲覧履歴はサーバーに送信されますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。ツリー、メモ、スナップショット、ゴミ箱のデータは端末内に保存されます。シークレットウィンドウは対象外です。任意の Pro ライセンス確認にのみ Paddle と Cloudflare Worker を使って通信します。詳しくはプライバシーポリシーをご覧ください。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "TabSpine は Tabs Outliner の関連製品ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。TabSpine は Zalevsky Tools が独自に開発した製品です。Tabs Outliner およびその開発者との提携、推奨、スポンサー関係はありません。Tabs Outliner の商標は各権利者に帰属します。"
+        }
+      }
+    ],
+    "inLanguage": "ja"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "ホーム",
+        "item": "https://zalevskyvova.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TabSpine",
+        "item": "https://zalevskyvova.github.io/tabspine/ja/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../">zalevsky tools</a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a href="./" class="active" aria-current="page">TabSpine</a>
+        <a href="../../trackshelf/" hreflang="en">TrackShelf</a>
+        <a href="../../reviewpulse/" hreflang="en">ReviewPulse</a>
+        <a href="../../tableskim/" hreflang="en">TableSkim</a>
+        <a href="../../privacy.html" hreflang="en">プライバシー</a>
+      </nav>
+      <div class="nav-links languages" role="group" aria-label="言語">
+        <a href="../" hreflang="en" lang="en" aria-label="English">EN</a>
+        <a href="../de/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+        <a href="../es/" hreflang="es" lang="es" aria-label="Español">ES</a>
+        <span lang="ja" aria-current="true" aria-label="日本語">日本語</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <div class="product">
+          <img src="../../assets/tabspine-icon.png" width="40" height="40" alt="" />
+          <strong>TabSpine</strong>
+          <span>開発元 Zalevsky Tools</span>
+        </div>
+        <h1 id="title">タブをまとめて、<br /><span>ツリーで整理。</span></h1>
+        <p class="lead">プロジェクトごとにタブとメモをひとつの枝にまとめます。作業を切り替えるときは枝ごと保存して閉じ、再開するときは必要なページだけでも、枝全体でも開けます。</p>
+        <div class="cta-row">
+          <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=landing&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9.16M8.54 14 4 6.14M15.46 14l-4.6 7.94"/></svg>
+            Chrome に追加
+          </a>
+          <a class="btn btn-outline" href="#pricing">料金を見る <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="mobile-copy-wrap">
+          <button type="button" class="btn btn-outline copy-desktop-link" data-copy-url="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=landing&amp;utm_campaign=tabspine" aria-describedby="copy-link-status">パソコン用のリンクをコピー</button>
+          <span id="copy-link-status" data-success="パソコン版 Chrome 用のリンクをコピーしました。" data-error="コピーできませんでした。パソコンでこのリンクを開いてください。" class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="offer"><a href="../demo/" hreflang="en">サンプルを試す</a> · <a href="#demo">24秒の動画</a> · <a href="#migration">Tabs Outliner から移行</a></p>
+      </div>
+      <a class="hero-preview zoom-shot" href="../../assets/tabspine-ja-02-display-modes.png">
+        <span class="panel-crop">
+          <picture>
+            <source type="image/webp" srcset="../../assets/tabspine-ja-02-display-modes.webp" />
+            <img src="../../assets/tabspine-ja-02-display-modes.png" width="1280" height="800" fetchpriority="high" decoding="async" alt="日本旅行のタブやメモをまとめた TabSpine のサイドパネル" />
+          </picture>
+        </span>
+        <span class="visually-hidden"> （拡大）</span>
+        <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
+      </a>
+    </section>
+
+    <ul class="trust" aria-label="製品の特徴">
+      <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 1.5 5 2.7 8 3v6c0 6-4.6 9.1-8 11-3.4-1.9-8-5-8-11V5c3-.3 6-1.5 8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg> Manifest V3</li>
+      <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-13M4 12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5"/></svg> タブは端末に保存</li>
+      <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M2 10h20M6 15.5h4"/></svg> 月額料金なし</li>
+      <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m1-16a4 4 0 0 1 0 8m2 3a5 5 0 0 1 3 5"/></svg> Pro は最大10プロファイル</li>
+    </ul>
+
+    <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="demo-head">
+        <h2 id="demo-title">24秒でわかる TabSpine</h2>
+        <p class="subtitle">動画を見るか、<a href="../demo/" hreflang="en">サンプルのツリー</a>を実際に操作してみてください。インストールは不要です。</p>
+      </div>
+      <div class="demo-frame">
+        <video controls playsinline preload="metadata" width="1920" height="1080" poster="../../assets/tabspine-demo-poster.jpg" aria-label="TabSpine の24秒デモ（英語の画面）">
+          <source src="../../assets/tabspine-demo.mp4" type="video/mp4" />
+          このブラウザでは動画を再生できません。 <a href="../../assets/tabspine-demo.mp4">24秒のデモをダウンロード（MP4）</a>。
+        </video>
+      </div>
+      <p class="demo-caption">TabSpine 1.0 の英語版を使った無音の1080p動画です。このサイトから直接配信し、外部の動画サービスによる追跡はありません。</p>
+      <details class="demo-transcript">
+        <summary>動画の内容をテキストで読む</summary>
+        <ol>
+          <li><strong>0:00-0:05 - Tabs Outliner からの移行</strong> Tabs_Outliner.html のプレビューに1万項目（ウィンドウ50、グループ50、タブ9,250、メモ650）が表示されます。端末にスナップショットを作成してから、ツリーを保存済みセッションとして追加します。</li>
+          <li><strong>0:06-0:09 - サイドパネルと別ウィンドウ</strong> Chrome の明るいサイドパネルとダークモードの別ウィンドウをワンクリックで切り替えます。どちらにも同じツリーが表示されます。</li>
+          <li><strong>0:10-0:11 - タブとメモ</strong> タブとメモを枝ごと別の保存済みセッションにドラッグします。</li>
+          <li><strong>0:12-0:13 - 復元とバックアップ</strong> 削除した枝は無料でゴミ箱から復元できます。Pro では手動または定期的に作成したスナップショットに戻せます。</li>
+          <li><strong>0:14-0:19 - Pro の検索機能</strong> 「forest」で開いているタブと保存済みのタブを検索し、重複フィルターで同じ URL のページを絞り込みます。</li>
+          <li><strong>0:20-0:24 - まとめ</strong> 基本機能は無料です。Pro は15米ドルの買い切りで最大10プロファイルに対応。データは端末内の IndexedDB に保存されます。</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="tour" id="features" aria-labelledby="tour-title">
+      <div>
+        <h2 id="tour-title">TabSpine の機能</h2>
+        <div class="switcher" role="tablist" aria-label="TabSpine の機能">
+          <a href="#view-tree" id="tab-tree" role="tab" aria-controls="view-tree" aria-selected="true">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="5" rx="1.2"/><rect x="13" y="10" width="8" height="4" rx="1.2"/><rect x="13" y="18" width="8" height="4" rx="1.2"/><path d="M6 8v10a2 2 0 0 0 2 2h5M6 12h7"/></svg>
+            <span class="wide">タブの階層化</span><span class="compact">ツリー</span>
+          </a>
+          <a href="#view-panels" id="tab-panels" role="tab" aria-controls="view-panels" aria-selected="false">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M14 4v16"/></svg>
+            <span class="wide">表示の切り替え</span><span class="compact">表示</span>
+          </a>
+          <a href="#view-import" id="tab-import" role="tab" aria-controls="view-import" aria-selected="false">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+            <span class="wide">Tabs Outliner から移行</span><span class="compact">移行</span>
+          </a>
+          <a href="#view-recover" id="tab-recover" role="tab" aria-controls="view-recover" aria-selected="false">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v5h5M3.5 9a9 9 0 1 1 .2 7M12 7v5l3 2"/></svg>
+            <span class="wide">セッションの復元</span><span class="compact">復元</span>
+          </a>
+          <a href="#view-search" id="tab-search" role="tab" aria-controls="view-search" aria-selected="false">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+            <span class="wide">検索と重複の検出</span><span class="compact">検索</span>
+          </a>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure id="view-tree" role="tabpanel" aria-labelledby="tab-tree">
+          <a class="zoom-shot" href="../../assets/tabspine-ja-03-nested-tabs.png">
+            <picture>
+              <source type="image/webp" srcset="../../assets/tabspine-ja-03-nested-tabs.webp" />
+              <img src="../../assets/tabspine-ja-03-nested-tabs.png" width="1280" height="800" loading="lazy" decoding="async" alt="旅行のタブとメモを枝ごとドラッグしている様子" />
+            </picture>
+            <span class="visually-hidden"> （拡大）</span>
+            <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
+          </a>
+          <figcaption>枝をドラッグすると、タブとメモがまとめて移動します。使わない枝は保存して閉じ、必要なときに再び開けます。</figcaption>
+        </figure>
+        <figure id="view-panels" role="tabpanel" aria-labelledby="tab-panels">
+          <a class="zoom-shot" href="../../assets/tabspine-ja-02-display-modes.png">
+            <picture>
+              <source type="image/webp" srcset="../../assets/tabspine-ja-02-display-modes.webp" />
+              <img src="../../assets/tabspine-ja-02-display-modes.png" width="1280" height="800" loading="lazy" decoding="async" alt="日本旅行のツリーを明るいサイドパネルと暗い別ウィンドウに表示" />
+            </picture>
+            <span class="visually-hidden"> （拡大）</span>
+            <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
+          </a>
+          <figcaption>ページの横にツリーを置くことも、別ウィンドウで2台目のモニターに表示することもできます。どちらの表示にも変更が反映されます。</figcaption>
+        </figure>
+        <figure id="view-import" role="tabpanel" aria-labelledby="tab-import">
+          <a class="zoom-shot" href="../../assets/tabspine-ja-01-import.png">
+            <picture>
+              <source type="image/webp" srcset="../../assets/tabspine-ja-01-import.webp" />
+              <img src="../../assets/tabspine-ja-01-import.png" width="1280" height="800" loading="lazy" decoding="async" alt="Tabs Outliner の1万項目の内訳と移行後のツリー" />
+            </picture>
+            <span class="visually-hidden"> （拡大）</span>
+            <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
+          </a>
+          <figcaption>インポート前にウィンドウ、グループ、タブ、メモの件数を確認できます。バックアップは端末の外に送信されません。</figcaption>
+        </figure>
+        <figure id="view-recover" role="tabpanel" aria-labelledby="tab-recover">
+          <a class="zoom-shot" href="../../assets/tabspine-ja-04-recovery.png">
+            <picture>
+              <source type="image/webp" srcset="../../assets/tabspine-ja-04-recovery.webp" />
+              <img src="../../assets/tabspine-ja-04-recovery.png" width="1280" height="800" loading="lazy" decoding="async" alt="削除したタブを復元するゴミ箱とスナップショットの画面" />
+            </picture>
+            <span class="visually-hidden"> （拡大）</span>
+            <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
+          </a>
+          <figcaption>ゴミ箱からの復元は無料です。Pro なら1時間、6時間、24時間ごとにスナップショットを端末に保存し、以前のツリーに戻せます。</figcaption>
+        </figure>
+        <figure id="view-search" role="tabpanel" aria-labelledby="tab-search">
+          <a class="zoom-shot" href="../../assets/tabspine-ja-05-search.png">
+            <picture>
+              <source type="image/webp" srcset="../../assets/tabspine-ja-05-search.webp" />
+              <img src="../../assets/tabspine-ja-05-search.png" width="1280" height="800" loading="lazy" decoding="async" alt="京都のタブを検索した結果と重複 URL の一覧" />
+            </picture>
+            <span class="visually-hidden"> （拡大）</span>
+            <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
+          </a>
+          <figcaption>Pro ではツリー全体のタイトル、URL、メモを検索できます。「重複を検索」で同じページをまとめて確認できます。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <dialog id="viewer" aria-labelledby="viewer-title">
+      <div class="viewer-bar">
+        <button type="button" aria-label="前の画像" id="previous"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <span id="viewer-title" aria-live="polite"></span>
+        <button type="button" aria-label="次の画像" id="next"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button type="button" id="zoom" data-out="縮小">拡大</button>
+        <button type="button" aria-label="閉じる" id="close-viewer" autofocus><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+      <div class="viewport" role="region" aria-label="拡大画像" tabindex="-1"></div>
+    </dialog>
+
+    <section id="migration" class="section" aria-labelledby="migration-title">
+      <h2 id="migration-title">Tabs Outliner からの移行</h2>
+      <p class="subtitle">移行は無料です。インストールやアップロードをせずに、<a href="../../tabs-outliner-backup-viewer/" hreflang="en">ブラウザでバックアップを確認</a>できます。</p>
+      <ol class="steps">
+        <li>
+          <h3>バックアップを保存</h3>
+          <p>Tabs Outliner で<kbd>Ctrl+S</kbd>を押して HTML ファイルを保存します。既存の JSON または .tree ファイルも使えます。</p>
+        </li>
+        <li>
+          <h3>プレビューを確認</h3>
+          <p>TabSpine の「<strong>インポートとエクスポート</strong>」にファイルをドラッグし、ウィンドウ、グループ、タブ、メモの件数を確認します。</p>
+        </li>
+        <li>
+          <h3>「ツリーをインポート」を選択</h3>
+          <p>まず端末にスナップショットを作成し、移行したタブを保存済みセッションとして追加します。開いているタブはそのままです。</p>
+        </li>
+      </ol>
+      <div class="proof">
+        <p>Chrome と Edge でのテストでは、再読み込み後も<strong>全1万項目</strong>（ウィンドウ50、グループ50、タブ9,250、メモ650）が残っていました。</p>
+        <a href="../../tabs-outliner-alternative/" hreflang="en">移行ガイドを読む（英語） <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">無料版と Pro</h2>
+      <p class="subtitle">タブのツリーは無料で使えます。買い切りの Pro では検索、定期バックアップ、追加のキーボードショートカットが使えます。</p>
+      <div class="plans">
+        <article>
+          <h3>TabSpine Free</h3>
+          <p class="price"><strong>$0</strong> ライセンス不要</p>
+          <ul>
+            <li>タブとメモをツリーで整理</li>
+            <li>プロジェクトを保存し、タブ単位または枝ごとに復元</li>
+            <li>「リンクをコピー」でメモを含めずに読書リストを共有</li>
+            <li><a href="#import-formats">5種類のタブ・ブックマーク管理ツールから移行</a></li>
+          </ul>
+          <div class="plan-actions">
+            <a id="free-install" class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=pricing_free&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">無料で Chrome に追加</a>
+            <div class="mobile-copy-wrap">
+              <button type="button" class="btn btn-outline copy-desktop-link" data-copy-target="free-install" aria-describedby="free-copy-status">パソコン用のリンクをコピー</button>
+              <span id="free-copy-status" data-success="パソコン版 Chrome 用のリンクをコピーしました。" data-error="コピーできませんでした。パソコンでこのリンクを開いてください。" class="copy-status" role="status"></span>
+            </div>
+            <a class="compare-link" href="#comparison">機能を比較</a>
+          </div>
+        </article>
+        <article class="pro">
+          <h3>TabSpine Pro <span>発売記念価格</span></h3>
+          <p class="price"><strong>$15</strong> 米ドル・買い切り <span>通常価格19米ドル</span></p>
+          <ul>
+            <li>ツリー全体の検索と重複の検出</li>
+            <li>1・6・24時間ごとのスナップショットと復元、JSON の自動バックアップ</li>
+            <li>Chrome または Edge の最大10プロファイルで利用</li>
+          </ul>
+          <button id="buy-pro" class="btn btn-blue" type="button">Pro を15米ドルで購入 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          <p id="checkout-status" data-opening="Paddle の決済画面を開いています…" data-error="決済画面を開けません。もう一度試すか、zalevskytools@gmail.com までご連絡ください。" data-receipt="下の欄で Paddle の領収書を使ってキーを取得してください。再度のお支払いは不要です。" role="status"></p>
+          <noscript>Paddle でのお支払いとライセンスキーの取得には JavaScript が必要です。</noscript>
+        </article>
+      </div>
+      <div class="terms">
+        <p>販売事業者（Merchant of Record）は Paddle です。税額は決済時に計算されます。
+          <a href="../refund/" hreflang="en">14日間の返金ポリシー</a> · <a href="../terms/" hreflang="en">利用規約</a> · <a href="../privacy/" hreflang="en">プライバシー</a>
+        </p>
+        <a href="#retrieve-key">購入済みの方はキーを取得</a>
+      </div>
+
+      <div class="table-wrap" id="comparison">
+        <table class="compare-table" aria-label="無料版と Pro の機能比較">
+          <thead>
+            <tr><th scope="col">機能</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">階層数の制限なし、タブグループ、メモ</th><td>対応</td><td>対応</td></tr>
+            <tr><th scope="row">サイドパネルと別ウィンドウ</th><td>対応</td><td>対応</td></tr>
+            <tr><th scope="row">ドラッグ＆ドロップ、保存して閉じる、クラッシュ後の復元、ゴミ箱</th><td>対応</td><td>対応</td></tr>
+            <tr><th scope="row">最近閉じたタブを開き直す、枝を復元、リンクをコピー</th><td>対応</td><td>対応</td></tr>
+            <tr><th scope="row">インポート、基本フィルター（すべて、開いている、保存済み、メモ）、JSON エクスポート</th><td>対応</td><td>対応</td></tr>
+            <tr><th scope="row">端末内のスナップショットと復元</th><td>移行前</td><td>移行前、手動、1・6・24時間ごと</td></tr>
+            <tr><th scope="row">ダウンロードフォルダへの自動 JSON バックアップ</th><td>非対応</td><td>任意</td></tr>
+            <tr><th scope="row">ツリー全体の検索と重複の検出</th><td>非対応</td><td>対応</td></tr>
+            <tr><th scope="row">キーボードショートカットと Markdown 形式でのコピー</th><td>F2、Ctrl+Z</td><td>すべてのショートカットと Markdown コピー</td></tr>
+            <tr><th scope="row">Chrome と Edge のプロファイル</th><td>無制限</td><td>キー1つで最大10プロファイル</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section id="retrieve-key" aria-labelledby="key-title">
+        <div>
+          <h3 id="key-title"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 13a6 6 0 1 0-2-2l-8 8v3h4v-3h3v-3Z"/><circle cx="17" cy="7" r=".8"/></svg> TabSpine Pro のキーを取得</h3>
+          <label for="tx-input">Paddle の領収書に記載された取引 ID を入力してください。第三者には共有しないでください。</label>
+        </div>
+        <form id="tx-form" autocomplete="off">
+          <input id="tx-input" class="tool-input" type="text" placeholder="txn_01..." spellcheck="false" autocapitalize="off" aria-describedby="tx-result" />
+          <button id="tx-lookup-btn" class="btn btn-outline" type="submit">キーを取得</button>
+        </form>
+        <div role="status" aria-live="polite">
+          <span id="tx-result" data-invalid="Paddle の領収書にある txn_ で始まる取引 ID をすべて入力してください。" data-loading="ライセンスキーを検索しています…" data-waiting="お支払いの確認を待っています。1分ほどかかる場合があります。" data-revoked="このライセンスは返金済みか、取り消されています。" data-success="TabSpine の「設定」から「Pro に変更」を開き、このキーを貼り付けてください。" data-missing="キーがまだ見つかりません。取引 ID を確認するか、1分後に再度お試しください。再度のお支払いは不要です。" data-error="キーを取得できません。もう一度試すか、zalevskytools@gmail.com までご連絡ください。再度のお支払いは不要です。"></span>
+          <code id="license-key" hidden></code>
+        </div>
+      </section>
+    </section>
+
+    <section class="section" id="guides" aria-labelledby="guides-title">
+      <h2 id="guides-title">タブ管理ガイド</h2>
+      <p class="subtitle">保存したタブの移行、表示方法の選び方、セッションの復元について解説します（英語）。</p>
+      <ul class="spec-list">
+        <li>
+          <strong><a href="../../tabs-outliner-alternative/" hreflang="en">Manifest V3 対応の Tabs Outliner 代替ツール</a></strong>
+          <span>ツリー型のタブ管理ツールを比較し、大きな HTML や JSON のバックアップを端末内で移行します。</span>
+        </li>
+        <li>
+          <strong><a href="../../export-tabs-outliner-backup/" hreflang="en">Tabs Outliner のツリーを書き出して保存する</a></strong>
+          <span>Ctrl+S で保存した HTML や JSON、.tree のバックアップを使って、移行前に件数を確認します。</span>
+        </li>
+        <li>
+          <strong><a href="../../session-buddy-alternative/" hreflang="en">Session Buddy のコレクションを移行する</a></strong>
+          <span>JSON の形式と、フォルダがグループに変わる仕組みを確認できます。</span>
+        </li>
+        <li>
+          <strong><a href="../../chrome-tree-tab-manager/" hreflang="en">Chrome のタブツリーをサイドパネルと別ウィンドウで使う</a></strong>
+          <span>用途に合わせてサイドパネルと2台目のモニターを使い分けます。</span>
+        </li>
+        <li>
+          <strong><a href="../../save-chrome-tab-groups-sessions/" hreflang="en">Chrome のタブグループを保存してセッションを復元する</a></strong>
+          <span>メモリを解放し、ゴミ箱やスナップショットから以前の状態を取り戻します。</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section questions" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <div>
+        <details>
+          <summary>無料でインポートできるファイルは何ですか？</summary>
+          <p id="import-formats">Tabs Outliner の HTML・JSON・.tree、OneTab のテキストリスト、Session Buddy のコレクション JSON、Chrome のブックマーク HTML、Tab Session Manager の JSON に対応しています。Session Buddy は非公開フォルダを除いて書き出してください。完全バックアップと履歴には対応していません。</p>
+        </details>
+        <details>
+          <summary>Tabs Outliner の大きなバックアップにも対応していますか？</summary>
+          <p>はい。Ctrl+S で保存した HTML、JSON、.tree に対応し、10 MB を超える1万項目のデータ（ウィンドウ50、グループ50、タブ9,250、メモ650）でもテスト済みです。毎回、インポート前にスナップショットを自動作成します。</p>
+        </details>
+        <details>
+          <summary>表示言語はどうやって変更しますか？</summary>
+          <p>TabSpine 1.1.1 は16言語に対応しています。初期設定ではブラウザの言語を使います。「設定」から別の言語に変更できます。</p>
+        </details>
+        <details>
+          <summary>サイドパネルと別ウィンドウの両方で使えますか？</summary>
+          <p>はい。通常は Chrome のサイドパネルで開きます。ワンクリックで別ウィンドウに切り替えると、サイズと位置が記憶されます。</p>
+        </details>
+        <details>
+          <summary>1つのライセンスを複数の Chrome プロファイルで使えますか？</summary>
+          <p>はい。端末を問わず、キー1つで Chrome または Edge の最大10プロファイルで同時に使えます。ツリーはプロファイルごとに独立しています。「設定」でプロファイルを無効にすると枠を空けられます。</p>
+        </details>
+        <details>
+          <summary>タブや閲覧履歴はサーバーに送信されますか？</summary>
+          <p>いいえ。ツリー、メモ、スナップショット、ゴミ箱のデータは端末内に保存されます。シークレットウィンドウは対象外です。任意の Pro ライセンス確認にのみ Paddle と Cloudflare Worker を使って通信します。詳しくは<a href="../privacy/" hreflang="en">プライバシーポリシー</a>をご覧ください。</p>
+        </details>
+        <details>
+          <summary>TabSpine は Tabs Outliner の関連製品ですか？</summary>
+          <p>いいえ。TabSpine は Zalevsky Tools が独自に開発した製品です。Tabs Outliner およびその開発者との提携、推奨、スポンサー関係はありません。Tabs Outliner の商標は各権利者に帰属します。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section post-faq-cta" aria-labelledby="post-faq-title">
+      <div>
+        <h2 id="post-faq-title">タブの整理を始めませんか？</h2>
+        <p class="subtitle">アカウント不要。端末内への保存も Tabs Outliner からの移行も無料です。</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=post_faq&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">無料で Chrome に追加</a>
+        <a class="btn btn-outline" href="#pricing">Pro の料金を見る</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>TabSpine 開発者 Vova Zalevsky</span>
+      <div class="nav-links">
+        <a href="../feedback/" hreflang="en">フィードバック</a>
+        <a href="../terms/" hreflang="en">利用規約</a>
+        <a href="../refund/" hreflang="en">返金ポリシー</a>
+        <a href="../privacy/" hreflang="en">プライバシーポリシー</a>
+        <a href="mailto:zalevskytools@gmail.com">サポート</a>
+        <a href="../../">すべてのツール</a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="../gallery.js"></script>
+  <script defer src="../checkout.js"></script>
+  <script defer src="../attribution.js"></script>
+  <script defer src="../copy-link.js"></script>
+</body>
+</html>

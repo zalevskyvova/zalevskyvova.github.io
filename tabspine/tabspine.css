@@ -32,6 +32,17 @@ body { background: var(--surface); }
 .nav-links { gap: 8px 28px; }
 .nav .nav-links a { padding: 20px 0; border-bottom: 2px solid transparent; }
 .nav .nav-links .active { color: var(--blue); border-color: currentColor; }
+.nav .languages { gap: 2px; align-items: center; width: auto; font-size: 13px; }
+.nav .languages :is(a, span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 6px;
+}
+.languages [aria-current] { color: var(--blue); background: var(--tint); font-weight: 650; }
 .section, .tour { padding: 64px 0; }
 .section h2, .tour h2 {
   font-size: clamp(28px, 3vw, 36px);
@@ -90,6 +101,9 @@ h1 span { color: var(--blue); }
   height: auto;
   transform: translate(-8.515625%, -23.5%);
 }
+/* The 1.1.1 localized screenshots frame a wider 516 x 566 side panel. */
+html:not(:lang(en)) .panel-crop { aspect-ratio: 516 / 566; }
+html:not(:lang(en)) .panel-crop img { width: calc(1280 / 516 * 100%); transform: translate(-4.765625%, -23.5%); }
 .expand {
   display: grid;
   place-items: center;
@@ -405,4 +419,28 @@ details[open] summary::after { content: "-"; }
   .product span { font-size: 12px; padding-left: 6px; }
   .cta-row .btn { width: 100%; }
   .switcher a { font-size: 12px; }
+}
+
+:lang(ja) h1 { font-size: clamp(38px, 4.3vw, 60px); line-height: 1.24; }
+:lang(ja) h2, :lang(ja) h3 { line-height: 1.4; }
+html:not(:lang(en)) .intro, .plans article { min-width: 0; }
+html:not(:lang(en)) .compare-table { overflow-wrap: anywhere; hyphens: auto; }
+.plans h3 { flex-wrap: wrap; gap: 6px; }
+@media (max-width: 865px) {
+  .nav nav.nav-links { width: 100%; order: 1; justify-content: space-between; }
+  .nav nav.nav-links a { padding-block: 8px; }
+}
+@media (max-width: 660px) {
+  .nav .languages { width: auto; font-size: 12px; gap: 0; }
+  .nav .languages :is(a, span) { padding: 0 6px; }
+  :lang(ja) h1 { font-size: clamp(30px, 9.6vw, 48px); }
+  :lang(de) h1 { font-size: clamp(35px, 10.8vw, 56px); }
+  .switcher { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .switcher a { overflow-wrap: anywhere; }
+  :lang(es) .switcher { grid-template-columns: .82fr .85fr 1.1fr 1.28fr .95fr; }
+}
+@media (max-width: 355px) {
+  .nav-inner { padding-inline: 9px; }
+  .nav nav.nav-links { gap: 2px; }
+  .switcher a { padding-inline: 0; }
 }

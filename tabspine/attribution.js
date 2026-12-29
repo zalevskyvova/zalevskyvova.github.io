@@ -76,6 +76,7 @@
   // Only links on the install path. Keep file previews and policies untagged.
   const PAGE_MEDIA = new Map([
     ["./demo/", "interactive_demo"],
+    ["../demo/", "interactive_demo"],
     ["../tabspine/demo/", "interactive_demo"],
     ["../#features", "interactive_demo"],
     ["./tabspine/", "landing"],
@@ -158,8 +159,9 @@
     }
     for (const link of doc.querySelectorAll("main a[href], .nav-links a[href]")) {
       const path = link.getAttribute("href");
-      const landing = (path === "../" || path === "./") && link.pathname === "/tabspine/";
-      const medium = landing ? "landing" : PAGE_MEDIA.get(path);
+      const landing = /^\.\.?\/(?:(?:de|es|ja)\/)?$/.test(path)
+        && /^\/tabspine\/(?:(?:de|es|ja)\/)?$/.test(link.pathname);
+      const medium = landing ? "landing" : PAGE_MEDIA.get(path.replace(/^\.\.\/\.\.\//, "../"));
       if (!medium) continue;
       const next = buildAttributedUrl(CWS_URL + "?utm_medium=" + medium, loc.search);
       const [base, fragment = ""] = path.split(/(?=#)/);

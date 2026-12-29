@@ -38,10 +38,10 @@
         throw new Error("clipboard_unavailable");
       }
       await nav.clipboard.writeText(url);
-      if (statusEl) statusEl.textContent = "Copied link for desktop Chrome.";
+      if (statusEl) statusEl.textContent = statusEl.dataset?.success || "Copied link for desktop Chrome.";
       return { copied: true, url };
     } catch {
-      if (statusEl) statusEl.textContent = "Copy unavailable. Open on desktop: " + url;
+      if (statusEl) statusEl.textContent = (statusEl.dataset?.error || "Copy unavailable. Open on desktop:") + " " + url;
       return { copied: false, url };
     }
   }

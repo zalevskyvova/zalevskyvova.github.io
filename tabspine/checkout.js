@@ -13,7 +13,7 @@
 
   function checkoutError() {
     buy.disabled = false;
-    status.textContent = "Checkout is unavailable. Please try again or email zalevskytools@gmail.com.";
+    status.textContent = status.dataset?.error || "Checkout is unavailable. Please try again or email zalevskytools@gmail.com.";
   }
 
   function onCheckout(event) {
@@ -25,7 +25,7 @@
       if (transaction.test(id)) {
         location.replace("?tx=" + id + "#retrieve-key");
       } else {
-        status.textContent = "Use your Paddle receipt to retrieve your license below. Do not pay again.";
+        status.textContent = status.dataset?.receipt || "Use your Paddle receipt to retrieve your license below. Do not pay again.";
       }
     } else if (event.name === "checkout.error" || event.name === "checkout.payment.error") {
       checkoutError();
@@ -37,7 +37,7 @@
 
   function openCheckout() {
     buy.disabled = true;
-    status.textContent = "Opening Paddle Checkout...";
+    status.textContent = status.dataset?.opening || "Opening Paddle Checkout...";
     function start() {
       try {
         if (!initialized) {
@@ -78,12 +78,12 @@
     const id = input.value.trim();
     if (!transaction.test(id)) {
       input.setAttribute("aria-invalid", "true");
-      result.textContent = "Enter the complete transaction ID starting with txn_ from your Paddle receipt.";
+      result.textContent = result.dataset?.invalid || "Enter the complete transaction ID starting with txn_ from your Paddle receipt.";
       if (!automatic) input.focus();
       return;
     }
     input.disabled = lookupButton.disabled = true;
-    result.textContent = "Looking up your license key...";
+    result.textContent = result.dataset?.loading || "Looking up your license key...";
     try {
       // The signed webhook and KV replication may arrive after the browser returns.
       for (const delay of automatic ? [0, 2000, 4000, 8000, 16000, 30000] : [0]) {
@@ -92,24 +92,24 @@
           cache: "no-store", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(10000),
         });
         if (response.status === 404) {
-          result.textContent = "Waiting for payment confirmation. This may take a minute.";
+          result.textContent = result.dataset?.waiting || "Waiting for payment confirmation. This may take a minute.";
           continue;
         }
         if (response.status === 403) {
-          result.textContent = "This license was refunded or revoked.";
+          result.textContent = result.dataset?.revoked || "This license was refunded or revoked.";
           return;
         }
         if (!response.ok) throw new Error();
         const data = await response.json();
         if (!data.license_key) throw new Error();
-        result.textContent = "Paste this key in TabSpine Settings > Upgrade to Pro.";
+        result.textContent = result.dataset?.success || "Paste this key in TabSpine Settings > Upgrade to Pro.";
         key.textContent = data.license_key;
         key.hidden = false;
         return;
       }
-      result.textContent = "No key found yet. Check your transaction ID or try again in a minute. Do not pay again.";
+      result.textContent = result.dataset?.missing || "No key found yet. Check your transaction ID or try again in a minute. Do not pay again.";
     } catch {
-      result.textContent = "Could not retrieve your key. Try again or email zalevskytools@gmail.com. Do not pay again.";
+      result.textContent = result.dataset?.error || "Could not retrieve your key. Try again or email zalevskytools@gmail.com. Do not pay again.";
     } finally {
       input.disabled = lookupButton.disabled = false;
     }

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin" />
+  <title>TabSpine - Chrome-Tabs als Baum organisieren und speichern</title>
+  <meta name="description" content="Ordne Chrome-Tabs nach Projekten, ergänze Notizen und öffne ganze Zweige erneut. Importiere Daten aus Tabs Outliner, OneTab und Session Buddy kostenlos." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/tabspine/de/" />
+  <link rel="alternate" hreflang="en" href="https://zalevskyvova.github.io/tabspine/" />
+  <link rel="alternate" hreflang="de" href="https://zalevskyvova.github.io/tabspine/de/" />
+  <link rel="alternate" hreflang="es" href="https://zalevskyvova.github.io/tabspine/es/" />
+  <link rel="alternate" hreflang="ja" href="https://zalevskyvova.github.io/tabspine/ja/" />
+  <link rel="alternate" hreflang="x-default" href="https://zalevskyvova.github.io/tabspine/" />
+  <meta property="og:locale" content="de_DE" />
+  <link rel="icon" type="image/png" href="../../assets/tabspine-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TabSpine - Chrome-Tabs als Baum organisieren und speichern" />
+  <meta property="og:description" content="Ordne Chrome-Tabs nach Projekten, ergänze Notizen und öffne ganze Zweige erneut. Importiere Daten aus Tabs Outliner, OneTab und Session Buddy kostenlos." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/tabspine/de/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-de-02-display-modes.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="800" />
+  <meta property="og:image:alt" content="Der Tab-Baum der Japanreise in der hellen Seitenleiste und im dunklen Fenster" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TabSpine - Chrome-Tabs als Baum organisieren und speichern" />
+  <meta name="twitter:description" content="Ordne Chrome-Tabs nach Projekten, ergänze Notizen und öffne ganze Zweige erneut. Importiere Daten aus Tabs Outliner, OneTab und Session Buddy kostenlos." />
+  <meta name="twitter:image" content="https://zalevskyvova.github.io/assets/tabspine-de-02-display-modes.png" />
+  <meta name="twitter:image:alt" content="Der Tab-Baum der Japanreise in der hellen Seitenleiste und im dunklen Fenster" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../tabspine.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TabSpine - Tab-Baum und Sitzungsverwaltung für Chrome",
+    "softwareVersion": "1.1.1",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zalevsky Tools",
+      "url": "https://zalevskyvova.github.io/"
+    },
+    "inLanguage": "de",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome",
+    "offers": [
+      {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "name": "Kostenlose Grundfunktionen"
+      },
+      {
+        "@type": "Offer",
+        "price": "15",
+        "priceCurrency": "USD",
+        "name": "TabSpine Pro zum Einführungspreis, einmalig für bis zu 10 Profile"
+      }
+    ],
+    "url": "https://zalevskyvova.github.io/tabspine/de/",
+    "downloadUrl": "https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb",
+    "screenshot": [
+      "https://zalevskyvova.github.io/assets/tabspine-de-03-nested-tabs.png",
+      "https://zalevskyvova.github.io/assets/tabspine-de-02-display-modes.png",
+      "https://zalevskyvova.github.io/assets/tabspine-de-01-import.png",
+      "https://zalevskyvova.github.io/assets/tabspine-de-04-recovery.png",
+      "https://zalevskyvova.github.io/assets/tabspine-de-05-search.png"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "Vova Zalevsky"
+    },
+    "description": "Ordne Chrome-Tabs nach Projekten, ergänze Notizen und öffne ganze Zweige erneut. Importiere Daten aus Tabs Outliner, OneTab und Session Buddy kostenlos."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "TabSpine in 24 Sekunden - vom Import zum Tab-Baum",
+    "description": "Die stumme Demo zeigt den Import von 10.000 Einträgen aus Tabs Outliner, beide Ansichten, das Verschieben von Zweigen, die Wiederherstellung und die Suche nach Duplikaten mit Pro.",
+    "thumbnailUrl": "https://zalevskyvova.github.io/assets/tabspine-demo-poster.jpg",
+    "uploadDate": "2026-12-22T00:00:00+02:00",
+    "duration": "PT24S",
+    "contentUrl": "https://zalevskyvova.github.io/assets/tabspine-demo.mp4",
+    "inLanguage": "en"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Welche Dateien kann ich kostenlos importieren?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "TabSpine liest HTML-, JSON- und .tree-Dateien aus Tabs Outliner, Textlisten aus OneTab, Sammlungen aus Session Buddy als JSON, Chrome-Lesezeichen als HTML und JSON aus Tab Session Manager. Exportiere Sammlungen aus Session Buddy ohne private Ordner. Vollständige Sicherungen und Verlauf aus Session Buddy werden nicht unterstützt."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kann ich auch große Sicherungen aus Tabs Outliner importieren?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Wir haben HTML-Exporte über Strg+S und JSON- und .tree-Sicherungen getestet, darunter Dateien über 10 MB mit 10.000 Einträgen (50 Fenster, 50 Gruppen, 9.250 Tabs, 650 Notizen). Vor jedem Import erstellt TabSpine automatisch einen Schnappschuss."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie ändere ich die Sprache?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "TabSpine 1.1.1 unterstützt 16 Sprachen und übernimmt zunächst die Sprache deines Browsers. In den Einstellungen kannst du eine andere Sprache wählen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Funktioniert TabSpine in der Seitenleiste oder in einem eigenen Fenster?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Beides. TabSpine öffnet sich in der Chrome-Seitenleiste. Ein Klick wechselt in ein eigenes Fenster, dessen Größe und Position gespeichert werden."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Gilt eine Pro-Lizenz für mehrere Chrome-Profile?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Ein Schlüssel gilt geräteübergreifend für bis zu 10 aktive Chrome- oder Edge-Profile. Jedes Profil hat seinen eigenen Baum. Deaktiviere ein Profil in den Einstellungen, um einen Platz freizugeben."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Werden meine Tabs oder mein Verlauf an einen Server gesendet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nein. Tab-Bäume, Notizen, Schnappschüsse und Papierkorb bleiben auf deinem Gerät. Inkognitofenster werden ignoriert. Nur die optionale Pro-Lizenzprüfung benötigt eine Verbindung über Paddle und unseren Cloudflare Worker. Weitere Informationen findest du in der Datenschutzerklärung von TabSpine."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Gehört TabSpine zu Tabs Outliner?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nein. TabSpine ist ein unabhängiges Produkt von Zalevsky Tools. Es gibt keine Verbindung, Empfehlung oder Förderung durch Tabs Outliner oder dessen Entwickler. Die Marke Tabs Outliner gehört ihrem jeweiligen Inhaber."
+        }
+      }
+    ],
+    "inLanguage": "de"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Startseite",
+        "item": "https://zalevskyvova.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TabSpine",
+        "item": "https://zalevskyvova.github.io/tabspine/de/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../">zalevsky tools</a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="./" class="active" aria-current="page">TabSpine</a>
+        <a href="../../trackshelf/" hreflang="en">TrackShelf</a>
+        <a href="../../reviewpulse/" hreflang="en">ReviewPulse</a>
+        <a href="../../tableskim/" hreflang="en">TableSkim</a>
+        <a href="../../privacy.html" hreflang="en">Datenschutz</a>
+      </nav>
+      <div class="nav-links languages" role="group" aria-label="Sprache">
+        <a href="../" hreflang="en" lang="en" aria-label="English">EN</a>
+        <span lang="de" aria-current="true" aria-label="Deutsch">DE</span>
+        <a href="../es/" hreflang="es" lang="es" aria-label="Español">ES</a>
+        <a href="../ja/" hreflang="ja" lang="ja" aria-label="日本語">日本語</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <div class="product">
+          <img src="../../assets/tabspine-icon.png" width="40" height="40" alt="" />
+          <strong>TabSpine</strong>
+          <span>von Zalevsky Tools</span>
+        </div>
+        <h1 id="title">Alle Tabs<br /><span>in einem Baum.</span></h1>
+        <p class="lead">Lege für jedes Projekt einen Zweig mit Tabs und Notizen an. Schließe ihn beim Aufgabenwechsel und öffne später eine einzelne Seite oder das ganze Projekt wieder.</p>
+        <div class="cta-row">
+          <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=landing&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9.16M8.54 14 4 6.14M15.46 14l-4.6 7.94"/></svg>
+            Zu Chrome hinzufügen
+          </a>
+          <a class="btn btn-outline" href="#pricing">Preise <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="mobile-copy-wrap">
+          <button type="button" class="btn btn-outline copy-desktop-link" data-copy-url="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=landing&amp;utm_campaign=tabspine" aria-describedby="copy-link-status">Link für den PC kopieren</button>
+          <span id="copy-link-status" data-success="Link für Chrome auf dem PC kopiert." data-error="Kopieren fehlgeschlagen. Öffne diesen Link auf dem PC." class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="offer"><a href="../demo/" hreflang="en">Beispiel testen</a> · <a href="#demo">24-Sekunden-Demo</a> · <a href="#migration">Import aus Tabs Outliner</a></p>
+      </div>
+      <a class="hero-preview zoom-shot" href="../../assets/tabspine-de-02-display-modes.png">
+        <span class="panel-crop">
+          <picture>
+            <source type="image/webp" srcset="../../assets/tabspine-de-02-display-modes.webp" />
+            <img src="../../assets/tabspine-de-02-display-modes.png" width="1280" height="800" fetchpriority="high" decoding="async" alt="TabSpine-Seitenleiste mit Tabs und Notizen für eine Japanreise" />
+          </picture>
+        </span>
+        <span class="visually-hidden"> (vergrößern)</span>
+        <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
+      </a>
+    </section>
+
+    <ul class="trust" aria-label="Produktdetails">
+      <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 1.5 5 2.7 8 3v6c0 6-4.6 9.1-8 11-3.4-1.9-8-5-8-11V5c3-.3 6-1.5 8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg> Manifest V3</li>
+      <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-13M4 12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5"/></svg> Tabs bleiben lokal</li>
+      <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M2 10h20M6 15.5h4"/></svg> Kein Abo</li>
+      <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m1-16a4 4 0 0 1 0 8m2 3a5 5 0 0 1 3 5"/></svg> Pro für bis zu 10 Profile</li>
+    </ul>
+
+    <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="demo-head">
+        <h2 id="demo-title">TabSpine in 24 Sekunden</h2>
+        <p class="subtitle">Sieh dir das Video an oder <a href="../demo/" hreflang="en">probiere die Demo</a> mit Beispieltabs aus. Keine Installation nötig.</p>
+      </div>
+      <div class="demo-frame">
+        <video controls playsinline preload="metadata" width="1920" height="1080" poster="../../assets/tabspine-demo-poster.jpg" aria-label="TabSpine in 24 Sekunden, englische Oberfläche">
+          <source src="../../assets/tabspine-demo.mp4" type="video/mp4" />
+          Dein Browser kann das eingebettete MP4-Video nicht abspielen. <a href="../../assets/tabspine-demo.mp4">24-Sekunden-Demo herunterladen (MP4)</a>.
+        </video>
+      </div>
+      <p class="demo-caption">Stummes Video in 1080p mit der englischen Oberfläche von TabSpine 1.0. Direkt auf dieser Website gehostet, ohne Tracking durch Videoplattformen.</p>
+      <details class="demo-transcript">
+        <summary>Beschreibung der Szenen</summary>
+        <ol>
+          <li><strong>0:00-0:05 - Import aus Tabs Outliner</strong> Die Vorschau von Tabs_Outliner.html zählt 10.000 Einträge (50 Fenster, 50 Gruppen, 9.250 Tabs und 650 Notizen). TabSpine erstellt einen lokalen Schnappschuss und fügt den Baum als gespeicherte Sitzungen hinzu.</li>
+          <li><strong>0:06-0:09 - Seitenleiste und Fenster</strong> Ein Klick wechselt zwischen der hellen Chrome-Seitenleiste und einem separaten dunklen Fenster. Beide zeigen denselben Baum.</li>
+          <li><strong>0:10-0:11 - Tabs und Notizen</strong> Ein ganzer Zweig mit Tabs und Notizen wird in eine andere gespeicherte Sitzung gezogen.</li>
+          <li><strong>0:12-0:13 - Wiederherstellung</strong> Gelöschte Zweige lassen sich kostenlos aus dem Papierkorb holen. Pro stellt auch manuelle und geplante Schnappschüsse wieder her.</li>
+          <li><strong>0:14-0:19 - Suche mit Pro</strong> Die Suche nach „forest“ zeigt offene und gespeicherte Tabs. Der Duplikatfilter zeigt nur mehrfach vorhandene URLs.</li>
+          <li><strong>0:20-0:24 - Überblick</strong> Die Grundfunktionen sind kostenlos. Pro kostet einmalig 15 USD für bis zu 10 Profile. Die Daten bleiben lokal in IndexedDB.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="tour" id="features" aria-labelledby="tour-title">
+      <div>
+        <h2 id="tour-title">So funktioniert TabSpine</h2>
+        <div class="switcher" role="tablist" aria-label="Funktionen von TabSpine">
+          <a href="#view-tree" id="tab-tree" role="tab" aria-controls="view-tree" aria-selected="true">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="5" rx="1.2"/><rect x="13" y="10" width="8" height="4" rx="1.2"/><rect x="13" y="18" width="8" height="4" rx="1.2"/><path d="M6 8v10a2 2 0 0 0 2 2h5M6 12h7"/></svg>
+            <span class="wide">Verschachtelte Tabs</span><span class="compact">Baum</span>
+          </a>
+          <a href="#view-panels" id="tab-panels" role="tab" aria-controls="view-panels" aria-selected="false">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M14 4v16"/></svg>
+            <span class="wide">Ansichten</span><span class="compact">Ansicht</span>
+          </a>
+          <a href="#view-import" id="tab-import" role="tab" aria-controls="view-import" aria-selected="false">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+            <span class="wide">Import aus Tabs Outliner</span><span class="compact">Import</span>
+          </a>
+          <a href="#view-recover" id="tab-recover" role="tab" aria-controls="view-recover" aria-selected="false">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v5h5M3.5 9a9 9 0 1 1 .2 7M12 7v5l3 2"/></svg>
+            <span class="wide">Sitzungen retten</span><span class="compact">Retten</span>
+          </a>
+          <a href="#view-search" id="tab-search" role="tab" aria-controls="view-search" aria-selected="false">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+            <span class="wide">Suche und Duplikate</span><span class="compact">Suche</span>
+          </a>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure id="view-tree" role="tabpanel" aria-labelledby="tab-tree">
+          <a class="zoom-shot" href="../../assets/tabspine-de-03-nested-tabs.png">
+            <picture>
+              <source type="image/webp" srcset="../../assets/tabspine-de-03-nested-tabs.webp" />
+              <img src="../../assets/tabspine-de-03-nested-tabs.png" width="1280" height="800" loading="lazy" decoding="async" alt="Ein Zweig mit Reisezielen und Notizen wird im Baum verschoben" />
+            </picture>
+            <span class="visually-hidden"> (vergrößern)</span>
+            <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
+          </a>
+          <figcaption>Verschiebe einen Zweig mit allen Tabs und Notizen per Drag-and-drop. Speichere und schließe ihn, bis du die Seiten wieder brauchst.</figcaption>
+        </figure>
+        <figure id="view-panels" role="tabpanel" aria-labelledby="tab-panels">
+          <a class="zoom-shot" href="../../assets/tabspine-de-02-display-modes.png">
+            <picture>
+              <source type="image/webp" srcset="../../assets/tabspine-de-02-display-modes.webp" />
+              <img src="../../assets/tabspine-de-02-display-modes.png" width="1280" height="800" loading="lazy" decoding="async" alt="Der Tab-Baum der Japanreise in der hellen Seitenleiste und im dunklen Fenster" />
+            </picture>
+            <span class="visually-hidden"> (vergrößern)</span>
+            <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
+          </a>
+          <figcaption>Zeige den Baum neben der aktuellen Seite an oder ziehe ihn in einem eigenen Fenster auf den zweiten Bildschirm. Beide Ansichten bleiben synchron.</figcaption>
+        </figure>
+        <figure id="view-import" role="tabpanel" aria-labelledby="tab-import">
+          <a class="zoom-shot" href="../../assets/tabspine-de-01-import.png">
+            <picture>
+              <source type="image/webp" srcset="../../assets/tabspine-de-01-import.webp" />
+              <img src="../../assets/tabspine-de-01-import.png" width="1280" height="800" loading="lazy" decoding="async" alt="Vorschau der 10.000 Einträge aus Tabs Outliner neben dem importierten Baum" />
+            </picture>
+            <span class="visually-hidden"> (vergrößern)</span>
+            <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
+          </a>
+          <figcaption>Prüfe vor dem Import die Anzahl der Fenster, Gruppen, Tabs und Notizen. Die Sicherung bleibt auf deinem Gerät.</figcaption>
+        </figure>
+        <figure id="view-recover" role="tabpanel" aria-labelledby="tab-recover">
+          <a class="zoom-shot" href="../../assets/tabspine-de-04-recovery.png">
+            <picture>
+              <source type="image/webp" srcset="../../assets/tabspine-de-04-recovery.webp" />
+              <img src="../../assets/tabspine-de-04-recovery.png" width="1280" height="800" loading="lazy" decoding="async" alt="Papierkorb und Schnappschüsse zum Wiederherstellen gelöschter Tabs" />
+            </picture>
+            <span class="visually-hidden"> (vergrößern)</span>
+            <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
+          </a>
+          <figcaption>Hole gelöschte Zweige kostenlos aus dem Papierkorb zurück. Mit Pro kannst du alle 1, 6 oder 24 Stunden einen Schnappschuss speichern und zu einem früheren Stand zurückkehren.</figcaption>
+        </figure>
+        <figure id="view-search" role="tabpanel" aria-labelledby="tab-search">
+          <a class="zoom-shot" href="../../assets/tabspine-de-05-search.png">
+            <picture>
+              <source type="image/webp" srcset="../../assets/tabspine-de-05-search.webp" />
+              <img src="../../assets/tabspine-de-05-search.png" width="1280" height="800" loading="lazy" decoding="async" alt="Suche nach Kyoto in offenen und gespeicherten Tabs und Ansicht doppelter URLs" />
+            </picture>
+            <span class="visually-hidden"> (vergrößern)</span>
+            <span class="expand" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span>
+          </a>
+          <figcaption>Mit Pro durchsuchst du Titel, URLs und Notizen im gesamten Baum. „Duplikate suchen“ zeigt dir mehrfach vorhandene Seiten.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <dialog id="viewer" aria-labelledby="viewer-title">
+      <div class="viewer-bar">
+        <button type="button" aria-label="Vorheriges Bild" id="previous"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <span id="viewer-title" aria-live="polite"></span>
+        <button type="button" aria-label="Nächstes Bild" id="next"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button type="button" id="zoom" data-out="Verkleinern">Vergrößern</button>
+        <button type="button" aria-label="Schließen" id="close-viewer" autofocus><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+      <div class="viewport" role="region" aria-label="Vergrößertes Bild" tabindex="-1"></div>
+    </dialog>
+
+    <section id="migration" class="section" aria-labelledby="migration-title">
+      <h2 id="migration-title">Von Tabs Outliner wechseln</h2>
+      <p class="subtitle">Der Import ist kostenlos. Du kannst <a href="../../tabs-outliner-backup-viewer/" hreflang="en">deine Sicherung im Browser prüfen</a>, ohne etwas zu installieren oder die Datei hochzuladen.</p>
+      <ol class="steps">
+        <li>
+          <h3>Sicherung speichern</h3>
+          <p>Drücke in Tabs Outliner <kbd>Strg+S</kbd> für eine HTML-Datei oder nutze eine vorhandene JSON- oder .tree-Sicherung.</p>
+        </li>
+        <li>
+          <h3>Vorschau prüfen</h3>
+          <p>Ziehe die Datei in TabSpine in den Bereich <strong>Import und Export</strong> und prüfe die Anzahl der Fenster, Gruppen, Tabs und Notizen.</p>
+        </li>
+        <li>
+          <h3>„Baum importieren“ wählen</h3>
+          <p>TabSpine erstellt zuerst einen lokalen Schnappschuss. Importierte Tabs werden als gespeicherte Sitzungen hinzugefügt. Deine offenen Tabs bleiben erhalten.</p>
+        </li>
+      </ol>
+      <div class="proof">
+        <p>In unseren Tests mit Chrome und Edge blieben alle <strong>10.000 Einträge</strong> auch nach dem Neuladen erhalten (50 Fenster, 50 Gruppen, 9.250 Tabs und 650 Notizen).</p>
+        <a href="../../tabs-outliner-alternative/" hreflang="en">Zum Umstiegsleitfaden (Englisch) <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Free oder Pro</h2>
+      <p class="subtitle">Nutze den Tab-Baum kostenlos. Mit einer einmaligen Zahlung erhältst du die Suche, geplante Sicherungen und weitere Tastenkürzel.</p>
+      <div class="plans">
+        <article>
+          <h3>TabSpine Free</h3>
+          <p class="price"><strong>$0</strong> Keine Lizenz nötig</p>
+          <ul>
+            <li>Tabs und Notizen im Baum ordnen</li>
+            <li>Ein Projekt speichern und einen Tab oder einen ganzen Zweig wieder öffnen</li>
+            <li>Mit „Links kopieren“ eine Leseliste teilen. Deine Notizen bleiben privat.</li>
+            <li><a href="#import-formats">Aus fünf Tab- und Lesezeichen-Tools importieren</a></li>
+          </ul>
+          <div class="plan-actions">
+            <a id="free-install" class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=pricing_free&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Kostenlos zu Chrome hinzufügen</a>
+            <div class="mobile-copy-wrap">
+              <button type="button" class="btn btn-outline copy-desktop-link" data-copy-target="free-install" aria-describedby="free-copy-status">Link für den PC kopieren</button>
+              <span id="free-copy-status" data-success="Link für Chrome auf dem PC kopiert." data-error="Kopieren fehlgeschlagen. Öffne diesen Link auf dem PC." class="copy-status" role="status"></span>
+            </div>
+            <a class="compare-link" href="#comparison">Funktionen vergleichen</a>
+          </div>
+        </article>
+        <article class="pro">
+          <h3>TabSpine Pro <span>Einführungspreis</span></h3>
+          <p class="price"><strong>$15</strong> USD einmalig <span>Regulär 19 USD</span></p>
+          <ul>
+            <li>Gesamten Baum durchsuchen und Duplikate finden</li>
+            <li>Schnappschüsse alle 1, 6 oder 24 Stunden, automatische JSON-Sicherungen und Wiederherstellung</li>
+            <li>Pro in bis zu 10 Chrome- oder Edge-Profilen nutzen</li>
+          </ul>
+          <button id="buy-pro" class="btn btn-blue" type="button">Pro für 15 USD kaufen <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          <p id="checkout-status" data-opening="Paddle Checkout wird geöffnet…" data-error="Die Zahlung ist derzeit nicht möglich. Versuche es erneut oder schreibe an zalevskytools@gmail.com." data-receipt="Rufe deinen Schlüssel unten mit dem Paddle-Beleg ab. Zahle nicht erneut." role="status"></p>
+          <noscript>Aktiviere JavaScript, um mit Paddle zu bezahlen oder deinen Lizenzschlüssel abzurufen.</noscript>
+        </article>
+      </div>
+      <div class="terms">
+        <p>Paddle ist unser Vertragshändler (Merchant of Record) und berechnet beim Kauf die anfallenden Steuern.
+          <a href="../refund/" hreflang="en">14 Tage Rückerstattung</a> · <a href="../terms/" hreflang="en">Bedingungen</a> · <a href="../privacy/" hreflang="en">Datenschutz</a>
+        </p>
+        <a href="#retrieve-key">Schon gekauft? Schlüssel abrufen</a>
+      </div>
+
+      <div class="table-wrap" id="comparison">
+        <table class="compare-table" aria-label="Free und Pro im Vergleich">
+          <thead>
+            <tr><th scope="col">Funktion</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Unbegrenzte Baumtiefe, Tabgruppen und Notizen</th><td>Enthalten</td><td>Enthalten</td></tr>
+            <tr><th scope="row">Seitenleiste und eigenes Fenster</th><td>Enthalten</td><td>Enthalten</td></tr>
+            <tr><th scope="row">Drag-and-drop, Speichern und Schließen, Wiederherstellung nach Abstürzen und Papierkorb</th><td>Enthalten</td><td>Enthalten</td></tr>
+            <tr><th scope="row">Zuletzt geschlossene Tabs wieder öffnen, Zweig wiederherstellen und Links kopieren</th><td>Enthalten</td><td>Enthalten</td></tr>
+            <tr><th scope="row">Import, Filter (Alle / Offen / Gespeichert / Notizen) und JSON-Export</th><td>Enthalten</td><td>Enthalten</td></tr>
+            <tr><th scope="row">Lokale Schnappschüsse und Wiederherstellung</th><td>Vor dem Import</td><td>Vor dem Import, manuell oder alle 1, 6 oder 24 Stunden</td></tr>
+            <tr><th scope="row">Automatische JSON-Sicherung im Downloadordner</th><td>Nein</td><td>Optional</td></tr>
+            <tr><th scope="row">Gesamten Baum durchsuchen und Duplikate finden</th><td>Nein</td><td>Enthalten</td></tr>
+            <tr><th scope="row">Tastenkürzel und Kopieren als Markdown</th><td>F2, Strg+Z</td><td>Alle Tastenkürzel und Kopieren als Markdown</td></tr>
+            <tr><th scope="row">Profile in Chrome und Edge</th><td>Unbegrenzt</td><td>Bis zu 10 aktive Profile pro Schlüssel</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section id="retrieve-key" aria-labelledby="key-title">
+        <div>
+          <h3 id="key-title"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 13a6 6 0 1 0-2-2l-8 8v3h4v-3h3v-3Z"/><circle cx="17" cy="7" r=".8"/></svg> Schlüssel für TabSpine Pro abrufen</h3>
+          <label for="tx-input">Gib die Transaktions-ID von deinem Paddle-Beleg ein. Behalte sie für dich.</label>
+        </div>
+        <form id="tx-form" autocomplete="off">
+          <input id="tx-input" class="tool-input" type="text" placeholder="txn_01..." spellcheck="false" autocapitalize="off" aria-describedby="tx-result" />
+          <button id="tx-lookup-btn" class="btn btn-outline" type="submit">Schlüssel abrufen</button>
+        </form>
+        <div role="status" aria-live="polite">
+          <span id="tx-result" data-invalid="Gib die vollständige Transaktions-ID von deinem Paddle-Beleg ein. Sie beginnt mit txn_." data-loading="Lizenzschlüssel wird gesucht…" data-waiting="Warte auf die Zahlungsbestätigung. Dies kann eine Minute dauern." data-revoked="Diese Lizenz wurde erstattet oder widerrufen." data-success="Füge den Schlüssel in TabSpine unter „Einstellungen“ &gt; „Auf Pro upgraden“ ein." data-missing="Noch kein Schlüssel gefunden. Prüfe die Transaktions-ID oder versuche es in einer Minute erneut. Zahle nicht erneut." data-error="Schlüssel konnte nicht abgerufen werden. Versuche es erneut oder schreibe an zalevskytools@gmail.com. Zahle nicht erneut."></span>
+          <code id="license-key" hidden></code>
+        </div>
+      </section>
+    </section>
+
+    <section class="section" id="guides" aria-labelledby="guides-title">
+      <h2 id="guides-title">Anleitungen zur Tab-Verwaltung</h2>
+      <p class="subtitle">Diese englischen Anleitungen helfen beim Umstieg, bei der Wahl der Ansicht und bei der Wiederherstellung.</p>
+      <ul class="spec-list">
+        <li>
+          <strong><a href="../../tabs-outliner-alternative/" hreflang="en">Alternative zu Tabs Outliner mit Manifest V3</a></strong>
+          <span>Vergleiche Tab-Bäume für Manifest V3 und übertrage große HTML- oder JSON-Sicherungen lokal.</span>
+        </li>
+        <li>
+          <strong><a href="../../export-tabs-outliner-backup/" hreflang="en">Den Baum aus Tabs Outliner exportieren und sichern</a></strong>
+          <span>Speichere eine HTML-Datei mit Strg+S oder eine JSON- oder .tree-Sicherung und prüfe die Anzahl der Einträge.</span>
+        </li>
+        <li>
+          <strong><a href="../../session-buddy-alternative/" hreflang="en">Sammlungen aus Session Buddy übernehmen</a></strong>
+          <span>Prüfe das JSON-Format und erfahre, wie aus Ordnern Gruppen werden.</span>
+        </li>
+        <li>
+          <strong><a href="../../chrome-tree-tab-manager/" hreflang="en">Tab-Baum in Chrome - Seitenleiste oder Fenster?</a></strong>
+          <span>Finde heraus, wann die Seitenleiste sinnvoll ist und wann ein zweiter Bildschirm hilft.</span>
+        </li>
+        <li>
+          <strong><a href="../../save-chrome-tab-groups-sessions/" hreflang="en">Chrome-Tabgruppen speichern und Sitzungen retten</a></strong>
+          <span>Gib Arbeitsspeicher frei, hole Zweige aus dem Papierkorb und stelle Schnappschüsse wieder her.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section questions" aria-labelledby="faq-title">
+      <h2 id="faq-title">Häufige Fragen</h2>
+      <div>
+        <details>
+          <summary>Welche Dateien kann ich kostenlos importieren?</summary>
+          <p id="import-formats">TabSpine liest HTML-, JSON- und .tree-Dateien aus Tabs Outliner, Textlisten aus OneTab, Sammlungen aus Session Buddy als JSON, Chrome-Lesezeichen als HTML und JSON aus Tab Session Manager. Exportiere Sammlungen aus Session Buddy ohne private Ordner. Vollständige Sicherungen und Verlauf aus Session Buddy werden nicht unterstützt.</p>
+        </details>
+        <details>
+          <summary>Kann ich auch große Sicherungen aus Tabs Outliner importieren?</summary>
+          <p>Ja. Wir haben HTML-Exporte über Strg+S und JSON- und .tree-Sicherungen getestet, darunter Dateien über 10 MB mit 10.000 Einträgen (50 Fenster, 50 Gruppen, 9.250 Tabs, 650 Notizen). Vor jedem Import erstellt TabSpine automatisch einen Schnappschuss.</p>
+        </details>
+        <details>
+          <summary>Wie ändere ich die Sprache?</summary>
+          <p>TabSpine 1.1.1 unterstützt 16 Sprachen und übernimmt zunächst die Sprache deines Browsers. In den Einstellungen kannst du eine andere Sprache wählen.</p>
+        </details>
+        <details>
+          <summary>Funktioniert TabSpine in der Seitenleiste oder in einem eigenen Fenster?</summary>
+          <p>Beides. TabSpine öffnet sich in der Chrome-Seitenleiste. Ein Klick wechselt in ein eigenes Fenster, dessen Größe und Position gespeichert werden.</p>
+        </details>
+        <details>
+          <summary>Gilt eine Pro-Lizenz für mehrere Chrome-Profile?</summary>
+          <p>Ja. Ein Schlüssel gilt geräteübergreifend für bis zu 10 aktive Chrome- oder Edge-Profile. Jedes Profil hat seinen eigenen Baum. Deaktiviere ein Profil in den Einstellungen, um einen Platz freizugeben.</p>
+        </details>
+        <details>
+          <summary>Werden meine Tabs oder mein Verlauf an einen Server gesendet?</summary>
+          <p>Nein. Tab-Bäume, Notizen, Schnappschüsse und Papierkorb bleiben auf deinem Gerät. Inkognitofenster werden ignoriert. Nur die optionale Pro-Lizenzprüfung benötigt eine Verbindung über Paddle und unseren Cloudflare Worker. Weitere Informationen findest du in der <a href="../privacy/" hreflang="en">Datenschutzerklärung von TabSpine</a>.</p>
+        </details>
+        <details>
+          <summary>Gehört TabSpine zu Tabs Outliner?</summary>
+          <p>Nein. TabSpine ist ein unabhängiges Produkt von Zalevsky Tools. Es gibt keine Verbindung, Empfehlung oder Förderung durch Tabs Outliner oder dessen Entwickler. Die Marke Tabs Outliner gehört ihrem jeweiligen Inhaber.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section post-faq-cta" aria-labelledby="post-faq-title">
+      <div>
+        <h2 id="post-faq-title">Bereit für deinen ersten Tab-Baum?</h2>
+        <p class="subtitle">Speichere Tabs lokal und importiere aus Tabs Outliner. Kostenlos und ohne Konto.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=post_faq&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Kostenlos zu Chrome hinzufügen</a>
+        <a class="btn btn-outline" href="#pricing">Pro-Preis ansehen</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>TabSpine von Vova Zalevsky</span>
+      <div class="nav-links">
+        <a href="../feedback/" hreflang="en">Feedback</a>
+        <a href="../terms/" hreflang="en">Nutzungsbedingungen</a>
+        <a href="../refund/" hreflang="en">Erstattungen</a>
+        <a href="../privacy/" hreflang="en">Datenschutzerklärung</a>
+        <a href="mailto:zalevskytools@gmail.com">Support</a>
+        <a href="../../">Alle Tools</a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="../gallery.js"></script>
+  <script defer src="../checkout.js"></script>
+  <script defer src="../attribution.js"></script>
+  <script defer src="../copy-link.js"></script>
+</body>
+</html>
