@@ -67,6 +67,8 @@
     "tabs-outliner",
     "tabs_outliner",
     "tabspine_migration",
+    "onetab_migration",
+    "session_buddy_migration",
     "launch-2027",
     "tabspine_pro",
     "short_overload",

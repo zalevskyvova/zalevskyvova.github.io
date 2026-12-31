@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <title>Session Buddy alternative for Chrome | TabSpine</title>
   <meta name="description" content="Import Session Buddy collections JSON into a Chrome tab tree. See how TabSpine keeps folders, link order and duplicates, and which files to skip." />
   <link rel="canonical" href="https://zalevskyvova.github.io/session-buddy-alternative/" />
@@ -171,7 +171,7 @@
 
     <section class="section">
       <h2>More ways to organize Chrome tabs</h2>
-      <p>Read about <a href="../save-chrome-tab-groups-sessions/">saving tab groups and recovering sessions</a> or <a href="../tabs-outliner-alternative/">moving a Tabs Outliner tree</a>.</p>
+      <p>Read about <a href="../save-chrome-tab-groups-sessions/">saving tab groups and recovering sessions</a>, <a href="../tabs-outliner-alternative/">moving a Tabs Outliner tree</a>, <a href="../export-tabs-outliner-backup/">exporting Tabs Outliner backups</a>, or <a href="../onetab-alternative/">previewing a OneTab export</a>.</p>
       <p>TabSpine is an independent product by Zalevsky Tools. It is not affiliated with, endorsed by, or sponsored by Session Buddy.</p>
     </section>
   </main>
@@ -189,5 +189,6 @@
   </footer>
   <script defer src="../tabspine/attribution.js"></script>
   <script defer src="../tabspine/copy-link.js"></script>
+  <script defer src="../tabspine/analytics.js"></script>
 </body>
 </html>

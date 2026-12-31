@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
   <title>Try TabSpine with sample tabs | Interactive demo</title>
   <meta name="description" content="Organize a sample trip in a tab tree. Move tabs, add notes and restore a saved branch without installing TabSpine." />
   <link rel="canonical" href="https://zalevskyvova.github.io/tabspine/demo/" />
@@ -28,6 +28,7 @@
   <script defer src="../copy-link.js"></script>
   <script defer src="./sample.bundle.js"></script>
   <script defer src="./demo.js"></script>
+  <script defer src="../analytics.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
