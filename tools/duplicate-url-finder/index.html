@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';" />
+  <title>Duplicate URL Finder (Local Deduplicator) | TabSpine</title>
+  <meta name="description" content="Find and remove duplicate URLs across pasted links, OneTab .txt, Chrome bookmarks HTML, Session Buddy JSON, or TabSpine JSON locally in your browser." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/tools/duplicate-url-finder/" />
+  <link rel="icon" type="image/png" href="../../assets/tabspine-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Duplicate URL Finder (Local Deduplicator) | TabSpine" />
+  <meta property="og:description" content="Find and remove duplicate URLs across OneTab, Bookmarks HTML, Session Buddy JSON, or pasted URL lists locally in your browser." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/tools/duplicate-url-finder/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-05-search.png" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../../tabs-outliner-backup-viewer/viewer.css" />
+  <link rel="stylesheet" href="../local-tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Duplicate URL Finder",
+    "url": "https://zalevskyvova.github.io/tools/duplicate-url-finder/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Vova Zalevsky" },
+    "description": "Free client-side duplicate URL finder and deduplicator for pasted links, OneTab text, bookmarks HTML, Session Buddy JSON, and TabSpine JSON."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Zalevsky Tools", "item": "https://zalevskyvova.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "TabSpine", "item": "https://zalevskyvova.github.io/tabspine/" },
+      { "@type": "ListItem", "position": 3, "name": "Duplicate URL Finder", "item": "https://zalevskyvova.github.io/tools/duplicate-url-finder/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../">zalevsky tools</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../tabspine/">TabSpine</a>
+        <a href="../../trackshelf/">TrackShelf</a>
+        <a href="../../reviewpulse/">ReviewPulse</a>
+        <a href="../../tableskim/">TableSkim</a>
+        <a href="../../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="kicker">local tool / duplicate url finder</div>
+      <h1>Duplicate URL Finder</h1>
+      <p class="lead">
+        Paste URLs or drop a OneTab <code>.txt</code>, Chrome bookmarks <code>.html</code>, Session Buddy <code>.json</code>, or TabSpine <code>.json</code> export. Spot repeated links, ignore tracking parameters if you want, and download a clean deduplicated list.
+      </p>
+      <p class="privacy-pill">Processed entirely in your browser. Zero uploads, zero storage, zero network requests.</p>
+    </section>
+
+    <section class="section">
+      <h2>Paste links or choose a file</h2>
+      <div class="tool-box">
+        <label class="visually-hidden" for="url-input">Paste URLs or export contents</label>
+        <textarea id="url-input" class="tool-textarea" placeholder="Paste OneTab lines, raw URLs (one per line), bookmarks HTML, or JSON here..."></textarea>
+        <div class="tool-row">
+          <label class="btn btn-outline file-btn" for="dup-file">Load file</label>
+          <input id="dup-file" class="visually-hidden" type="file" accept=".txt,.html,.htm,.json,text/plain,text/html,application/json" />
+          <button id="load-sample-btn" class="btn btn-outline" type="button">Load synthetic sample</button>
+          <button id="analyze-btn" class="btn btn-blue" type="button">Find duplicates</button>
+          <button id="clear-btn" class="btn btn-outline" type="button">Clear</button>
+        </div>
+        <div class="tool-row">
+          <label class="tool-check"><input id="opt-slash" type="checkbox" checked /> Ignore trailing slash</label>
+          <label class="tool-check"><input id="opt-hash" type="checkbox" /> Ignore #hash</label>
+          <label class="tool-check"><input id="opt-utm" type="checkbox" checked /> Strip utm_* parameters</label>
+        </div>
+        <p id="file-status" class="tool-status" role="status" aria-live="polite">Ready.</p>
+      </div>
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+    </section>
+
+    <section id="results-section" class="section" hidden>
+      <h2>Duplicate analysis</h2>
+      <dl class="summary-grid">
+        <div class="summary-card"><dt>Total URLs</dt><dd id="stat-total">0</dd></div>
+        <div class="summary-card"><dt>Unique URLs</dt><dd id="stat-unique">0</dd></div>
+        <div class="summary-card"><dt>Duplicate Groups</dt><dd id="stat-groups">0</dd></div>
+        <div class="summary-card"><dt>Extra Copies</dt><dd id="stat-extra">0</dd></div>
+      </dl>
+      <div class="tool-row">
+        <button id="copy-clean-btn" class="btn btn-outline" type="button">Copy unique URLs</button>
+        <button id="dl-txt-btn" class="btn btn-outline" type="button">Download .txt</button>
+        <button id="dl-md-btn" class="btn btn-outline" type="button">Download .md</button>
+      </div>
+      <h3>Repeated URL groups</h3>
+      <div id="dupes-list"></div>
+    </section>
+
+    <section class="cta-strip">
+      <h2>Find duplicate tabs automatically inside Chrome</h2>
+      <p>TabSpine Pro ($15 one-time at launch, no subscription) includes built-in <strong>Find duplicates</strong> and full-tree search across open and saved tabs inside your Chrome Side Panel.</p>
+      <div class="cta-row">
+        <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=duplicate_url_finder&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add TabSpine to Chrome - Free</a>
+        <a class="btn btn-outline" href="../../tabspine/#pricing">Compare Free and Pro</a>
+        <a class="btn btn-outline" href="../session-converter/">Convert session formats</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Zalevsky Tools - Independent browser utilities</span>
+      <div class="footer-links">
+        <a href="../../tabs-outliner-backup-viewer/">Tabs Outliner Viewer</a>
+        <a href="../session-buddy-backup-viewer/">Session Buddy Viewer</a>
+        <a href="../bookmark-visualizer/">Bookmark Visualizer</a>
+        <a href="../session-converter/">Session Converter</a>
+        <a href="../../tabspine/privacy/">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

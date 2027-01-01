@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>Tab Session Manager alternative with JSON import | TabSpine</title>
+  <meta name="description" content="Import Tab Session Manager 7.4.0 JSON exports into a Chrome Side Panel tree with notes, Save & Close, and Reopen. Append-only import with safety snapshot." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/tab-session-manager-alternative/" />
+  <link rel="icon" type="image/png" href="../assets/tabspine-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Tab Session Manager alternative with JSON import | TabSpine" />
+  <meta property="og:description" content="Bring Tab Session Manager 7.4.0 JSON sessions into a Chrome project tree with inline notes and local recovery." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/tab-session-manager-alternative/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-01-import.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Import Tab Session Manager JSON into TabSpine",
+    "description": "How to import Tab Session Manager 7.4.0 JSON exports into TabSpine as saved Chrome windows while keeping existing sessions intact.",
+    "author": { "@type": "Person", "name": "Vova Zalevsky" },
+    "publisher": { "@type": "Organization", "name": "Zalevsky Tools", "url": "https://zalevskyvova.github.io/" },
+    "dateModified": "2027-01-01",
+    "image": "https://zalevskyvova.github.io/assets/tabspine-01-import.png",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://zalevskyvova.github.io/tab-session-manager-alternative/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Zalevsky Tools", "item": "https://zalevskyvova.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "TabSpine", "item": "https://zalevskyvova.github.io/tabspine/" },
+      { "@type": "ListItem", "position": 3, "name": "Tab Session Manager alternative", "item": "https://zalevskyvova.github.io/tab-session-manager-alternative/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which Tab Session Manager export format is supported?",
+        "acceptedAnswer": { "@type": "Answer", "text": "TabSpine 1.1.0+ imports Tab Session Manager 7.4.0 JSON exports for Chrome. It preserves windows (including temporary sessions) and sorts tabs by index, while disclosing that browser tab groups and tags are omitted." }
+      },
+      {
+        "@type": "Question",
+        "name": "Will importing overwrite my existing TabSpine tree?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Tab Session Manager import is strictly append-only and takes a local safety snapshot before adding the imported windows." }
+      },
+      {
+        "@type": "Question",
+        "name": "Are non-HTTP links or credentialed URLs allowed?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Only HTTP and HTTPS links without embedded credentials are accepted to keep imported trees safe." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">zalevsky tools</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../tabspine/">TabSpine</a>
+        <a href="../trackshelf/">TrackShelf</a>
+        <a href="../reviewpulse/">ReviewPulse</a>
+        <a href="../tableskim/">TableSkim</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="kicker">guide / tab session manager alternative</div>
+      <h1>Move Tab Session Manager JSON into a Chrome tab tree</h1>
+      <p class="guide-meta">By Vova Zalevsky | Updated January 1, 2027</p>
+      <p class="lead">Tab Session Manager is a solid open-source session saver. When you want a live project tree with inline notes, Save &amp; Close, and single-tab restore in Chrome's Side Panel, TabSpine by Zalevsky Tools imports your 7.4.0 JSON export for free.</p>
+      <div class="cta-row" id="migration-actions">
+        <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=tab-session-manager-alternative&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add to Chrome - Free</a>
+        <a class="btn btn-outline" href="../tabspine/demo/">Try the sample tree</a>
+        <button class="btn btn-outline copy-desktop-link" type="button" aria-describedby="copy-status">Copy desktop link</button>
+        <span id="copy-status" role="status"></span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>3 steps to migrate safely</h2>
+      <ol class="spec-list" role="list">
+        <li>
+          <strong>1. Export Sessions as JSON</strong>
+          <span>In Tab Session Manager 7.4.0 for Chrome, run Export Sessions and save the <code>.json</code> file. Keep the original export as a backup.</span>
+        </li>
+        <li>
+          <strong>2. Preview counts in TabSpine</strong>
+          <span>Open <strong>Import &amp; Export</strong> in TabSpine 1.1.0+ and pick your JSON file. Review window and tab counts before confirming. Omitted Chrome groups and tags are disclosed upfront.</span>
+        </li>
+        <li>
+          <strong>3. Append with automatic safety snapshot</strong>
+          <span>Click Import Tree. Windows are appended without changing your open Chrome tabs, and tabs stay sorted by their original index.</span>
+        </li>
+      </ol>
+      <p>Want to deduplicate exported links before organizing them? Try the local <a href="../tools/duplicate-url-finder/">Duplicate URL Finder</a> or inspect Session Buddy exports in the <a href="../tools/session-buddy-backup-viewer/">Session Buddy Backup Viewer</a>.</p>
+    </section>
+
+    <section class="section">
+      <h2>Frequently asked questions</h2>
+      <h3>Which Tab Session Manager format is supported?</h3>
+      <p>TabSpine 1.1.0+ is tested on Tab Session Manager 7.4.0 JSON exports for Chrome. It accepts HTTP and HTTPS links without embedded credentials.</p>
+      <h3>Does it preserve Chrome tab groups and tags?</h3>
+      <p>No. Groups and tags from the JSON export are omitted and disclosed in the import preview; windows and tab order are preserved.</p>
+    </section>
+
+    <section class="section">
+      <h2>Related guides and local tools</h2>
+      <p>
+        <a href="../session-buddy-alternative/">Session Buddy guide</a> ·
+        <a href="../onetab-alternative/">OneTab preview</a> ·
+        <a href="../tabs-outliner-alternative/">Tabs Outliner guide</a> ·
+        <a href="../tools/session-converter/">Session Converter</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Zalevsky Tools - Independent extension not affiliated with Tab Session Manager</span>
+      <a href="../tabspine/privacy/">Privacy</a>
+    </div>
+  </footer>
+  <script src="../tabspine/attribution.js" defer></script>
+  <script src="../tabspine/analytics.js" defer></script>
+</body>
+</html>

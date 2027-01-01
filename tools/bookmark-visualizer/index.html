@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';" />
+  <title>Bookmark Visualizer (Local HTML Tree Viewer) | TabSpine</title>
+  <meta name="description" content="Visualize Chrome, Edge, or Firefox bookmarks HTML exports locally as an expandable folder tree. Counts folders, links, empty folders, max depth and top domains." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/tools/bookmark-visualizer/" />
+  <link rel="icon" type="image/png" href="../../assets/tabspine-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bookmark Visualizer (Local HTML Tree Viewer) | TabSpine" />
+  <meta property="og:description" content="Visualize Chrome, Edge, or Firefox bookmarks HTML exports locally as an expandable folder tree. Zero uploads, zero storage." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/tools/bookmark-visualizer/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-02-display-modes.png" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../../tabs-outliner-backup-viewer/viewer.css" />
+  <link rel="stylesheet" href="../local-tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Bookmark Visualizer",
+    "url": "https://zalevskyvova.github.io/tools/bookmark-visualizer/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Vova Zalevsky" },
+    "description": "Free client-side viewer for Chrome, Edge, and Firefox Netscape bookmarks HTML exports. Zero uploads, zero storage, and zero network requests."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Zalevsky Tools", "item": "https://zalevskyvova.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "TabSpine", "item": "https://zalevskyvova.github.io/tabspine/" },
+      { "@type": "ListItem", "position": 3, "name": "Bookmark Visualizer", "item": "https://zalevskyvova.github.io/tools/bookmark-visualizer/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../">zalevsky tools</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../tabspine/">TabSpine</a>
+        <a href="../../trackshelf/">TrackShelf</a>
+        <a href="../../reviewpulse/">ReviewPulse</a>
+        <a href="../../tableskim/">TableSkim</a>
+        <a href="../../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="kicker">local tool / bookmark visualizer</div>
+      <h1>Bookmark Visualizer</h1>
+      <p class="lead">
+        Drop a Chrome, Edge, or Firefox bookmarks <code>.html</code> export to inspect your folder hierarchy, nesting depth, empty folders, and top domains. Great for cleaning up years of buried links before moving them into a project tree.
+      </p>
+      <p class="privacy-pill">Parsed entirely in your browser. Zero uploads, zero storage, zero network requests.</p>
+    </section>
+
+    <section class="section">
+      <h2>Open a bookmarks HTML file</h2>
+      <div class="tool-box">
+        <div id="drop-zone" class="drop-zone" role="region" aria-label="Bookmarks HTML drop zone">
+          <p class="drop-title">Drop your bookmarks.html export here</p>
+          <p class="drop-sub">In Chrome: Bookmark Manager (Ctrl+Shift+O) &gt; menu &gt; Export bookmarks.</p>
+          <div class="viewer-controls">
+            <label class="btn btn-blue file-btn" for="bm-file">Choose HTML file</label>
+            <input id="bm-file" class="visually-hidden" type="file" accept=".html,.htm,text/html" />
+            <button id="load-sample-btn" class="btn btn-outline" type="button">Load synthetic sample</button>
+            <button id="clear-btn" class="btn btn-outline" type="button">Clear</button>
+          </div>
+          <p id="file-status" class="tool-status" role="status" aria-live="polite">No file loaded.</p>
+        </div>
+      </div>
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+    </section>
+
+    <section id="summary-section" class="section" hidden>
+      <h2>Bookmark summary</h2>
+      <dl class="summary-grid">
+        <div class="summary-card"><dt>Folders</dt><dd id="stat-folders">0</dd></div>
+        <div class="summary-card"><dt>Bookmarks</dt><dd id="stat-links">0</dd></div>
+        <div class="summary-card"><dt>Max Depth</dt><dd id="stat-depth">0</dd></div>
+        <div class="summary-card"><dt>Empty Folders</dt><dd id="stat-empty">0</dd></div>
+        <div class="summary-card"><dt>Unique Domains</dt><dd id="stat-domains">0</dd></div>
+      </dl>
+      <div class="tool-row">
+        <label class="visually-hidden" for="search-input">Filter bookmarks</label>
+        <input id="search-input" class="tool-search" type="search" placeholder="Filter by folder, title, or URL..." />
+      </div>
+      <div id="tree-panel" class="tree-panel" aria-live="polite"></div>
+      <h3>Top domains</h3>
+      <div id="domains-list" class="domain-list"></div>
+    </section>
+
+    <section class="cta-strip">
+      <h2>Turn static bookmarks into active project trees</h2>
+      <p>TabSpine imports Chrome bookmarks HTML for free while keeping folders nested. Add notes right beside links, Save &amp; Close finished work, and Reopen any branch in Chrome.</p>
+      <div class="cta-row">
+        <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=bookmark_visualizer&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add TabSpine to Chrome - Free</a>
+        <a class="btn btn-outline" href="../duplicate-url-finder/">Find duplicate URLs</a>
+        <a class="btn btn-outline" href="../session-converter/">Convert to Markdown</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Zalevsky Tools - Independent browser utilities</span>
+      <div class="footer-links">
+        <a href="../../tabs-outliner-backup-viewer/">Tabs Outliner Viewer</a>
+        <a href="../session-buddy-backup-viewer/">Session Buddy Viewer</a>
+        <a href="../duplicate-url-finder/">Duplicate URL Finder</a>
+        <a href="../session-converter/">Session Converter</a>
+        <a href="../../tabspine/privacy/">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

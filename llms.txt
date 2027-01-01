@@ -18,6 +18,10 @@ Local-first browser extensions (free core, optional one-time TabSpine Pro licens
 - [Review CSV Deduplicator and Star Rating Analyzer](https://zalevskyvova.github.io/tools/review-csv-analyzer/): Client-side tool to deduplicate review CSVs, calculate 1-5 star distributions, filter negative reviews, and download Excel-safe UTF-8 CSV.
 - [TabSpine interactive demo](https://zalevskyvova.github.io/tabspine/demo/) lets you move sample tabs, add a note, save a trip and restore it without installing the extension or changing your open tabs.
 - [Tabs Outliner Backup Viewer](https://zalevskyvova.github.io/tabs-outliner-backup-viewer/): Local browser viewer for Tabs Outliner HTML, JSON, and .tree backups plus TabSpine JSON exports. Zero uploads, zero storage, zero network requests, expandable tree preview, and optional duplicate URL analysis.
+- [Session Buddy Backup Viewer](https://zalevskyvova.github.io/tools/session-buddy-backup-viewer/): Local browser viewer for Session Buddy 4.x collections JSON exports with folder preview, domain counts, and duplicate check. Zero uploads, zero storage, zero network requests.
+- [Bookmark Visualizer](https://zalevskyvova.github.io/tools/bookmark-visualizer/): Local HTML tree visualizer for Chrome, Edge, and Firefox Netscape bookmarks exports showing folder depth, empty folders, and top domains.
+- [Duplicate URL Finder](https://zalevskyvova.github.io/tools/duplicate-url-finder/): Local deduplicator across pasted URLs, OneTab text, bookmarks HTML, Session Buddy JSON, and TabSpine JSON with optional utm_* stripping.
+- [Session Converter](https://zalevskyvova.github.io/tools/session-converter/): Local converter between OneTab .txt, Session Buddy collections JSON, Chrome bookmarks HTML, Markdown lists, and TabSpine JSON.
 
 ## Policies
 
@@ -33,6 +37,10 @@ Local-first browser extensions (free core, optional one-time TabSpine Pro licens
 - [Session Buddy alternative for Chrome](https://zalevskyvova.github.io/session-buddy-alternative/) covers append-only collections JSON import in TabSpine 1.1.0, including groups, link order and duplicates. Full backups, history and private folders are unsupported.
 - [Tree Style Tabs for Chrome: Side Panel vs Separate Window](https://zalevskyvova.github.io/chrome-tree-tab-manager/)
 - [How to Save Chrome Tab Groups and Recover Sessions After a Crash](https://zalevskyvova.github.io/save-chrome-tab-groups-sessions/)
+- [Toby alternative for Chrome without an account](https://zalevskyvova.github.io/toby-alternative/)
+- [Workona alternative without a subscription](https://zalevskyvova.github.io/workona-alternative/)
+- [Tab Session Manager alternative with JSON import](https://zalevskyvova.github.io/tab-session-manager-alternative/)
+- [Too many Chrome tabs? Save projects and free RAM](https://zalevskyvova.github.io/too-many-chrome-tabs/)
 
 ## TrackShelf Guides
 

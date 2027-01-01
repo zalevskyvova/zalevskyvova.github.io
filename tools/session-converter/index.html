@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';" />
+  <title>Session Converter: OneTab, Session Buddy, Bookmarks &amp; Markdown | TabSpine</title>
+  <meta name="description" content="Convert OneTab .txt, Session Buddy collections JSON, and Chrome bookmarks HTML into Markdown, OneTab, Bookmarks HTML, or TabSpine JSON locally in your browser." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/tools/session-converter/" />
+  <link rel="icon" type="image/png" href="../../assets/tabspine-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Session Converter (Local) | TabSpine" />
+  <meta property="og:description" content="Convert OneTab, Session Buddy JSON, and Chrome bookmarks HTML into Markdown or import-ready formats locally. Zero uploads." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/tools/session-converter/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-01-import.png" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../../tabs-outliner-backup-viewer/viewer.css" />
+  <link rel="stylesheet" href="../local-tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Session Converter",
+    "url": "https://zalevskyvova.github.io/tools/session-converter/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Vova Zalevsky" },
+    "description": "Free client-side converter between OneTab text, Session Buddy collections JSON, Chrome bookmarks HTML, Markdown lists, and TabSpine JSON."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Zalevsky Tools", "item": "https://zalevskyvova.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "TabSpine", "item": "https://zalevskyvova.github.io/tabspine/" },
+      { "@type": "ListItem", "position": 3, "name": "Session Converter", "item": "https://zalevskyvova.github.io/tools/session-converter/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../">zalevsky tools</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../tabspine/">TabSpine</a>
+        <a href="../../trackshelf/">TrackShelf</a>
+        <a href="../../reviewpulse/">ReviewPulse</a>
+        <a href="../../tableskim/">TableSkim</a>
+        <a href="../../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="kicker">local tool / session converter</div>
+      <h1>Session Converter</h1>
+      <p class="lead">
+        Convert tab lists between <strong>OneTab <code>.txt</code></strong>, <strong>Session Buddy collections JSON</strong>, <strong>Chrome Bookmarks HTML</strong>, <strong>Markdown</strong> (for Obsidian/Notion), and <strong>TabSpine JSON</strong> right in your browser.
+      </p>
+      <p class="privacy-pill">Converted locally in memory. Zero uploads, zero storage, zero network requests.</p>
+    </section>
+
+    <section class="section">
+      <h2>Input &amp; output format</h2>
+      <div class="tool-box">
+        <label class="visually-hidden" for="src-input">Source tab export text</label>
+        <textarea id="src-input" class="tool-textarea" placeholder="Paste OneTab text, Session Buddy collections JSON, Chrome bookmarks HTML, or Markdown links..."></textarea>
+        <div class="tool-row">
+          <label class="btn btn-outline file-btn" for="conv-file">Load file</label>
+          <input id="conv-file" class="visually-hidden" type="file" accept=".txt,.html,.htm,.json,.md,text/plain,text/html,application/json" />
+          <button id="load-sample-btn" class="btn btn-outline" type="button">Load synthetic sample</button>
+          <label for="out-format">Output:</label>
+          <select id="out-format" class="tool-select">
+            <option value="markdown">Markdown (.md)</option>
+            <option value="onetab">OneTab (.txt)</option>
+            <option value="bookmarks">Chrome Bookmarks (.html)</option>
+            <option value="session-buddy">Session Buddy JSON (.json)</option>
+            <option value="tabspine-json">TabSpine JSON (.json)</option>
+          </select>
+          <button id="convert-btn" class="btn btn-blue" type="button">Convert</button>
+          <button id="clear-btn" class="btn btn-outline" type="button">Clear</button>
+        </div>
+        <p id="file-status" class="tool-status" role="status" aria-live="polite">Ready.</p>
+      </div>
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+    </section>
+
+    <section id="output-section" class="section" hidden>
+      <h2>Converted output</h2>
+      <label class="visually-hidden" for="out-preview">Converted output text</label>
+      <textarea id="out-preview" class="tool-textarea" readonly></textarea>
+      <div class="tool-row">
+        <button id="copy-out-btn" class="btn btn-outline" type="button">Copy output</button>
+        <button id="dl-out-btn" class="btn btn-blue" type="button">Download file</button>
+      </div>
+    </section>
+
+    <section class="cta-strip">
+      <h2>Skip manual conversion next time</h2>
+      <p>TabSpine imports Tabs Outliner (HTML/JSON/.tree), OneTab <code>.txt</code>, Session Buddy collections JSON, Chrome bookmarks HTML, and Tab Session Manager JSON directly for free, keeping sessions organized in a Chrome Side Panel tree.</p>
+      <div class="cta-row">
+        <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=session_converter&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add TabSpine to Chrome - Free</a>
+        <a class="btn btn-outline" href="../../tabspine/demo/">Try the sample tree</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Zalevsky Tools - Independent browser utilities</span>
+      <div class="footer-links">
+        <a href="../../tabs-outliner-backup-viewer/">Tabs Outliner Viewer</a>
+        <a href="../session-buddy-backup-viewer/">Session Buddy Viewer</a>
+        <a href="../bookmark-visualizer/">Bookmark Visualizer</a>
+        <a href="../duplicate-url-finder/">Duplicate URL Finder</a>
+        <a href="../../tabspine/privacy/">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

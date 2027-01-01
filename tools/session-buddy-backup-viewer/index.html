@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';" />
+  <title>Session Buddy Backup Viewer (Local) | TabSpine</title>
+  <meta name="description" content="Inspect Session Buddy 4.x collections JSON files locally in your browser. Zero uploads, zero storage, folder tree preview, domain counts and duplicate check." />
+  <link rel="canonical" href="https://zalevskyvova.github.io/tools/session-buddy-backup-viewer/" />
+  <link rel="icon" type="image/png" href="../../assets/tabspine-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Session Buddy Backup Viewer (Local) | TabSpine" />
+  <meta property="og:description" content="Inspect Session Buddy 4.x collections JSON files locally in your browser. Zero uploads, zero storage, folder tree preview and duplicate check." />
+  <meta property="og:url" content="https://zalevskyvova.github.io/tools/session-buddy-backup-viewer/" />
+  <meta property="og:image" content="https://zalevskyvova.github.io/assets/tabspine-03-nested-tabs.png" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../../tabs-outliner-backup-viewer/viewer.css" />
+  <link rel="stylesheet" href="../local-tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Session Buddy Backup Viewer",
+    "url": "https://zalevskyvova.github.io/tools/session-buddy-backup-viewer/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Vova Zalevsky" },
+    "description": "Free client-side viewer for Session Buddy 4.x collections JSON exports. Zero uploads, zero storage, and zero network requests."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Zalevsky Tools", "item": "https://zalevskyvova.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "TabSpine", "item": "https://zalevskyvova.github.io/tabspine/" },
+      { "@type": "ListItem", "position": 3, "name": "Session Buddy Backup Viewer", "item": "https://zalevskyvova.github.io/tools/session-buddy-backup-viewer/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../">zalevsky tools</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../tabspine/">TabSpine</a>
+        <a href="../../trackshelf/">TrackShelf</a>
+        <a href="../../reviewpulse/">ReviewPulse</a>
+        <a href="../../tableskim/">TableSkim</a>
+        <a href="../../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="kicker">local tool / session buddy backup viewer</div>
+      <h1>Session Buddy Backup Viewer</h1>
+      <p class="lead">
+        Inspect your Session Buddy 4.x collections <code>.json</code> export before importing anything. Check collection counts, folders, link order, top domains, and duplicate URLs in a collapsible preview.
+      </p>
+      <p class="privacy-pill">Parsed entirely in your browser. Zero uploads, zero storage, zero network requests.</p>
+    </section>
+
+    <section class="section" aria-labelledby="sb-input-heading">
+      <h2 id="sb-input-heading">Open a Session Buddy collections JSON file</h2>
+      <div class="tool-box">
+        <div id="drop-zone" class="drop-zone" role="region" aria-label="Session Buddy JSON drop zone">
+          <p class="drop-title">Drop your Session Buddy collections .json file here</p>
+          <p class="drop-sub">Use Export &gt; All collections &gt; JSON in Session Buddy 4.x (without private folders). Full backups and history files are rejected with a clear message.</p>
+          <div class="viewer-controls">
+            <label class="btn btn-blue file-btn" for="sb-file">Choose JSON file</label>
+            <input id="sb-file" class="visually-hidden" type="file" accept=".json,application/json" />
+            <button id="load-sample-btn" class="btn btn-outline" type="button">Load synthetic sample</button>
+            <button id="clear-btn" class="btn btn-outline" type="button">Clear</button>
+          </div>
+          <p id="file-status" class="tool-status" role="status" aria-live="polite">No file loaded.</p>
+        </div>
+        <p class="safety-note">Keep your original file untouched. Never share unreviewed exports that may contain private URLs.</p>
+      </div>
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+    </section>
+
+    <section id="summary-section" class="section" hidden>
+      <h2>Collection summary</h2>
+      <dl class="summary-grid">
+        <div class="summary-card"><dt>Collections</dt><dd id="stat-collections">0</dd></div>
+        <div class="summary-card"><dt>Folders</dt><dd id="stat-folders">0</dd></div>
+        <div class="summary-card"><dt>Valid Links</dt><dd id="stat-links">0</dd></div>
+        <div class="summary-card"><dt>Duplicate URLs</dt><dd id="stat-dupes">0</dd></div>
+        <div class="summary-card"><dt>Unique Domains</dt><dd id="stat-domains">0</dd></div>
+      </dl>
+      <div id="warnings-box" class="warnings-box" hidden></div>
+      <div class="tool-row">
+        <label class="visually-hidden" for="search-input">Filter collections, folders, titles, or URLs</label>
+        <input id="search-input" class="tool-search" type="search" placeholder="Filter by title, URL, folder, or collection..." />
+      </div>
+      <div id="tree-panel" class="tree-panel" aria-live="polite"></div>
+      <h3>Top domains</h3>
+      <div id="domains-list" class="domain-list"></div>
+    </section>
+
+    <section class="cta-strip">
+      <h2>Ready to import these collections into Chrome?</h2>
+      <p>TabSpine by Zalevsky Tools imports Session Buddy 4.x collections JSON for free as collapsible saved windows and groups, without opening all your tabs. Full-tree search and Find duplicates are included in Pro ($15 one-time at launch).</p>
+      <div class="cta-row">
+        <a class="btn btn-blue chrome-install" href="https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb?utm_source=site&amp;utm_medium=session_buddy_viewer&amp;utm_campaign=tabspine" target="_blank" rel="noopener noreferrer">Add TabSpine to Chrome - Free</a>
+        <a class="btn btn-outline" href="../../session-buddy-alternative/">Session Buddy migration guide</a>
+        <a class="btn btn-outline" href="../session-converter/">Convert to Markdown or OneTab</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Zalevsky Tools - Independent browser utilities</span>
+      <div class="footer-links">
+        <a href="../../tabs-outliner-backup-viewer/">Tabs Outliner Viewer</a>
+        <a href="../bookmark-visualizer/">Bookmark Visualizer</a>
+        <a href="../duplicate-url-finder/">Duplicate URL Finder</a>
+        <a href="../session-converter/">Session Converter</a>
+        <a href="../../tabspine/privacy/">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
