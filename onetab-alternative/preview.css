@@ -69,7 +69,9 @@ figcaption,
 summary {
   cursor: pointer;
   font-weight: 600;
-  padding: 8px 2px;
+  padding: 10px 2px;
+  min-height: 44px;
+  box-sizing: border-box;
 }
 
 summary::marker {
