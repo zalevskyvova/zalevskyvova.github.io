@@ -103,6 +103,11 @@
     "short_migration",
   ]);
 
+  const CONTENTS = new Set([
+    "tabspine_channel",
+    "zalevsky_tools_channel",
+  ]);
+
   // Only links on the install path. Keep the backup viewer and policies untagged.
   const PAGE_MEDIA = new Map([
     ["./demo/", "interactive_demo"],
@@ -170,6 +175,8 @@
     out.searchParams.set("utm_source", source);
     out.searchParams.set("utm_medium", finalMedium);
     out.searchParams.set("utm_campaign", finalCampaign);
+    const content = normalize(incoming.get("utm_content"));
+    if (CONTENTS.has(content)) out.searchParams.set("utm_content", content);
     return out.href;
   }
 
@@ -208,7 +215,7 @@
     return updated;
   }
 
-  const api = { buildAttributedUrl, applyAttribution, SOURCES, MEDIUMS, CAMPAIGNS };
+  const api = { buildAttributedUrl, applyAttribution, SOURCES, MEDIUMS, CAMPAIGNS, CONTENTS };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api;
   } else if (typeof window !== "undefined" && typeof document !== "undefined") {
