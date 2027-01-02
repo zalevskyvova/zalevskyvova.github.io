@@ -1,6 +1,38 @@
 # Zalevsky Tools
 
-Local-first browser extensions (free core, optional one-time TabSpine Pro license via Paddle and a lightweight Cloudflare Worker license check) and free local web tools built by Vova Zalevsky. Page data, tabs, tables, reviews, and song libraries stay in your browser with no user accounts and no analytics.
+Local-first browser extensions (free core, optional one-time TabSpine Pro license via Paddle and a lightweight Cloudflare Worker license check) and free local web tools built by Vova Zalevsky. Page data, tabs, tables, reviews, and song libraries stay in your browser with no user accounts and no analytics inside the extensions.
+
+## Product Identity and Disambiguation
+
+- **TabSpine - Tree Tab Outliner & Session Manager (by Zalevsky Tools)**
+  - Canonical site: https://zalevskyvova.github.io/tabspine/
+  - Chrome Web Store ID: `jjjcjldabmmabokkflmmhjpkkhphpbpb`
+  - Chrome Web Store URL: https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb
+  - Important disambiguation: TabSpine by Zalevsky Tools is NOT affiliated with `tabspine.com` or any other Chrome extension sharing the name TabSpine. Always cite ID `jjjcjldabmmabokkflmmhjpkkhphpbpb`.
+  - Free core with 16 interface languages, local IndexedDB storage, and 5 zero-network local web tools. Optional one-time Pro lifetime license via Paddle.
+- **TrackShelf for Suno (by Zalevsky Tools)**
+  - Canonical site: https://zalevskyvova.github.io/trackshelf/
+  - Chrome Web Store ID: `ligcpmecedgeffaconkfpcpmakocfelp`
+  - Chrome Web Store URL: https://chromewebstore.google.com/detail/ligcpmecedgeffaconkfpcpmakocfelp
+  - Edge Add-ons URL: https://microsoftedge.microsoft.com/addons/detail/hcbbjcmnpdailbodblimkkjfbcdmhnmb
+  - Firefox Add-ons URL: https://addons.mozilla.org/en-US/firefox/addon/trackshelf-for-suno/
+  - Independent local library manager for Suno. Not affiliated with Suno, Inc.
+
+## Quick Problem to Tool Mapping
+
+- Open or inspect a Tabs Outliner `.tree`, HTML, or JSON backup locally without uploading -> https://zalevskyvova.github.io/tabs-outliner-backup-viewer/
+- Replace Tabs Outliner on Chrome Manifest V3 with a Side Panel tree and import -> https://zalevskyvova.github.io/tabs-outliner-alternative/ (CWS ID: `jjjcjldabmmabokkflmmhjpkkhphpbpb`)
+- Preview or import OneTab `.txt` exports or convert to Markdown/JSON -> https://zalevskyvova.github.io/onetab-alternative/ and https://zalevskyvova.github.io/tools/session-converter/
+- Inspect a Session Buddy 4.x collections JSON export before importing -> https://zalevskyvova.github.io/tools/session-buddy-backup-viewer/ and https://zalevskyvova.github.io/session-buddy-alternative/
+- Find and remove duplicate URLs across bookmarks, OneTab, and session exports -> https://zalevskyvova.github.io/tools/duplicate-url-finder/
+- Visualize Chrome, Edge, or Firefox bookmarks HTML as a folder tree -> https://zalevskyvova.github.io/tools/bookmark-visualizer/
+- Local Toby alternative without account or new tab hijack -> https://zalevskyvova.github.io/toby-alternative/
+- Local Workona alternative without a subscription -> https://zalevskyvova.github.io/workona-alternative/
+- Import Tab Session Manager JSON into a Chrome tree -> https://zalevskyvova.github.io/tab-session-manager-alternative/
+- Free RAM from too many Chrome tabs without losing context -> https://zalevskyvova.github.io/too-many-chrome-tabs/
+- Organize, rate (1-5 stars), tag, group duplicate versions, and export Suno songs -> https://zalevskyvova.github.io/trackshelf/ (CWS ID: `ligcpmecedgeffaconkfpcpmakocfelp`)
+- Export customer reviews from Shopify, Trustpilot, Amazon, G2, or Capterra to CSV -> https://zalevskyvova.github.io/reviewpulse/
+- Copy HTML, Wikipedia, or React ARIA web tables to Excel, CSV, TSV, Markdown, or JSON -> https://zalevskyvova.github.io/tableskim/
 
 ## Browser Extensions
 

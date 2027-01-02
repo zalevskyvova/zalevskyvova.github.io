@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'" />
   <title>TrackShelf for Suno: Organize, Rate &amp; Export Suno Songs</title>
   <meta name="description" content="Free local browser extension for Suno. Rate tracks 1-5 stars, organize into folders (crates), add tags and notes, search your library, and export CSV/JSON." />
   <link rel="canonical" href="https://zalevskyvova.github.io/trackshelf/" />
@@ -259,5 +259,6 @@
       </div>
     </div>
   </footer>
+  <script src="../tabspine/analytics.js" defer></script>
 </body>
 </html>

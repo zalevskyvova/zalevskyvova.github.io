@@ -3,6 +3,11 @@
 
   const MEASUREMENT_ID = "G-DW24K7RSLF";
   const CWS_PREFIX = "https://chromewebstore.google.com/detail/jjjcjldabmmabokkflmmhjpkkhphpbpb";
+  const TRACKSHELF_STORES = [
+    ["chrome", "https://chromewebstore.google.com/detail/ligcpmecedgeffaconkfpcpmakocfelp"],
+    ["edge", "https://microsoftedge.microsoft.com/addons/detail/hcbbjcmnpdailbodblimkkjfbcdmhnmb"],
+    ["firefox", "https://addons.mozilla.org/en-US/firefox/addon/trackshelf-for-suno/"],
+  ];
 
   function shouldSkipTracking(loc, nav, win, doc) {
     if (!MEASUREMENT_ID || MEASUREMENT_ID === "G-PENDING" || !/^G-[A-Z0-9]{6,14}$/.test(MEASUREMENT_ID)) return true;
@@ -90,6 +95,24 @@
         name: "cws_install_click",
         params: Object.assign({ page_path: pagePath, cta_location: detectCtaLocation(storeLink) }, utms),
       };
+    }
+
+    for (const [storeName, storePrefix] of TRACKSHELF_STORES) {
+      const tsLink = target.closest('a[href^="' + storePrefix + '"]');
+      if (tsLink) {
+        const href = tsLink.getAttribute("href") || "";
+        let linkQuery = "";
+        try {
+          linkQuery = new URL(href).search;
+        } catch {
+          linkQuery = "";
+        }
+        const utms = extractAllowlistedUtms(linkQuery || (loc ? loc.search : ""));
+        return {
+          name: "trackshelf_store_click",
+          params: Object.assign({ page_path: pagePath, store: storeName, cta_location: detectCtaLocation(tsLink) }, utms),
+        };
+      }
     }
 
     const copyBtn = target.closest("button.copy-desktop-link");
